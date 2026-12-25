@@ -155,6 +155,35 @@ const registry = {
     alt: "Open office with polished concrete floors and full height glazing",
   },
 
+  // Local needs (Explore by space)
+  localPooja: {
+    id: "1678595004926-76a2a7fcd7ec",
+    width: 3600,
+    height: 5400,
+    crop: [0, 0.4, 1, 0.56],
+    alt: "Small shrine with a carved arch, brass idols and a white marble base",
+  },
+  localStaircase: {
+    id: "1771904488645-fa6ebf7a2d06",
+    width: 4637,
+    height: 7728,
+    crop: [0, 0.3, 1, 0.6],
+    alt: "Floating stone staircase with a glass balustrade against a pale wall",
+  },
+  localParking: {
+    id: "1745405337658-8b4171bc12d7",
+    width: 1958,
+    height: 3480,
+    crop: [0, 0.5, 1, 0.36],
+    alt: "Small car parked on dark paving blocks in front of a modern stone and timber house",
+  },
+  localTerrace: {
+    id: "1516448435527-e1fd6718fdf0",
+    width: 2747,
+    height: 1839,
+    alt: "Whitewashed flat roof terrace and parapet under a clear blue sky",
+  },
+
   // Material close ups (cropped from the photographs above)
   texMarbleGrey: {
     id: "1566305977571-5666677c6e98",

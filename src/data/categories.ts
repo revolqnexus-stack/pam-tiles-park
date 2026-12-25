@@ -82,7 +82,7 @@ export type LocalNeed = {
   id: string;
   name: string;
   description: string;
-  /** Texture close up from the image registry */
+  /** Photograph from the image registry that shows this space */
   image: string;
   /** Question sent on WhatsApp while the range is unconfirmed */
   ask: string;
@@ -94,7 +94,7 @@ export const localNeeds: LocalNeed[] = [
     id: "pooja",
     name: "Pooja room",
     description: "Clean whites and marble looks for the floor, shelf and backdrop of the prayer space.",
-    image: "texStatuario",
+    image: "localPooja",
     ask: "Do you have tiles for a pooja room? Please share the options.",
     verified: false,
   },
@@ -102,7 +102,7 @@ export const localNeeds: LocalNeed[] = [
     id: "staircase",
     name: "Staircase",
     description: "Matching step and riser pieces, ideally with a grip edge on every tread.",
-    image: "texGraphiteStone",
+    image: "localStaircase",
     ask: "Do you have staircase tiles with step and riser pieces? Please share the options.",
     verified: false,
   },
@@ -110,7 +110,7 @@ export const localNeeds: LocalNeed[] = [
     id: "parking",
     name: "Car parking",
     description: "Thick, textured tiles that take the weight of a car and stay safe in the rain.",
-    image: "texAnthracite",
+    image: "localParking",
     ask: "Do you have car parking tiles? Please share the options.",
     verified: false,
   },
@@ -118,7 +118,7 @@ export const localNeeds: LocalNeed[] = [
     id: "terrace-cooling",
     name: "Terrace cooling",
     description: "Heat reflective white tiles that help keep the room below cooler through the summer.",
-    image: "texGesso",
+    image: "localTerrace",
     ask: "Do you have heat reflective terrace cooling tiles? Please share the options.",
     verified: false,
   },

@@ -59,7 +59,7 @@ export const inspiration: InspirationItem[] = [
     title: "Modern exterior",
     space: "outdoor",
     image: "exteriorTall",
-    note: "Dark cladding and warm light. Textured surfaces carry the look out to the driveway.",
+    note: "Dark cladding, timber slats and warm light at the entrance.",
     relatedProducts: ["granito-antracite", "cedro-wall"],
     shape: "tall",
   },

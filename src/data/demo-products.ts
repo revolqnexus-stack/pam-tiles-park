@@ -68,7 +68,7 @@ export const demoProducts: Product[] = [
     description:
       "Cloud soft greys with gentle movement. The matte face keeps the marble character while staying calm underfoot.",
     image: "texMarbleGrey",
-    roomImage: "livingOak",
+    roomImage: "bathGrey",
     featured: false,
   }),
   demo({
@@ -102,7 +102,7 @@ export const demoProducts: Product[] = [
     description:
       "A tall slab format with very few joints. Ideal behind vanities, beds and televisions where a seamless wall matters.",
     image: "texBiancoSlab",
-    roomImage: "livingTerrace",
+    roomImage: "bathMarble",
     featured: true,
   }),
   demo({
@@ -272,7 +272,7 @@ export const demoProducts: Product[] = [
     description:
       "A dark granular surface with real texture underfoot. Suited to driveways, parking areas and entrance steps.",
     image: "texAnthracite",
-    roomImage: "exteriorEvening",
+    roomImage: "localParking",
     featured: false,
   }),
   demo({
