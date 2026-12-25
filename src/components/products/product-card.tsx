@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { CardMedia } from "./card-media";
 import { SampleBadge } from "@/components/ui/badges";
-import { Photo } from "@/components/ui/photo";
 import { WishlistButton } from "@/components/wishlist/wishlist-button";
 import { brandName } from "@/data/brands";
 import { collectionName, finishName } from "@/data/categories";
@@ -15,26 +15,23 @@ type Props = {
 };
 
 /**
- * Catalogue entry. Shows the material close up, revealing the surface in a
- * room on hover. The whole card is one link; the save button sits on top.
+ * Catalogue entry. Shows the material close up, turning to the same tile laid
+ * in a room on hover or with the At scale toggle. The whole card is one link; the save button sits on top.
  */
 export function ProductCard({ product, index, sizes = "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw", priority }: Props) {
   const brand = brandName(product.brandId);
   return (
     <article className="group relative flex flex-col">
       <div className="relative aspect-[4/5] overflow-hidden bg-stone">
-        <Photo
-          name={product.image}
-          alt={`${product.name}, ${product.appearance.toLowerCase()}`}
+        <CardMedia
+          slug={product.slug}
+          name={product.name}
+          image={product.image}
+          imageAlt={`${product.name}, ${product.appearance.toLowerCase()}`}
+          roomImage={product.roomImage}
+          sizeLabel={product.size ? formatSize(product.size) : null}
           sizes={sizes}
           priority={priority}
-          className="transition-transform duration-[1200ms] ease-soft group-hover:scale-[1.04]"
-        />
-        <Photo
-          name={product.roomImage}
-          alt=""
-          sizes={sizes}
-          className="opacity-0 transition-opacity duration-700 ease-soft group-hover:opacity-100"
         />
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-3">
           {product.isDemo ? <SampleBadge /> : <span />}

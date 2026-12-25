@@ -269,6 +269,13 @@
     font-weight: 500;
     letter-spacing: 0.02em;
   }
+  .button-xsm {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
   .button-md {
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);

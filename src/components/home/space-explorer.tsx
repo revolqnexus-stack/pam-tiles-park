@@ -2,7 +2,11 @@ import Link from "next/link";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
-import { spaces } from "@/data/categories";
+import { PendingNote } from "@/components/ui/badges";
+import { WhatsAppIcon } from "@/components/enquiry/whatsapp-icon";
+import { business } from "@/data/business";
+import { localNeeds, spaces } from "@/data/categories";
+import { quickWhatsappUrl } from "@/lib/whatsapp";
 
 /** Grid spans create an asymmetric, editorial rhythm on large screens. */
 const layout = [
@@ -53,6 +57,35 @@ export function SpaceExplorer() {
             </Reveal>
           ))}
         </ul>
+
+        {/* Local needs. Unconfirmed ranges ask the showroom instead of
+            implying stock; see localNeeds in data/categories.ts. */}
+        <div className="mt-16 md:mt-20">
+          <p className="eyebrow text-ink-soft">For homes in Proddatur</p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-4">
+            {localNeeds.map((need, i) => (
+              <Reveal as="li" key={need.id} delay={i * 0.06} className="flex flex-col bg-ivory">
+                <div className="relative aspect-[16/9] overflow-hidden bg-stone">
+                  <Photo name={need.image} alt="" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw" />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="heading-5">{need.name}</h3>
+                  <p className="body-6 mt-2 flex-1 text-ink-soft">{need.description}</p>
+                  {!need.verified && <PendingNote className="mt-4">Range to be confirmed with the showroom.</PendingNote>}
+                  <a
+                    href={quickWhatsappUrl(`Hello ${business.name}. ${need.ask}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex min-h-11 items-center gap-2 self-start button-sm uppercase tracking-[0.14em] text-olive transition-colors duration-300 ease-soft hover:text-graphite"
+                  >
+                    <WhatsAppIcon className="size-4" />
+                    <span className="link-line">Ask if in stock</span>
+                  </a>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -72,6 +72,58 @@ export const spaces: Space[] = [
   },
 ];
 
+/**
+ * Local needs shown under "Explore by space". These are common asks for
+ * homes in and around Proddatur. None is confirmed as stocked yet: keep
+ * `verified: false` until the owner confirms the range, then link the card to
+ * a filtered collection instead of a WhatsApp question.
+ */
+export type LocalNeed = {
+  id: string;
+  name: string;
+  description: string;
+  /** Texture close up from the image registry */
+  image: string;
+  /** Question sent on WhatsApp while the range is unconfirmed */
+  ask: string;
+  verified: boolean;
+};
+
+export const localNeeds: LocalNeed[] = [
+  {
+    id: "pooja",
+    name: "Pooja room",
+    description: "Clean whites and marble looks for the floor, shelf and backdrop of the prayer space.",
+    image: "texStatuario",
+    ask: "Do you have tiles for a pooja room? Please share the options.",
+    verified: false,
+  },
+  {
+    id: "staircase",
+    name: "Staircase",
+    description: "Matching step and riser pieces, ideally with a grip edge on every tread.",
+    image: "texGraphiteStone",
+    ask: "Do you have staircase tiles with step and riser pieces? Please share the options.",
+    verified: false,
+  },
+  {
+    id: "parking",
+    name: "Car parking",
+    description: "Thick, textured tiles that take the weight of a car and stay safe in the rain.",
+    image: "texAnthracite",
+    ask: "Do you have car parking tiles? Please share the options.",
+    verified: false,
+  },
+  {
+    id: "terrace-cooling",
+    name: "Terrace cooling",
+    description: "Heat reflective white tiles that help keep the room below cooler through the summer.",
+    image: "texGesso",
+    ask: "Do you have heat reflective terrace cooling tiles? Please share the options.",
+    verified: false,
+  },
+];
+
 export function collectionName(id: CollectionId): string {
   return collections.find((c) => c.id === id)?.name ?? id;
 }

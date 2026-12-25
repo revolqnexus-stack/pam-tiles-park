@@ -6,6 +6,7 @@ import { ReviewsSection } from "@/components/home/reviews-section";
 import { ShowroomSection } from "@/components/home/showroom-section";
 import { SpaceExplorer } from "@/components/home/space-explorer";
 import { StudioIntro } from "@/components/home/studio-intro";
+import { TextureMoment } from "@/components/home/texture-moment";
 import { TaglineReveal } from "@/components/home/tagline-reveal";
 import { ToolsFeature } from "@/components/home/tools-feature";
 import { SectionSeam } from "@/components/ui/section-seam";
@@ -41,21 +42,17 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
+      {/* Seams mark only the big tonal shifts: out of the hero, into the
+          showroom and (in the footer) into the closing band. */}
       <SectionSeam tone="dark" />
       <StudioIntro />
-      <SectionSeam />
       <SpaceExplorer />
-      <SectionSeam />
       <TaglineReveal />
-      <SectionSeam />
       <FeaturedCollections products={products} />
-      <SectionSeam />
+      <TextureMoment />
       <ToolsFeature />
-      <SectionSeam />
       <InspirationPreview items={galleryItems} />
-      <SectionSeam />
       <BrandSection />
-      <SectionSeam />
       <ReviewsSection />
       <SectionSeam tone="dark" />
       <ShowroomSection />

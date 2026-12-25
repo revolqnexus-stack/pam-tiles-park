@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { FloatingWhatsApp } from "@/components/enquiry/floating-whatsapp";
+import { FloatingActions } from "@/components/enquiry/floating-actions";
 import { SiteFooter } from "@/components/footer/site-footer";
 import { HeaderFallback } from "@/components/navigation/header-fallback";
 import { SiteHeader } from "@/components/navigation/site-header";
@@ -91,7 +91,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </main>
           <SiteFooter />
           <Suspense fallback={null}>
-            <FloatingWhatsApp />
+            <FloatingActions />
           </Suspense>
         </Providers>
       </body>
