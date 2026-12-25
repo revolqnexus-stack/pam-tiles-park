@@ -15,8 +15,17 @@ export type GalleryItem = {
   alt: string;
   note: string;
   shape: "tall" | "wide" | "square";
-  related: { slug: string; name: string }[];
+  related: { slug: string; name: string; image: string; isDemo: boolean }[];
 };
+
+/** Small square of the product's texture, so photo and surface read together. */
+function Swatch({ image, className = "size-8" }: { image: string; className?: string }) {
+  return (
+    <span aria-hidden className={`relative block shrink-0 overflow-hidden bg-stone ${className}`}>
+      <Photo name={image} alt="" sizes="48px" />
+    </span>
+  );
+}
 
 const aspect = { tall: "aspect-[3/4]", wide: "aspect-[4/3]", square: "aspect-square" };
 
@@ -77,6 +86,28 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
               <p className="title-3">{item.title}</p>
               <p className="caption-4 uppercase tracking-[0.14em] text-ink-soft">{item.spaceName}</p>
             </div>
+            {item.related[0] && (
+              <Link
+                href={`/collections/${item.related[0].slug}`}
+                className="group/rel mt-3 flex min-h-11 items-center gap-3 border-t border-line pt-3 text-graphite"
+              >
+                <Swatch image={item.related[0].image} />
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="caption-5 text-ink-soft">
+                    Similar look{item.related[0].isDemo ? " · Sample" : ""}
+                  </span>
+                  <span className="body-5 truncate transition-colors duration-300 ease-soft group-hover/rel:text-olive">
+                    {item.related[0].name}
+                    {item.related.length > 1 && <span className="text-ink-soft"> and {item.related.length - 1} more</span>}
+                  </span>
+                </span>
+                <ArrowRight
+                  aria-hidden
+                  className="size-4 shrink-0 transition-transform duration-500 ease-soft group-hover/rel:translate-x-1"
+                  strokeWidth={1.5}
+                />
+              </Link>
+            )}
           </Reveal>
         ))}
       </ul>
@@ -95,8 +126,9 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
                   <ul className="mt-4 border-t border-line">
                     {current.related.map((r) => (
                       <li key={r.slug} className="border-b border-line">
-                        <Link href={`/collections/${r.slug}`} className="group flex min-h-11 items-center justify-between gap-4 py-2 title-4 hover:text-olive">
-                          {r.name}
+                        <Link href={`/collections/${r.slug}`} className="group flex min-h-11 items-center gap-3 py-2 title-4 hover:text-olive">
+                          <Swatch image={r.image} className="size-10" />
+                          <span className="flex-1">{r.name}</span>
                           <ArrowRight aria-hidden className="size-4 transition-transform duration-500 ease-soft group-hover:translate-x-1" strokeWidth={1.5} />
                         </Link>
                       </li>

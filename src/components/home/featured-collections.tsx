@@ -14,7 +14,7 @@ export function FeaturedCollections({ products }: { products: Product[] }) {
 
   return (
     <section aria-labelledby="collections-title" className="bg-ivory">
-      <div className="mx-auto max-w-[90rem] px-6 py-24 lg:px-12">
+      <div className="mx-auto max-w-[90rem] px-6 py-20 md:py-24 lg:px-12">
         <SectionHeading
           eyebrow="Collections"
           title={<span id="collections-title">Surfaces chosen for the way you live.</span>}
@@ -22,10 +22,12 @@ export function FeaturedCollections({ products }: { products: Product[] }) {
           action={<ButtonLink href="/collections" variant="outline">View all surfaces</ButtonLink>}
         />
 
-        <div className="mt-16 grid gap-16 lg:grid-cols-12 lg:gap-12">
-          <Reveal as="div" className="lg:col-span-3">
+        <div className="mt-12 grid gap-16 md:mt-16 lg:grid-cols-12 lg:gap-12">
+          {/* Below lg the index follows the products, so the first screen of the
+              section shows surfaces rather than a nine row list. */}
+          <Reveal as="div" className="order-last lg:order-none lg:col-span-3">
             <nav aria-label="Collections index" className="lg:sticky lg:top-32">
-              <p className="eyebrow text-ink-soft">Index</p>
+              <p className="eyebrow text-ink-soft">Browse by material</p>
               <ul className="mt-6 border-t border-line">
                 {collections.map((c) => (
                   <li key={c.id} className="border-b border-line">

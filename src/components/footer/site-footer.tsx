@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
+import { Wordmark } from "@/components/navigation/wordmark";
 import { business } from "@/data/business";
 import { collections } from "@/data/categories";
 import { quickWhatsappUrl } from "@/lib/whatsapp";
@@ -27,8 +28,10 @@ export async function SiteFooter() {
       <div className="mx-auto max-w-[90rem] px-6 pt-24 pb-12 lg:px-12">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="text-sm font-semibold tracking-[0.32em]">SRI SUDHAKAR</p>
-            <p className="mt-1 text-xs font-medium tracking-[0.18em] text-chalk/60">TILES STUDIO · PRODDATUR</p>
+            <Wordmark muted="text-chalk/60" />
+            <p className="caption-4 mt-4 uppercase tracking-[0.2em] text-chalk/60">
+              {business.address.line1} · {business.address.city}
+            </p>
             <p className="heading-3 mt-8 max-w-sm text-chalk">{business.tagline}</p>
             <p className="body-6 mt-6 max-w-sm text-chalk/70">{business.statement}</p>
           </div>

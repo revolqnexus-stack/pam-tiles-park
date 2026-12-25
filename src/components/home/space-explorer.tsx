@@ -6,24 +6,24 @@ import { spaces } from "@/data/categories";
 
 /** Grid spans create an asymmetric, editorial rhythm on large screens. */
 const layout = [
-  "aspect-[4/5] lg:col-span-7 lg:aspect-[16/10]",
-  "aspect-[4/5] lg:col-span-5 lg:aspect-auto",
-  "aspect-[4/5] lg:col-span-4",
-  "aspect-[4/5] lg:col-span-4",
-  "aspect-[4/5] lg:col-span-4",
-  "aspect-[4/5] sm:col-span-2 sm:aspect-[16/9] lg:col-span-12 lg:aspect-[21/8]",
+  "aspect-[5/4] sm:aspect-[4/5] lg:col-span-7 lg:aspect-[16/10]",
+  "aspect-[5/4] sm:aspect-[4/5] lg:col-span-5 lg:aspect-auto",
+  "aspect-[5/4] sm:aspect-[4/5] lg:col-span-4",
+  "aspect-[5/4] sm:aspect-[4/5] lg:col-span-4",
+  "aspect-[5/4] sm:aspect-[4/5] lg:col-span-4",
+  "aspect-[5/4] sm:col-span-2 sm:aspect-[16/9] lg:col-span-12 lg:aspect-[21/8]",
 ];
 
 export function SpaceExplorer() {
   return (
     <section aria-labelledby="spaces-title" className="bg-chalk">
-      <div className="mx-auto max-w-[90rem] px-6 py-24 lg:px-12">
+      <div className="mx-auto max-w-[90rem] px-6 py-20 md:py-24 lg:px-12">
         <SectionHeading
           eyebrow="Explore by space"
           title={<span id="spaces-title">Start with the room you are dreaming of.</span>}
           intro="Every room asks something different of a surface. Begin with the space, and we will show you what works there."
         />
-        <ul className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-12">
+        <ul className="mt-12 grid grid-cols-1 md:mt-16 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-12">
           {spaces.map((space, i) => (
             <Reveal as="li" key={space.id} delay={(i % 3) * 0.08} className={layout[i]}>
               <Link

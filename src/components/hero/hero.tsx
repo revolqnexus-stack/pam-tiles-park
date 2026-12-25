@@ -1,7 +1,10 @@
 "use client";
 
+import { MapPin } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import Link from "next/link";
 import { useRef } from "react";
+import { business } from "@/data/business";
 import { ButtonLink } from "@/components/ui/button";
 import { Photo } from "@/components/ui/photo";
 import { EASE } from "@/components/ui/reveal";
@@ -51,13 +54,31 @@ export function Hero() {
             <motion.p {...rise(0.7)} className="body-1 mt-8 max-w-[680px] text-chalk/85">
               Discover thoughtfully curated tiles and surfaces for the spaces you call home.
             </motion.p>
-            <motion.div {...rise(0.85)} className="mt-12 flex flex-col gap-4 sm:flex-row">
-              <ButtonLink href="/collections" variant="light" icon={<span aria-hidden>→</span>}>
+            {/* One primary action. The showroom visit is a quieter, underlined
+                link that also tells people where the studio is. */}
+            <motion.div {...rise(0.85)} className="mt-12 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
+              <ButtonLink
+                href="/collections"
+                variant="light"
+                className="w-full sm:w-auto"
+                icon={<span aria-hidden className="transition-transform duration-500 ease-soft group-hover/btn:translate-x-1">→</span>}
+              >
                 Explore Collections
               </ButtonLink>
-              <ButtonLink href="/showroom" variant="outline-light">
-                Visit Our Showroom
-              </ButtonLink>
+              <Link
+                href="/showroom"
+                className="group/sr inline-flex min-h-11 items-center gap-3 text-chalk transition-colors duration-300 ease-soft hover:text-stone"
+              >
+                <MapPin aria-hidden className="size-4 shrink-0 opacity-75" strokeWidth={1.5} />
+                <span className="flex flex-col gap-1">
+                  <span className="link-line link-line-static button-sm uppercase tracking-[0.14em]">
+                    Visit the showroom
+                  </span>
+                  <span className="caption-5 text-chalk/70">
+                    {business.address.line1}, {business.address.city}
+                  </span>
+                </span>
+              </Link>
             </motion.div>
           </div>
 

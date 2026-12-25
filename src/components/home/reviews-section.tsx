@@ -12,7 +12,7 @@ export function ReviewsSection() {
 
   return (
     <section aria-labelledby="reviews-title" className="bg-chalk">
-      <div className="mx-auto max-w-[90rem] px-6 py-24 lg:px-12">
+      <div className="mx-auto max-w-[90rem] px-6 py-20 md:py-24 lg:px-12">
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <p className="eyebrow text-olive">In their words</p>

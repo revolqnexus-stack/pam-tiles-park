@@ -24,7 +24,7 @@ const tools = [
 export function ToolsFeature() {
   return (
     <section aria-label="Planning tools" className="bg-chalk">
-      <div className="mx-auto grid max-w-[90rem] gap-4 px-6 py-24 md:grid-cols-2 md:gap-6 lg:px-12">
+      <div className="mx-auto grid max-w-[90rem] gap-4 px-6 py-20 md:grid-cols-2 md:py-24 md:gap-6 lg:px-12">
         {tools.map((t, i) => (
           <Reveal key={t.href} delay={i * 0.1}>
             <Link href={t.href} className="group grid h-full grid-rows-[auto_1fr] border border-line bg-ivory transition-colors duration-500 ease-soft hover:border-taupe">

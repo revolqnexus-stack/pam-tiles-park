@@ -26,6 +26,13 @@ export const brands: Brand[] = [
   { id: "orient-bell", name: "Orient Bell", relationship: "listed", logo: null, show: true },
 ];
 
+/** Public wording for each relationship. Never stronger than what is known. */
+export const relationshipLabel: Record<BrandRelationship, string> = {
+  listed: "Named in public dealer listings",
+  "confirmed-stockist": "Stocked at the showroom",
+  "authorised-dealer": "Authorised dealer",
+};
+
 /** Toggle the homepage brand section on or off. */
 export const showBrandSection = true;
 

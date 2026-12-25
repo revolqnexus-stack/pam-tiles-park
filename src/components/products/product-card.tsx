@@ -44,39 +44,46 @@ export function ProductCard({ product, index, sizes = "(min-width: 1024px) 30vw,
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col pt-6">
+      {/* Fixed order on every card: collection, name, appearance, then a
+          spec row. Rows always render so cards in a grid line up. */}
+      <div className="flex flex-1 flex-col pt-5">
         <div className="flex items-baseline justify-between gap-4 caption-4 uppercase tracking-[0.14em] text-ink-soft">
           <span>{collectionName(product.category)}</span>
-          {typeof index === "number" && <span>{`No. ${String(index + 1).padStart(2, "0")}`}</span>}
+          {typeof index === "number" && <span className="tabular-nums">{`No. ${String(index + 1).padStart(2, "0")}`}</span>}
         </div>
         <h3 className="heading-4 mt-2 text-graphite">
-          <Link href={`/collections/${product.slug}`} className="after:absolute after:inset-0 after:content-['']">
+          <Link
+            href={`/collections/${product.slug}`}
+            className="transition-colors duration-300 ease-soft after:absolute after:inset-0 after:content-[''] group-hover:text-olive"
+          >
             {product.name}
           </Link>
         </h3>
-        <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 body-6">
-          <dt className="text-ink-soft">Finish</dt>
-          <dd>{finishName(product.finish)}</dd>
-          {product.size && (
+        <p className="body-6 mt-1 line-clamp-1 text-ink-soft">{product.appearance}</p>
+
+        <dl className="mt-4 grid grid-cols-2 gap-x-6 border-t border-line pt-3">
+          <div>
+            <dt className="caption-5 text-ink-soft">Finish</dt>
+            <dd className="body-5 mt-0.5">{finishName(product.finish)}</dd>
+          </div>
+          <div>
+            <dt className="caption-5 text-ink-soft">Size</dt>
+            <dd className="body-5 mt-0.5 tabular-nums">{product.size ? formatSize(product.size) : "Ask the showroom"}</dd>
+          </div>
+          {(brand || product.referenceCode) && (
             <>
-              <dt className="text-ink-soft">Size</dt>
-              <dd>{formatSize(product.size)}</dd>
-            </>
-          )}
-          {brand && (
-            <>
-              <dt className="text-ink-soft">Brand</dt>
-              <dd>{brand}</dd>
-            </>
-          )}
-          {product.referenceCode && (
-            <>
-              <dt className="text-ink-soft">Ref.</dt>
-              <dd>{product.referenceCode}</dd>
+              <div className="mt-3">
+                <dt className="caption-5 text-ink-soft">Brand</dt>
+                <dd className="body-5 mt-0.5">{brand ?? "To be confirmed"}</dd>
+              </div>
+              <div className="mt-3">
+                <dt className="caption-5 text-ink-soft">Ref.</dt>
+                <dd className="body-5 mt-0.5">{product.referenceCode ?? "To be confirmed"}</dd>
+              </div>
             </>
           )}
         </dl>
-        <span className="mt-6 inline-flex items-center gap-2 button-sm uppercase tracking-[0.14em] text-graphite">
+        <span className="mt-5 inline-flex items-center gap-2 button-sm uppercase tracking-[0.14em] text-graphite">
           <span className="link-line group-hover:after:origin-left group-hover:after:scale-x-100">View details</span>
           <span aria-hidden className="transition-transform duration-500 ease-soft group-hover:translate-x-1">
             →

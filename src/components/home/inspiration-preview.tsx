@@ -5,7 +5,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 export function InspirationPreview({ items }: { items: GalleryItem[] }) {
   return (
     <section aria-labelledby="inspiration-title" className="bg-ivory">
-      <div className="mx-auto max-w-[90rem] px-6 py-24 lg:px-12">
+      <div className="mx-auto max-w-[90rem] px-6 py-20 md:py-24 lg:px-12">
         <SectionHeading
           eyebrow="Inspiration"
           title={
@@ -15,10 +15,10 @@ export function InspirationPreview({ items }: { items: GalleryItem[] }) {
               Then find the surface.
             </span>
           }
-          intro="Rooms we admire, paired with surfaces that create a similar mood. Tap any image for details."
+          intro="Rooms we admire, each paired with a catalogue surface of a similar look. Tap an image for details, or follow the surface beneath it."
           action={<ButtonLink href="/inspiration" variant="outline">See all inspiration</ButtonLink>}
         />
-        <div className="mt-16">
+        <div className="mt-12 md:mt-16">
           <Gallery items={items} />
         </div>
       </div>

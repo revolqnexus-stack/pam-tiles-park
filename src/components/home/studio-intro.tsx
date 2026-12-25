@@ -5,7 +5,7 @@ import { ImageReveal, Reveal } from "@/components/ui/reveal";
 export function StudioIntro() {
   return (
     <section id="studio" aria-labelledby="studio-title" className="scroll-mt-20 bg-ivory">
-      <div className="mx-auto max-w-[90rem] px-6 py-24 md:py-24 lg:px-12">
+      <div className="mx-auto max-w-[90rem] px-6 py-20 md:py-24 lg:px-12">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-5">
             <p className="eyebrow text-olive">The studio</p>
@@ -30,7 +30,7 @@ export function StudioIntro() {
           </Reveal>
         </div>
 
-        <div className="mt-24 grid grid-cols-12 gap-4 md:gap-6">
+        <div className="mt-16 grid grid-cols-12 md:mt-24 gap-4 md:gap-6">
           <ImageReveal className="relative col-span-12 aspect-[4/3] md:col-span-7 md:aspect-[16/11]">
             <Photo name="bathMarble" sizes="(min-width: 768px) 58vw, 100vw" />
           </ImageReveal>

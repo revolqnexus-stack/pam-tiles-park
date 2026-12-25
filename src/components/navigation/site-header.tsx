@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { business } from "@/data/business";
 import { EASE } from "@/components/ui/reveal";
 import { useWishlist } from "@/components/wishlist/wishlist-store";
+import { Wordmark } from "./wordmark";
 
 export const primaryNav = [
   { href: "/collections", label: "Collections" },
@@ -65,11 +66,12 @@ export function SiteHeader() {
       } ${tone}`}
     >
       <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-6 px-6 md:h-20 lg:px-12">
-        <Link href="/" className="group flex flex-col leading-none" aria-label={`${business.name}, home`}>
-          <span className="text-sm font-semibold tracking-[0.32em]">SRI SUDHAKAR</span>
-          <span className={`mt-1 text-xs font-medium tracking-[0.18em] ${transparent ? "text-chalk/75" : "text-ink-soft"}`}>
-            TILES STUDIO · PRODDATUR
-          </span>
+        <Link
+          href="/"
+          className="shrink-0 py-2 transition-opacity duration-300 ease-soft hover:opacity-75"
+          aria-label={`${business.name}, home`}
+        >
+          <Wordmark muted={transparent ? "text-chalk/75" : "text-ink-soft"} />
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">
@@ -104,10 +106,12 @@ export function SiteHeader() {
           </Link>
           <Link
             href="/collections"
-            className={`hidden min-h-11 items-center border px-6 button-sm uppercase tracking-[0.14em] transition-colors duration-300 ease-soft md:inline-flex ${
-              transparent
-                ? "border-chalk/50 hover:border-chalk hover:bg-chalk hover:text-graphite"
-                : "border-graphite bg-graphite text-chalk hover:border-olive hover:bg-olive"
+            // Over the homepage hero, the hero's own buttons lead. This one
+            // fades in once the visitor scrolls past, so the two never compete.
+            tabIndex={transparent ? -1 : undefined}
+            aria-hidden={transparent || undefined}
+            className={`hidden min-h-11 items-center border border-graphite bg-graphite px-6 button-sm uppercase tracking-[0.14em] text-chalk transition-[opacity,background-color,border-color] duration-300 ease-soft hover:border-olive hover:bg-olive md:inline-flex ${
+              transparent ? "pointer-events-none opacity-0" : "opacity-100"
             }`}
           >
             Explore Collections

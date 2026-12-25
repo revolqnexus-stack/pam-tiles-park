@@ -29,7 +29,7 @@ export function TaglineReveal() {
 
   return (
     <section aria-label="Our belief" className="bg-ivory">
-      <div className="mx-auto max-w-[90rem] px-6 py-24 lg:px-12">
+      <div className="mx-auto max-w-[90rem] px-6 py-20 md:py-24 lg:px-12">
         <div ref={ref} className="mx-auto max-w-4xl">
           <p className="eyebrow text-olive">Our belief</p>
           <p className="heading-1 mt-8 text-graphite md:text-6xl lg:text-7xl">

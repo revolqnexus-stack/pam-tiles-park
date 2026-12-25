@@ -20,7 +20,7 @@ export async function getGalleryItems(limit?: number): Promise<(GalleryItem & { 
     related: item.relatedProducts
       .map((slug) => products.find((p) => p.slug === slug))
       .filter((p) => p !== undefined)
-      .map((p) => ({ slug: p.slug, name: p.name })),
+      .map((p) => ({ slug: p.slug, name: p.name, image: p.image, isDemo: p.isDemo })),
   }));
   return typeof limit === "number" ? items.slice(0, limit) : items;
 }
