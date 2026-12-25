@@ -1,0 +1,77 @@
+"use client";
+
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
+import { ButtonLink } from "@/components/ui/button";
+import { Photo } from "@/components/ui/photo";
+import { EASE } from "@/components/ui/reveal";
+
+export function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "18%"]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1.04, reduce ? 1.04 : 1.12]);
+
+  const rise = (delay: number) => ({
+    initial: { opacity: 0, y: reduce ? 0 : 32 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 1, ease: EASE, delay },
+  });
+
+  return (
+    <section ref={ref} aria-labelledby="hero-title" className="on-dark relative isolate flex h-[100svh] min-h-[40rem] items-end overflow-hidden bg-graphite text-chalk">
+      <motion.div className="absolute inset-0 -z-10" style={{ y, scale }}>
+        <motion.div
+          className="absolute inset-0"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.6, ease: EASE }}
+        >
+          <Photo name="heroLiving" priority sizes="100vw" className="object-[30%_center]" />
+        </motion.div>
+      </motion.div>
+      {/* Flat overlay for legibility; no gradient */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-graphite/45" />
+
+      <div className="mx-auto w-full max-w-[90rem] px-6 pb-24 lg:px-12">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <motion.p {...rise(0.2)} className="eyebrow text-chalk/80">
+              Architectural surfaces · Proddatur
+            </motion.p>
+            <h1 id="hero-title" className="display-1 mt-6 max-w-[680px]">
+              <motion.span {...rise(0.35)} className="hero-text block pb-1">
+                Spaces deserve
+              </motion.span>
+              <motion.span {...rise(0.5)} className="hero-text block pb-2">
+                beautiful foundations.
+              </motion.span>
+            </h1>
+            <motion.p {...rise(0.7)} className="body-1 mt-8 max-w-[680px] text-chalk/85">
+              Discover thoughtfully curated tiles and surfaces for the spaces you call home.
+            </motion.p>
+            <motion.div {...rise(0.85)} className="mt-12 flex flex-col gap-4 sm:flex-row">
+              <ButtonLink href="/collections" variant="light" icon={<span aria-hidden>→</span>}>
+                Explore Collections
+              </ButtonLink>
+              <ButtonLink href="/showroom" variant="outline-light">
+                Visit Our Showroom
+              </ButtonLink>
+            </motion.div>
+          </div>
+
+          <motion.div {...rise(1.1)} className="hidden items-end justify-end gap-6 lg:col-span-4 lg:flex">
+            <p className="caption-5 max-w-48 text-right text-chalk/60">Illustrative photography. Showroom images coming soon.</p>
+            <a href="#studio" className="group flex flex-col items-center gap-4" aria-label="Scroll to the studio introduction">
+              <span className="caption-4 uppercase tracking-[0.2em] text-chalk/70 [writing-mode:vertical-rl]">Scroll</span>
+              <span className="relative block h-16 w-px overflow-hidden bg-chalk/25">
+                <span className="absolute inset-0 animate-scroll-cue bg-chalk" />
+              </span>
+            </a>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,35 @@
+/**
+ * Brands associated with the showroom in public dealer listings.
+ *
+ * `relationship` describes what we actually know:
+ *  - "listed": appears in public dealer listings only (not confirmed)
+ *  - "confirmed-stockist": the owner confirmed the showroom stocks this brand
+ *  - "authorised-dealer": authorisation confirmed with documentation
+ *
+ * Never upgrade a relationship without confirmation from the owner. Logos may
+ * only be added once permission is granted; until then names render as text.
+ */
+export type BrandRelationship = "listed" | "confirmed-stockist" | "authorised-dealer";
+
+export type Brand = {
+  id: string;
+  name: string;
+  relationship: BrandRelationship;
+  /** Path to an approved logo file. null until permission is granted. */
+  logo: string | null;
+  show: boolean;
+};
+
+export const brands: Brand[] = [
+  { id: "varmora", name: "Varmora", relationship: "listed", logo: null, show: true },
+  { id: "creanza", name: "Creanza", relationship: "listed", logo: null, show: true },
+  { id: "orient-bell", name: "Orient Bell", relationship: "listed", logo: null, show: true },
+];
+
+/** Toggle the homepage brand section on or off. */
+export const showBrandSection = true;
+
+export function brandName(id: string | null): string | null {
+  if (!id) return null;
+  return brands.find((b) => b.id === id)?.name ?? null;
+}
