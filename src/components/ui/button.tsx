@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 type Variant = "solid" | "outline" | "light" | "outline-light" | "olive";
 
 const base =
-  "group/btn inline-flex min-h-11 items-center justify-center gap-3 px-6 py-3 button-sm uppercase tracking-[0.14em] transition-[background-color,color,border-color,transform] duration-300 ease-soft active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 select-none";
+  "group/btn inline-flex min-h-11 items-center justify-center gap-3 rounded-full px-6 py-3 button-sm uppercase tracking-[0.14em] transition-[background-color,color,border-color,transform] duration-300 ease-soft active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 select-none";
 
 const variants: Record<Variant, string> = {
   solid: "bg-graphite text-chalk border border-graphite hover:bg-olive hover:border-olive",

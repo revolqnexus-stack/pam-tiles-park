@@ -2,7 +2,7 @@
 
 import { Maximize2 } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Photo } from "@/components/ui/photo";
 import { roomRenders } from "@/data/renders";
 
@@ -29,8 +29,40 @@ export function CardMedia({ slug, name, image, imageAlt, roomImage, sizeLabel, s
   const render = roomRenders[slug];
   const show = pinned ? "opacity-100" : "opacity-0 group-hover:opacity-100";
 
+  // Desktop cursor: a small "View" disc follows the pointer over the image.
+  // The card link covers the whole card, so listen on the article itself.
+  const boxRef = useRef<HTMLDivElement>(null);
+  const cursorRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const box = boxRef.current;
+    const disc = cursorRef.current;
+    const card = box?.closest("article");
+    if (!box || !disc || !card || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const onMove = (e: PointerEvent) => {
+      const r = box.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      const inside = x >= 0 && y >= 0 && x <= r.width && y <= r.height;
+      const overButton = (e.target as HTMLElement).closest("button");
+      const on = inside && !overButton;
+      disc.style.opacity = on ? "1" : "0";
+      disc.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${on ? 1 : 0.6})`;
+      card.style.cursor = on ? "none" : "";
+    };
+    const onLeave = () => {
+      disc.style.opacity = "0";
+      card.style.cursor = "";
+    };
+    card.addEventListener("pointermove", onMove);
+    card.addEventListener("pointerleave", onLeave);
+    return () => {
+      card.removeEventListener("pointermove", onMove);
+      card.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
+
   return (
-    <>
+    <div ref={boxRef} className="absolute inset-0">
       <Photo
         name={image}
         alt={imageAlt}
@@ -71,6 +103,13 @@ export function CardMedia({ slug, name, image, imageAlt, roomImage, sizeLabel, s
         <Maximize2 aria-hidden className="size-3.5" strokeWidth={1.5} />
         {pinned ? "Slab" : "At scale"}
       </button>
-    </>
+      <span
+        ref={cursorRef}
+        aria-hidden
+        className="card-cursor-disc pointer-events-none absolute top-0 left-0 z-20 grid size-20 place-items-center rounded-full bg-chalk/90 button-xsm uppercase tracking-[0.14em] text-graphite backdrop-blur-sm"
+      >
+        View
+      </span>
+    </div>
   );
 }

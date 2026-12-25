@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { business } from "@/data/business";
 import { FloorLayers, FloorSwitcher, useFloorSwitcher } from "./floor-switcher";
+import { TileIntro } from "./tile-intro";
 import { ButtonLink } from "@/components/ui/button";
 import { Photo } from "@/components/ui/photo";
 import { EASE } from "@/components/ui/reveal";
@@ -40,6 +41,7 @@ export function Hero() {
       </motion.div>
       {/* Flat overlay for legibility; no gradient */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-graphite/45" />
+      <TileIntro />
 
       <div className="mx-auto w-full max-w-[90rem] px-6 pb-24 lg:px-12">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">

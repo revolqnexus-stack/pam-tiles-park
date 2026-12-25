@@ -19,7 +19,7 @@ export function Photo({ name, alt, fill = true, className = "", sizes = "100vw",
     src: img.src,
     alt: alt ?? img.alt,
     sizes,
-    className: `bg-stone object-cover ${className}`,
+    className: `photo-skeleton bg-stone object-cover ${className}`,
     ...rest,
   };
   return fill ? <Image {...common} alt={common.alt} fill /> : <Image {...common} alt={common.alt} width={img.width} height={img.height} />;

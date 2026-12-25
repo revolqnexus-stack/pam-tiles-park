@@ -92,11 +92,16 @@ export function buildMessage(input: MessageInput): string {
     case "general":
     default:
       if (input.products && input.products.length > 0) {
-        lines.push("I have shortlisted these surfaces:", "");
+        lines.push(`I have shortlisted ${input.products.length} ${input.products.length === 1 ? "surface" : "surfaces"} on your website:`);
         input.products.forEach((p, i) => {
-          lines.push(`${i + 1}. ${clean(p.name)} (${clean(p.category)}, ${clean(p.finish)}${p.size ? `, ${clean(p.size)}` : ""})`);
+          // Name in bold (WhatsApp *markup*), then the spec line and link
+          lines.push("", `${i + 1}. *${clean(p.name)}*`);
+          const spec = [clean(p.category), clean(p.finish), p.size ? clean(p.size) : "Size to confirm"];
+          lines.push(`   ${spec.join(" · ")}`);
+          if (p.referenceCode) lines.push(`   Ref: ${clean(p.referenceCode)}`);
+          if (p.url) lines.push(`   ${p.url}`);
         });
-        lines.push("", "Could you share details and availability?");
+        lines.push("", "Could you share prices and availability?");
       } else {
         lines.push("I have a question about tiles and surfaces.");
       }

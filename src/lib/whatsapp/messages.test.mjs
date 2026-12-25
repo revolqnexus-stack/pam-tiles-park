@@ -38,6 +38,33 @@ test("quotation includes calculator figures", () => {
   assert.match(msg, /Wastage allowance: 8%/);
 });
 
+test("shortlist lists every tile with its size and link", () => {
+  const msg = buildMessage({
+    kind: "general",
+    businessName,
+    products: [
+      { name: "Statuario Bianco", category: "Marble look", finish: "Glossy", size: "1600 × 800 mm", url: "https://example.com/collections/statuario-bianco" },
+      { name: "Teak Deck", category: "Wood look", finish: "Matte" },
+    ],
+  });
+  assert.equal(
+    msg,
+    [
+      "Hello Sri Sudhakar Tiles Studio.",
+      "I have shortlisted 2 surfaces on your website:",
+      "",
+      "1. *Statuario Bianco*",
+      "   Marble look · Glossy · 1600 × 800 mm",
+      "   https://example.com/collections/statuario-bianco",
+      "",
+      "2. *Teak Deck*",
+      "   Wood look · Matte · Size to confirm",
+      "",
+      "Could you share prices and availability?",
+    ].join("\n"),
+  );
+});
+
 test("free text is trimmed and length limited", () => {
   const msg = buildMessage({ kind: "general", businessName, message: "  hi   there  ", name: "x".repeat(900) });
   assert.match(msg, /\n\nhi there\n/);

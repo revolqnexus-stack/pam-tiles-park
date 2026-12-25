@@ -1,20 +1,22 @@
 "use client";
 
-import { Columns2, Eye, ImageUp, PenLine, RotateCcw, X } from "lucide-react";
+import { Columns2, Download, Eye, ImageUp, PenLine, RotateCcw, Share2, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { business } from "@/data/business";
 import { WhatsAppIcon } from "@/components/enquiry/whatsapp-icon";
 import { useEnquiry } from "@/components/enquiry/enquiry-provider";
 import { buttonClass } from "@/components/ui/button";
 import { WishlistButton } from "@/components/wishlist/wishlist-button";
 import { collectionName, finishName, spaces } from "@/data/categories";
 import { getImage, imageUrl } from "@/data/images";
-import { formatSize } from "@/lib/format";
-import type { Quad } from "@/lib/visualizer/perspective";
+import { formatSize, siteUrl } from "@/lib/format";
+import type { Point, Quad } from "@/lib/visualizer/perspective";
+import type { TileSpec } from "@/lib/visualizer/render";
 import { defaultCalibration, sampleRooms, type Calibration } from "@/lib/visualizer/rooms";
-import { productLine } from "@/lib/whatsapp";
+import { buildMessage, productLine } from "@/lib/whatsapp";
 import type { Product, SpaceId } from "@/types/product";
-import { SurfaceStage } from "./surface-stage";
+import { SurfaceStage, type ExportFn } from "./surface-stage";
 
 const MAX_BYTES = 15 * 1024 * 1024;
 
@@ -26,10 +28,27 @@ function textureFor(p: Product) {
   return imageUrl(p.image, 700);
 }
 
-/** Tiles across the plane, assuming the outlined floor is roughly 4 m wide. */
-function baseTilesAcross(p: Product | undefined) {
-  const length = p?.size?.lengthMm ?? 600;
-  return Math.min(30, Math.max(2, 4000 / length));
+/** Real tile size and how it is laid. Unknown sizes preview as 600 × 600 mm. */
+function tileSpec(p: Product | undefined): TileSpec | null {
+  if (!p) return null;
+  return {
+    lengthMm: p.size?.lengthMm ?? 600,
+    widthMm: p.size?.widthMm ?? 600,
+    wood: p.category === "wood-look" || p.slug === "teak-deck",
+    glossy: p.finish === "glossy",
+    // Herringbone, chevron and mosaic photos already show the laid pattern,
+    // with roughly five plank lengths across one photo. The teak photo is a
+    // laid deck too, about one plank length across.
+    patternPieces: /mosaic/i.test(p.appearance) ? 2 : /herringbone|chevron/i.test(p.appearance) ? 5 : p.slug === "teak-deck" ? 2 : undefined,
+  };
+}
+
+/** Orders four tapped points as far left, far right, near right, near left. */
+function orderCorners(points: Point[]): Quad {
+  const byY = [...points].sort((a, b) => a.y - b.y);
+  const [fl, fr] = byY.slice(0, 2).sort((a, b) => a.x - b.x);
+  const [nl, nr] = byY.slice(2).sort((a, b) => a.x - b.x);
+  return [fl, fr, nr, nl];
 }
 
 export function MySpace({ products }: { products: Product[] }) {
@@ -46,7 +65,10 @@ export function MySpace({ products }: { products: Product[] }) {
     return products.some((p) => p.slug === fromUrl) ? (fromUrl as string) : products[0]?.slug;
   });
   const [compareSlug, setCompareSlug] = useState<string | null>(null);
-  const [scale, setScale] = useState(1);
+  const [placing, setPlacing] = useState<number | null>(null);
+  const [shareNote, setShareNote] = useState<string | null>(null);
+  const [sharing, setSharing] = useState(false);
+  const exportRef = useRef<ExportFn | null>(null);
   const [grout, setGrout] = useState(true);
   const [showOriginal, setShowOriginal] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -77,8 +99,8 @@ export function MySpace({ products }: { products: Product[] }) {
     aspect,
     calibration,
     texture: p ? textureFor(p) : null,
-    tileRatio: p?.size ? p.size.widthMm / p.size.lengthMm : 1,
-    tilesAcross: baseTilesAcross(p) / scale,
+    tile: tileSpec(p),
+    nearWidthM: calibration.nearWidthM,
     grout,
     showOriginal,
   });
@@ -99,7 +121,8 @@ export function MySpace({ products }: { products: Product[] }) {
     img.onload = () => {
       setSource({ kind: "upload", url, aspect: img.naturalWidth / img.naturalHeight, name: file.name });
       setCalibration(defaultCalibration);
-      setEditing(true);
+      setEditing(false);
+      setPlacing(0);
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
@@ -113,6 +136,79 @@ export function MySpace({ products }: { products: Product[] }) {
     setSource({ kind: "sample", id });
     setCalibration(r.calibration);
     setEditing(false);
+    setPlacing(null);
+  };
+
+  const onPlace = (point: Point) => {
+    if (placing === null) return;
+    const points = [...calibration.mask.slice(0, placing), point];
+    if (points.length < 4) {
+      const mask = [...points, ...calibration.mask.slice(points.length)] as Quad;
+      setCalibration((c) => ({ ...c, mask }));
+      setPlacing(points.length);
+      return;
+    }
+    setCalibration((c) => ({ ...c, mask: orderCorners(points) }));
+    setPlacing(null);
+  };
+
+  const caption = product
+    ? `${business.name} · ${product.name}${product.size ? ` · ${formatSize(product.size)}` : ""} · Illustrative preview`
+    : business.name;
+
+  const savePicture = async () => {
+    const blob = await exportRef.current?.(caption);
+    if (!blob || !product) return null;
+    return new File([blob], `${product.slug}-in-my-room.jpg`, { type: "image/jpeg" });
+  };
+
+  const download = (file: File) => {
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = file.name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const sharePicture = async () => {
+    if (!product) return;
+    setSharing(true);
+    setShareNote(null);
+    try {
+      const file = await savePicture();
+      if (!file) {
+        setShareNote("The picture could not be made. Check the floor outline and try again.");
+        return;
+      }
+      const text = buildMessage({
+        kind: "product",
+        businessName: business.name,
+        product: productLine(product, siteUrl()),
+        roomType: spaces.find((s) => s.id === roomType)?.name,
+        message: "I tried this tile on a photo of my room with your website.",
+      });
+      if (navigator.canShare?.({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], text });
+        } catch (e) {
+          if ((e as DOMException).name !== "AbortError") setShareNote("Sharing did not open. Use Save picture and attach it in WhatsApp.");
+        }
+        return;
+      }
+      // Desktop: save the picture, then open the WhatsApp message to attach it to
+      download(file);
+      setShareNote("Picture saved. Attach it to the WhatsApp message that opens next.");
+      openEnquiry({ kind: "product", product: productLine(product, siteUrl()), productSlug: product.slug, roomType: spaces.find((s) => s.id === roomType)?.name });
+    } finally {
+      setSharing(false);
+    }
+  };
+
+  const savePictureOnly = async () => {
+    const file = await savePicture();
+    if (file) download(file);
+    else setShareNote("The picture could not be made. Check the floor outline and try again.");
   };
 
   const resetOutline = () => setCalibration(room ? room.calibration : defaultCalibration);
@@ -137,6 +233,9 @@ export function MySpace({ products }: { products: Product[] }) {
           <SurfaceStage
             {...stageProps(product)}
             editing={editing}
+            placing={placing}
+            onPlace={onPlace}
+            exportRef={exportRef}
             onMaskChange={(mask: Quad) => setCalibration((c) => ({ ...c, mask }))}
             label={compare ? `A · ${product?.name ?? ""}` : undefined}
           />
@@ -148,7 +247,7 @@ export function MySpace({ products }: { products: Product[] }) {
             type="button"
             onClick={() => setEditing((e) => !e)}
             aria-pressed={editing}
-            className={`inline-flex min-h-11 items-center gap-2 border px-4 button-sm transition-colors duration-300 ease-soft ${
+            className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 button-sm transition-colors duration-300 ease-soft ${
               editing ? "border-graphite bg-graphite text-chalk" : "border-line hover:border-graphite"
             }`}
           >
@@ -163,7 +262,7 @@ export function MySpace({ products }: { products: Product[] }) {
             onKeyDown={(e) => (e.key === " " || e.key === "Enter") && setShowOriginal(true)}
             onKeyUp={() => setShowOriginal(false)}
             onBlur={() => setShowOriginal(false)}
-            className="inline-flex min-h-11 items-center gap-2 border border-line px-4 button-sm hover:border-graphite"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 button-sm hover:border-graphite"
           >
             <Eye aria-hidden className="size-4" strokeWidth={1.5} />
             Hold to see original
@@ -176,7 +275,7 @@ export function MySpace({ products }: { products: Product[] }) {
         </div>
         {editing && (
           <p className="body-6 mt-4 max-w-2xl text-ink-soft">
-            Drag the four squares to the corners of the floor you want to cover. The top two are the far edge, the bottom two
+            Drag the four dots to the corners of the floor you want to cover. The top two are the far edge, the bottom two
             are nearest to you. On a keyboard, tab to a corner and use the arrow keys.
           </p>
         )}
@@ -210,7 +309,7 @@ export function MySpace({ products }: { products: Product[] }) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => chooseSample(r.id)}
-                    className={`min-h-11 border px-4 body-5 transition-colors duration-300 ease-soft ${
+                    className={`min-h-11 rounded-full border px-4 body-5 transition-colors duration-300 ease-soft ${
                       active ? "border-graphite bg-graphite text-chalk" : "border-line hover:border-graphite"
                     }`}
                   >
@@ -286,9 +385,18 @@ export function MySpace({ products }: { products: Product[] }) {
           <div className="mt-6 flex flex-col gap-4">
             <label className="flex flex-col gap-2">
               <span className="flex justify-between title-4">
-                Tile scale <span className="caption-5 text-ink-soft">{Math.round(scale * 100)}%</span>
+                Floor width at the front <span className="caption-5 text-ink-soft tabular-nums">{calibration.nearWidthM.toFixed(1)} m</span>
               </span>
-              <input type="range" min={0.4} max={2.5} step={0.05} value={scale} onChange={(e) => setScale(Number(e.target.value))} className="h-11 accent-olive" />
+              <input
+                type="range"
+                min={1}
+                max={10}
+                step={0.1}
+                value={calibration.nearWidthM}
+                onChange={(e) => setCalibration((c) => ({ ...c, nearWidthM: Number(e.target.value) }))}
+                className="h-11 accent-olive"
+              />
+              <span className="caption-5 text-ink-soft">Tiles are drawn at their real size, so set this to the width of the marked floor nearest you.</span>
             </label>
             <label className="flex flex-col gap-2">
               <span className="flex justify-between title-4">
@@ -348,9 +456,29 @@ export function MySpace({ products }: { products: Product[] }) {
           </div>
         </section>
 
+        <section aria-labelledby="step-share">
+          <h2 id="step-share" className={stepTitle}>
+            05 · Send this picture
+          </h2>
+          <p className="body-6 mt-2 text-ink-soft">Show your family, or send it to the showroom so they know exactly what you mean.</p>
+          <div className="mt-4 flex flex-col gap-2">
+            <button type="button" onClick={sharePicture} disabled={!product || sharing} className={buttonClass("olive", "w-full")}>
+              <Share2 aria-hidden className="size-4" strokeWidth={1.5} /> {sharing ? "Preparing picture" : "Share on WhatsApp"}
+            </button>
+            <button type="button" onClick={savePictureOnly} disabled={!product} className={buttonClass("outline", "w-full")}>
+              <Download aria-hidden className="size-4" strokeWidth={1.5} /> Save picture
+            </button>
+            {shareNote && (
+              <p role="status" className="caption-5 text-ink-soft">
+                {shareNote}
+              </p>
+            )}
+          </div>
+        </section>
+
         <section aria-labelledby="step-quote" className="bg-chalk p-6">
           <h2 id="step-quote" className={stepTitle}>
-            05 · Request a quotation
+            06 · Request a quotation
           </h2>
           <p className="body-6 mt-2 text-ink-soft">Send the surface and room type to the showroom on WhatsApp. Bring your photo when you visit.</p>
           <button type="button" onClick={requestQuote} disabled={!product} className={buttonClass("olive", "mt-4 w-full")}>

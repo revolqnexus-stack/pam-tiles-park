@@ -1,4 +1,5 @@
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
 import { business } from "@/data/business";
 import { reviews } from "@/data/reviews";
@@ -38,26 +39,33 @@ export function ReviewsSection() {
             </ul>
           ) : (
             <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
-              <div className="border border-line bg-ivory p-8 md:p-12">
-                <div className="flex gap-1 text-bronze" aria-hidden>
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="size-4" strokeWidth={1.5} />
-                  ))}
+              <div className="relative isolate overflow-hidden bg-graphite text-chalk">
+                <Photo name="livingOak" sizes="(min-width: 1024px) 45vw, 92vw" className="-z-10 opacity-45" />
+                <span aria-hidden className="absolute inset-0 -z-10 bg-graphite/40" />
+                <span aria-hidden className="pointer-events-none absolute -top-6 right-6 font-serif text-9xl text-bronze/60 md:right-10">
+                  “
+                </span>
+                <div className="flex min-h-80 flex-col justify-end gap-4 p-6 md:p-10">
+                  <p className="eyebrow text-chalk/70">Customer stories</p>
+                  <p className="heading-3 max-w-md text-balance">
+                    Real rooms, in their owners’ <em>own words.</em> Coming soon.
+                  </p>
+                  <p className="body-6 max-w-md text-chalk/75">
+                    We only publish reviews from real customers, with their permission. Until then, read what people say
+                    about the studio on its Google listing.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    <a
+                      href={business.location.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-chalk px-5 button-sm uppercase tracking-[0.14em] text-graphite transition-transform duration-300 ease-soft hover:-translate-y-0.5 active:scale-[0.98]"
+                    >
+                      Read reviews on Google
+                      <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
+                    </a>
+                  </div>
                 </div>
-                <p className="heading-4 mt-6">Customer stories are being collected.</p>
-                <p className="body-6 mt-4 max-w-md text-ink-soft">
-                  We only publish reviews from real customers, with their permission. Until then, you can read what people
-                  say about the studio on its Google listing.
-                </p>
-                <a
-                  href={business.location.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-flex min-h-11 items-center gap-2 button-sm uppercase tracking-[0.14em] text-graphite"
-                >
-                  <span className="link-line">Read reviews on Google</span>
-                  <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
-                </a>
               </div>
             </Reveal>
           )}

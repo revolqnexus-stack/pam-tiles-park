@@ -31,7 +31,7 @@ export function EnquiryTray({ catalogue }: { catalogue: TrayItem[] }) {
     setOpen(false);
     openEnquiry({
       kind: "general",
-      products: saved.map((p) => ({ name: p.name, category: p.category, finish: p.finish, size: p.size, referenceCode: p.referenceCode })),
+      products: saved.map((p) => ({ name: p.name, category: p.category, finish: p.finish, size: p.size, referenceCode: p.referenceCode, url: p.url })),
     });
   };
 

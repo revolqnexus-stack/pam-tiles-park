@@ -30,18 +30,23 @@ export function StudioIntro() {
           </Reveal>
         </div>
 
-        <div className="mt-16 grid grid-cols-12 md:mt-24 gap-4 md:gap-6">
-          <ImageReveal className="relative col-span-12 aspect-[4/3] md:col-span-7 md:aspect-[16/11]">
-            <Photo name="bathMarble" sizes="(min-width: 768px) 58vw, 100vw" />
+        <div className="mt-16 grid grid-cols-12 items-end gap-4 md:mt-20 md:gap-6">
+          <ImageReveal className="relative col-span-12 aspect-[4/3] md:col-span-8 md:aspect-[16/10]">
+            <Photo name="bathMarble" sizes="(min-width: 768px) 62vw, 100vw" />
+            <span className="glass absolute bottom-4 left-4 rounded-full px-3 py-1.5 caption-4 uppercase tracking-[0.14em] text-graphite md:bottom-6 md:left-6">
+              Room
+            </span>
           </ImageReveal>
-          <div className="col-span-8 col-start-5 flex flex-col gap-6 md:col-span-4 md:col-start-9 md:pt-24">
-            <ImageReveal delay={0.15} className="relative aspect-[3/4]">
-              <Photo name="texGraphiteStone" sizes="(min-width: 768px) 33vw, 66vw" />
+          <div className="col-span-12 grid grid-cols-2 gap-4 md:col-span-4 md:grid-cols-1 md:gap-6">
+            <ImageReveal delay={0.15} className="relative aspect-square md:aspect-[4/5]">
+              <Photo name="texGraphiteStone" sizes="(min-width: 768px) 30vw, 46vw" />
+              <span className="glass absolute bottom-4 left-4 rounded-full px-3 py-1.5 caption-4 uppercase tracking-[0.14em] text-graphite">
+                Surface
+              </span>
             </ImageReveal>
-            <Reveal delay={0.2}>
-              <p className="caption-5 text-ink-soft">
-                Marble look walls, stone look floors. Illustrative photography.
-              </p>
+            <Reveal delay={0.2} className="flex flex-col justify-end gap-2 border-t border-line pt-4">
+              <p className="title-4 text-graphite">Marble look walls, stone look floors.</p>
+              <p className="caption-5 text-ink-soft">Every room starts as a single tile in your hand. Illustrative photography.</p>
             </Reveal>
           </div>
         </div>

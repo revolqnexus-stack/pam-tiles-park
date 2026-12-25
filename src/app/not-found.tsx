@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
-import { Photo } from "@/components/ui/photo";
+import { imageUrl } from "@/data/images";
 
 export default function NotFound() {
   return (
@@ -29,8 +29,30 @@ export default function NotFound() {
           ))}
         </ul>
       </div>
-      <div className="relative hidden aspect-[4/5] lg:col-span-5 lg:col-start-8 lg:block">
-        <Photo name="texCement" sizes="40vw" />
+      {/* One slab cut into tiles, with the tile for this page still missing */}
+      <div aria-hidden className="grid aspect-[4/5] grid-cols-4 grid-rows-5 gap-1 lg:col-span-5 lg:col-start-8">
+        {Array.from({ length: 20 }, (_, i) => {
+          const col = i % 4;
+          const row = Math.floor(i / 4);
+          if (i === 13) {
+            return (
+              <div key={i} className="grid place-items-center border border-dashed border-taupe">
+                <span className="caption-4 uppercase tracking-[0.14em] text-ink-soft">404</span>
+              </div>
+            );
+          }
+          return (
+            <div
+              key={i}
+              className="bg-stone"
+              style={{
+                backgroundImage: `url("${imageUrl("texCalacatta", 900)}")`,
+                backgroundSize: "400% 500%",
+                backgroundPosition: `${(col / 3) * 100}% ${(row / 4) * 100}%`,
+              }}
+            />
+          );
+        })}
       </div>
     </section>
   );

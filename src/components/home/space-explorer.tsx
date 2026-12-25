@@ -39,7 +39,8 @@ export function SpaceExplorer() {
                   sizes="(min-width: 1024px) 50vw, (min-width: 640px) 50vw, 100vw"
                   className="transition-transform duration-[1400ms] ease-soft group-hover:scale-105"
                 />
-                <div aria-hidden className="absolute inset-0 bg-graphite/30 transition-colors duration-700 ease-soft group-hover:bg-graphite/45" />
+                <div aria-hidden className="absolute inset-0 bg-graphite/20 transition-colors duration-700 ease-soft group-hover:bg-graphite/35" />
+                <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-graphite/75 via-graphite/30 to-transparent" />
                 <div className="relative flex flex-col gap-4 p-6 md:flex-row md:items-end md:justify-between md:gap-6 md:p-8">
                   <div className="max-w-sm">
                     <span className="caption-4 text-chalk/75">0{i + 1}</span>

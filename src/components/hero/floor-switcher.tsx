@@ -19,6 +19,8 @@ export function useFloorSwitcher() {
   // 0 is the floor as photographed; 1..n index into heroFloors
   const [active, setActive] = useState(0);
   const [warm, setWarm] = useState(false);
+  // True once the visitor has switched at least once (no sweep on first paint)
+  const [changed, setChanged] = useState(false);
 
   useEffect(() => {
     const start = () => setWarm(true);
@@ -31,13 +33,26 @@ export function useFloorSwitcher() {
   }, []);
 
   const warmUp = useCallback(() => setWarm(true), []);
-  return { active, setActive, warm, warmUp };
+  const choose = useCallback(
+    (i: number) => {
+      if (i !== active) setChanged(true);
+      setActive(i);
+    },
+    [active],
+  );
+  return { active, setActive: choose, warm, warmUp, changed };
 }
 
 export function FloorLayers({ state }: { state: FloorState }) {
   if (!state.warm) return null;
   return (
     <>
+      {/* A band of soft light passes over the room each time the floor changes */}
+      <span
+        key={state.active}
+        aria-hidden
+        className={`floor-sweep pointer-events-none absolute inset-0 z-10 ${state.changed ? "" : "hidden"}`}
+      />
       {heroFloors.map((floor, i) => (
         <Image
           key={floor.slug}
@@ -46,7 +61,7 @@ export function FloorLayers({ state }: { state: FloorState }) {
           fill
           sizes="100vw"
           loading="eager"
-          className={`object-cover object-[30%_center] transition-opacity duration-700 ease-soft ${
+          className={`object-cover object-[30%_center] transition-opacity duration-1000 ease-soft ${
             state.active === i + 1 ? "opacity-100" : "opacity-0"
           }`}
         />

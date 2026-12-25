@@ -9,6 +9,8 @@ export type Calibration = {
   perspective: number;
   /** Depth of the plane relative to its width */
   depth: number;
+  /** Real width of the marked area along its near edge, in metres */
+  nearWidthM: number;
 };
 
 export type SampleRoom = {
@@ -40,6 +42,7 @@ export const sampleRooms: SampleRoom[] = [
       ],
       perspective: 0.9,
       depth: 0.55,
+      nearWidthM: 3.2,
     },
   },
   {
@@ -57,6 +60,7 @@ export const sampleRooms: SampleRoom[] = [
       ],
       perspective: 0.4,
       depth: 0.5,
+      nearWidthM: 1.8,
     },
   },
 ];
@@ -71,4 +75,5 @@ export const defaultCalibration: Calibration = {
   ],
   perspective: 0.4,
   depth: 0.6,
+  nearWidthM: 3,
 };

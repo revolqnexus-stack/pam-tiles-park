@@ -7,7 +7,8 @@ import { useEnquiry } from "@/components/enquiry/enquiry-provider";
 import { buttonClass } from "@/components/ui/button";
 import { Photo } from "@/components/ui/photo";
 import { collectionName, finishName } from "@/data/categories";
-import { formatSize } from "@/lib/format";
+import { formatSize, siteUrl } from "@/lib/format";
+import { productLine } from "@/lib/whatsapp";
 import type { Product } from "@/types/product";
 import { useWishlist } from "./wishlist-store";
 
@@ -32,13 +33,7 @@ export function WishlistView({ products }: { products: Product[] }) {
     );
   }
 
-  const lines = saved.map((p) => ({
-    name: p.name,
-    category: collectionName(p.category),
-    finish: finishName(p.finish),
-    size: p.size ? formatSize(p.size) : undefined,
-    referenceCode: p.referenceCode,
-  }));
+  const lines = saved.map((p) => productLine(p, siteUrl()));
 
   return (
     <div className="grid gap-12 lg:grid-cols-12">
