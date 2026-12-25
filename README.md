@@ -93,4 +93,4 @@ These need a running server and a Chromium binary (`CHROMIUM_PATH`):
 ## Credits
 
 - Photography: [Unsplash](https://unsplash.com/license), illustrative only.
-- Fonts: Cormorant Garamond and Manrope (SIL Open Font License), self hosted.
+- Fonts: Playfair Display, Inter and Space Grotesk (SIL Open Font License), self hosted. Aurora shader adapted from the Revolq site (uses `ogl`).

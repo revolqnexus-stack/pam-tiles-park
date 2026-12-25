@@ -14,8 +14,10 @@
   /* Hairline dividers */
   --color-line: #d9d3c8;
 
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Labels, eyebrows and button text, as on the Revolq sites */
+  --font-mono: var(--font-grotesk), "Space Grotesk", ui-monospace, monospace;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -90,29 +92,37 @@
 
 /* ───────────────────────── Text styles ─────────────────────────
    Every size resolves to a Tailwind scale step. Display headings use the
-   editorial serif at light and regular weights; interface text uses Manrope. */
+   Playfair Display, interface text uses Inter, labels use Space Grotesk. */
 @layer components {
+  /* Playfair is wider than the previous serif, so display sizes step down
+     one notch to keep the same line breaks. */
   .display-1 {
     font-family: var(--font-serif);
-    font-weight: 300;
+    font-weight: 400;
     font-size: var(--text-5xl);
-    line-height: 1;
-    letter-spacing: -0.015em;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
   }
   @media (min-width: 40rem) {
     .display-1 {
-      font-size: var(--text-7xl);
+      font-size: var(--text-6xl);
     }
   }
   @media (min-width: 80rem) {
     .display-1 {
-      font-size: var(--text-8xl);
+      font-size: var(--text-7xl);
     }
+  }
+
+  /* Italic accent inside serif headings, the Revolq signature */
+  :is(.display-1, .heading-1, .heading-2, .heading-3) em {
+    font-style: italic;
+    font-weight: 400;
   }
 
   .heading-1 {
     font-family: var(--font-serif);
-    font-weight: 300;
+    font-weight: 400;
     font-size: var(--text-4xl);
     line-height: var(--text-4xl--line-height);
     letter-spacing: -0.01em;
@@ -198,10 +208,12 @@
     font-weight: 500;
   }
 
+  /* Light lead paragraph, as on the Revolq sites. Smaller text stays at 400
+     for contrast on ivory. */
   .body-1 {
     font-size: var(--text-lg);
     line-height: var(--text-lg--line-height);
-    font-weight: 400;
+    font-weight: 300;
   }
   .body-2 {
     font-size: var(--text-base);
@@ -242,17 +254,19 @@
 
   /* Small uppercase label used above section headings */
   .eyebrow {
+    font-family: var(--font-mono);
     font-size: var(--text-xs);
     line-height: var(--text-xs--line-height);
-    font-weight: 600;
-    letter-spacing: 0.22em;
+    font-weight: 500;
+    letter-spacing: 0.28em;
     text-transform: uppercase;
   }
 
   .button-sm {
+    font-family: var(--font-mono);
     font-size: var(--text-sm);
     line-height: var(--text-sm--line-height);
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.02em;
   }
   .button-md {
@@ -323,6 +337,87 @@
   }
   .fixed-bar-spacer {
     display: none;
+  }
+
+  /* ── Glass ──────────────────────────────────────────────────────────
+     Frosted surfaces in the Revolq manner, tinted from the palette
+     instead of white and cobalt. `glass` sits on ivory, `glass-dark` on
+     photography and graphite. */
+  .glass,
+  .glass-dark {
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid;
+  }
+  .glass {
+    background: linear-gradient(160deg, rgb(250 249 246 / 0.78) 0%, rgb(250 249 246 / 0.5) 55%, rgb(214 208 197 / 0.42) 100%);
+    border-color: rgb(214 208 197 / 0.7);
+    border-top-color: rgb(255 255 255 / 0.85);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.7),
+      0 12px 32px -20px rgb(37 37 34 / 0.35);
+  }
+  .glass-dark {
+    background: linear-gradient(160deg, rgb(250 249 246 / 0.16) 0%, rgb(250 249 246 / 0.05) 55%, rgb(37 37 34 / 0.28) 100%);
+    border-color: rgb(250 249 246 / 0.14);
+    border-top-color: rgb(250 249 246 / 0.26);
+    box-shadow:
+      inset 0 1px 0 rgb(250 249 246 / 0.12),
+      0 12px 32px -20px rgb(0 0 0 / 0.5);
+  }
+  /* Interactive pill inside a glass rail */
+  .glass-pill {
+    border-radius: 9999px;
+    transition:
+      background-color 300ms var(--ease-soft),
+      color 300ms var(--ease-soft),
+      box-shadow 300ms var(--ease-soft),
+      transform 300ms var(--ease-soft);
+  }
+  .glass-pill:hover,
+  .glass-pill[aria-current="page"],
+  .glass-pill[data-active],
+  .glass-pill[aria-expanded="true"] {
+    background-color: rgb(250 249 246 / 0.7);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 1px 6px rgb(37 37 34 / 0.08);
+  }
+  .glass-dark .glass-pill:hover,
+  .glass-dark .glass-pill[aria-current="page"],
+  .glass-dark .glass-pill[data-active],
+  .glass-dark .glass-pill[aria-expanded="true"] {
+    background-color: rgb(250 249 246 / 0.14);
+    box-shadow: inset 0 1px 0 rgb(250 249 246 / 0.16);
+  }
+  .glass-pill:active {
+    transform: scale(0.98);
+  }
+
+  /* ── Section seam ────────────────────────────────────────────────────
+     A soft, slowly moving band of frosted light where two sections meet,
+     after Revolq's liquid boundary. See components/ui/section-seam.tsx. */
+  .seam {
+    position: relative;
+    z-index: 10;
+    height: 0;
+    pointer-events: none;
+  }
+  .seam > svg {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 48px;
+    top: -24px;
+    display: block;
+  }
+  .seam::after {
+    /* The hairline that keeps the edge crisp under the soft band */
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.35;
   }
 
   .scrollbar-none {

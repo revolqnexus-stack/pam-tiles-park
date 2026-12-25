@@ -43,12 +43,12 @@ export function Hero() {
             <motion.p {...rise(0.2)} className="eyebrow text-chalk/80">
               Architectural surfaces · Proddatur
             </motion.p>
-            <h1 id="hero-title" className="display-1 mt-6 max-w-[680px]">
+            <h1 id="hero-title" className="display-1 mt-6 max-w-3xl">
               <motion.span {...rise(0.35)} className="hero-text block pb-1">
                 Spaces deserve
               </motion.span>
               <motion.span {...rise(0.5)} className="hero-text block pb-2">
-                beautiful foundations.
+                <em>beautiful foundations.</em>
               </motion.span>
             </h1>
             <motion.p {...rise(0.7)} className="body-1 mt-8 max-w-[680px] text-chalk/85">
@@ -60,18 +60,18 @@ export function Hero() {
               <ButtonLink
                 href="/collections"
                 variant="light"
-                className="w-full sm:w-auto"
+                className="w-full rounded-full sm:w-auto"
                 icon={<span aria-hidden className="transition-transform duration-500 ease-soft group-hover/btn:translate-x-1">→</span>}
               >
                 Explore Collections
               </ButtonLink>
               <Link
                 href="/showroom"
-                className="group/sr inline-flex min-h-11 items-center gap-3 text-chalk transition-colors duration-300 ease-soft hover:text-stone"
+                className="glass-dark group/sr inline-flex min-h-11 items-center gap-3 rounded-full py-2 pr-6 pl-4 text-chalk transition-[color,transform] duration-300 ease-soft hover:text-stone active:scale-[0.98]"
               >
                 <MapPin aria-hidden className="size-4 shrink-0 opacity-75" strokeWidth={1.5} />
                 <span className="flex flex-col gap-1">
-                  <span className="link-line link-line-static button-sm uppercase tracking-[0.14em]">
+                  <span className="button-sm uppercase tracking-[0.14em]">
                     Visit the showroom
                   </span>
                   <span className="caption-5 text-chalk/70">

@@ -12,7 +12,7 @@ export function StudioIntro() {
             <h2 id="studio-title" className="heading-1 mt-6 text-graphite">
               More than a surface.
               <br />
-              A feeling that stays.
+              <em>A feeling that stays.</em>
             </h2>
           </Reveal>
           <Reveal delay={0.1} className="flex flex-col gap-6 lg:col-span-5 lg:col-start-8 lg:pt-16">

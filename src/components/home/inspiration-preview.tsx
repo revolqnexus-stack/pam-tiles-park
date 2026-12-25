@@ -12,7 +12,7 @@ export function InspirationPreview({ items }: { items: GalleryItem[] }) {
             <span id="inspiration-title">
               Find the feeling.
               <br />
-              Then find the surface.
+              <em>Then find the surface.</em>
             </span>
           }
           intro="Rooms we admire, each paired with a catalogue surface of a similar look. Tap an image for details, or follow the surface beneath it."

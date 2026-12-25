@@ -12,7 +12,7 @@ export function ShowroomSection() {
             <Reveal>
               <p className="eyebrow text-stone">Visit the showroom</p>
               <h2 id="showroom-title" className="heading-1 mt-6">
-                Come see the surfaces in person.
+                Come see the surfaces <em>in person.</em>
               </h2>
               <p className="body-3 mt-6 max-w-md text-chalk/75">
                 Colour, texture and sheen are best judged in daylight, under your hand. Bring your measurements or a photo

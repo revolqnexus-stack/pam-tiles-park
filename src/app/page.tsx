@@ -8,6 +8,7 @@ import { SpaceExplorer } from "@/components/home/space-explorer";
 import { StudioIntro } from "@/components/home/studio-intro";
 import { TaglineReveal } from "@/components/home/tagline-reveal";
 import { ToolsFeature } from "@/components/home/tools-feature";
+import { SectionSeam } from "@/components/ui/section-seam";
 import { business } from "@/data/business";
 import { getProducts } from "@/lib/catalogue";
 import { getGalleryItems } from "@/lib/inspiration";
@@ -40,14 +41,23 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
+      <SectionSeam tone="dark" />
       <StudioIntro />
+      <SectionSeam />
       <SpaceExplorer />
+      <SectionSeam />
       <TaglineReveal />
+      <SectionSeam />
       <FeaturedCollections products={products} />
+      <SectionSeam />
       <ToolsFeature />
+      <SectionSeam />
       <InspirationPreview items={galleryItems} />
+      <SectionSeam />
       <BrandSection />
+      <SectionSeam />
       <ReviewsSection />
+      <SectionSeam tone="dark" />
       <ShowroomSection />
     </>
   );

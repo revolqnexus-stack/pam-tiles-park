@@ -1,16 +1,21 @@
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
-import { Wordmark } from "@/components/navigation/wordmark";
+import { Suspense } from "react";
 import { business } from "@/data/business";
 import { collections } from "@/data/categories";
 import { quickWhatsappUrl } from "@/lib/whatsapp";
+import { SectionSeam } from "@/components/ui/section-seam";
+import { Aurora } from "./aurora";
+import { FooterCta } from "./footer-cta";
+import { MadeByRevolq } from "./made-by-revolq";
 
 const explore = [
   { href: "/collections", label: "Collections" },
   { href: "/inspiration", label: "Inspiration" },
   { href: "/about", label: "About the studio" },
   { href: "/showroom", label: "Visit the showroom" },
-  { href: "/my-space", label: "My Space visualiser" },
+  { href: "/my-space", label: "My Space" },
   { href: "/tile-calculator", label: "Tile calculator" },
   { href: "/wishlist", label: "Saved surfaces" },
 ];
@@ -21,94 +26,171 @@ async function currentYear() {
   return new Date().getFullYear();
 }
 
+const head = "eyebrow text-chalk/50";
+const link = "link-line text-chalk/80 transition-colors duration-300 ease-soft hover:text-chalk";
+
+/**
+ * Footer, set like the back pages of a catalogue: a closing invitation to
+ * visit, an index, the showroom's particulars, then the name set large.
+ */
 export async function SiteFooter() {
   const year = await currentYear();
+  const { address } = business;
+
   return (
-    <footer className="on-dark bg-graphite text-chalk">
-      <div className="mx-auto max-w-[90rem] px-6 pt-24 pb-12 lg:px-12">
-        <div className="grid gap-16 lg:grid-cols-12">
+    <footer className="on-dark relative isolate overflow-hidden bg-graphite text-chalk">
+      <SectionSeam tone="dark" />
+      {/* Aurora in the palette, kept low so text contrast holds */}
+      <Aurora className="absolute inset-0 -z-10 opacity-45" />
+
+      <Suspense fallback={null}>
+        <FooterCta />
+      </Suspense>
+
+      <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
+        <div className="grid gap-12 py-16 md:py-20 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <Wordmark muted="text-chalk/60" />
-            <p className="caption-4 mt-4 uppercase tracking-[0.2em] text-chalk/60">
-              {business.address.line1} · {business.address.city}
-            </p>
-            <p className="heading-3 mt-8 max-w-sm text-chalk">{business.tagline}</p>
-            <p className="body-6 mt-6 max-w-sm text-chalk/70">{business.statement}</p>
+            <p className="heading-3 max-w-sm text-chalk">{business.tagline}</p>
+            <p className="body-6 mt-4 max-w-sm text-chalk/70">{business.statement}</p>
           </div>
 
-          <nav aria-label="Footer" className="grid gap-12 sm:grid-cols-3 lg:col-span-8">
-            <div>
-              <p className="eyebrow text-chalk/50">Explore</p>
-              <ul className="mt-6 flex flex-col gap-3">
-                {explore.map((l) => (
+          <nav aria-label="Footer" className="grid gap-12 sm:grid-cols-2 md:grid-cols-3 lg:col-span-8">
+            <section aria-labelledby="footer-explore">
+              <h2 id="footer-explore" className={head}>
+                Explore
+              </h2>
+              <ol className="mt-5 flex flex-col">
+                {explore.map((l, i) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="link-line body-6 text-chalk/85 hover:text-chalk">
-                      {l.label}
+                    <Link
+                      href={l.href}
+                      className="group/f flex min-h-10 items-baseline gap-3 text-chalk/80 transition-colors duration-300 ease-soft hover:text-chalk"
+                    >
+                      <span className="caption-4 w-5 text-chalk/40 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="font-serif text-xl leading-7 transition-transform duration-500 ease-soft group-hover/f:translate-x-1">
+                        {l.label}
+                      </span>
                     </Link>
                   </li>
                 ))}
-              </ul>
-            </div>
-            <div>
-              <p className="eyebrow text-chalk/50">Surfaces</p>
-              <ul className="mt-6 flex flex-col gap-3">
+              </ol>
+            </section>
+
+            <section aria-labelledby="footer-surfaces">
+              <h2 id="footer-surfaces" className={head}>
+                Surfaces
+              </h2>
+              <ul className="mt-5 flex flex-col gap-3">
                 {collections.map((c) => (
                   <li key={c.id}>
-                    <Link href={`/collections?category=${c.id}`} className="link-line body-6 text-chalk/85 hover:text-chalk">
+                    <Link href={`/collections?category=${c.id}`} className={`body-6 ${link}`}>
                       {c.name}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
-            <div>
-              <p className="eyebrow text-chalk/50">Visit</p>
-              <address className="mt-6 flex flex-col gap-3 not-italic body-6 text-chalk/85">
-                <span>
-                  {business.address.line1}
-                  <br />
-                  {business.address.city}, {business.address.state}
+            </section>
+
+            <section aria-labelledby="footer-visit" className="sm:col-span-2 md:col-span-1">
+              <h2 id="footer-visit" className={head}>
+                Visit
+              </h2>
+              <address className="mt-5 not-italic">
+                <span className="block font-serif text-xl leading-7 text-chalk">
+                  {address.line1}, {address.city}
                 </span>
-                <a href={`tel:${business.phone.tel}`} className="link-line w-fit hover:text-chalk">
-                  {business.phone.display}
-                </a>
-                <a href={business.location.directionsUrl} target="_blank" rel="noopener noreferrer" className="link-line w-fit hover:text-chalk">
-                  Get directions
-                </a>
-                <a href={quickWhatsappUrl()} target="_blank" rel="noopener noreferrer" className="link-line w-fit hover:text-chalk">
-                  WhatsApp us
-                </a>
-                {business.social.instagram && (
-                  <a href={business.social.instagram} target="_blank" rel="noopener noreferrer" className="link-line w-fit hover:text-chalk">
-                    Instagram
-                  </a>
-                )}
+                <span className="body-6 mt-1 block text-chalk/60">
+                  {address.state}, {address.country}
+                </span>
               </address>
-            </div>
+
+              <dl className="mt-5 flex flex-col gap-1">
+                {business.hours.schedule.map((h) => (
+                  <div key={h.days} className="flex flex-wrap justify-between gap-x-4">
+                    <dt className="body-6 text-chalk/60">{h.days}</dt>
+                    <dd className="body-6 text-chalk/80 tabular-nums">
+                      {h.open} to {h.close}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              {!business.hours.verified && <p className="caption-5 mt-2 text-chalk/50">Hours pending confirmation.</p>}
+
+              <ul className="mt-6 flex flex-col gap-3 body-6">
+                <li>
+                  <a href={`tel:${business.phone.tel}`} className={`tabular-nums ${link}`}>
+                    {business.phone.display}
+                  </a>
+                </li>
+                <li>
+                  <a href={quickWhatsappUrl()} target="_blank" rel="noopener noreferrer" className={link}>
+                    WhatsApp us
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={business.location.directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/d inline-flex items-center gap-1 text-chalk transition-colors duration-300 ease-soft hover:text-stone"
+                  >
+                    <span className="link-line link-line-static">Get directions</span>
+                    <ArrowUpRight
+                      aria-hidden
+                      className="size-4 transition-transform duration-500 ease-soft group-hover/d:translate-x-0.5 group-hover/d:-translate-y-0.5"
+                      strokeWidth={1.5}
+                    />
+                  </a>
+                </li>
+                {business.social.instagram && (
+                  <li>
+                    <a href={business.social.instagram} target="_blank" rel="noopener noreferrer" className={link}>
+                      Instagram
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </section>
           </nav>
         </div>
 
-        <div className="mt-24 flex flex-col gap-6 border-t border-chalk/15 pt-8 md:flex-row md:items-center md:justify-between">
-          <p className="caption-5 text-chalk/60">
-            © {year} {business.name}. Photography is illustrative and sourced from Unsplash.
-          </p>
-          <ul className="flex flex-wrap gap-6 caption-5 text-chalk/60">
-            <li>
-              <Link href="/privacy" className="link-line hover:text-chalk">
-                Privacy
-              </Link>
-            </li>
-            <li>
-              <Link href="/terms" className="link-line hover:text-chalk">
-                Terms
-              </Link>
-            </li>
-            <li>
-              <Link href="/admin" className="link-line hover:text-chalk">
-                Staff
-              </Link>
-            </li>
-          </ul>
+        {/* The name, set large as the last word */}
+        <div className="flex items-end justify-between gap-6 border-t border-chalk/15 py-10 md:py-12">
+          <Link href="/" className="group/w block text-chalk" aria-label={`${business.name}, home`}>
+            <span className="block font-serif text-5xl leading-none tracking-[-0.03em] transition-colors duration-500 ease-soft group-hover/w:text-stone sm:text-7xl lg:text-9xl">
+              Sri <em className="italic">Sudhakar</em>
+            </span>
+            <span className="mt-3 block font-mono caption-3 tracking-[0.34em] text-chalk/60 sm:mt-4">
+              TILES STUDIO · {address.city.toUpperCase()}
+            </span>
+          </Link>
+          <a
+            href="#main"
+            aria-label="Back to top"
+            className="glass-dark mb-1 hidden size-14 shrink-0 place-items-center rounded-full text-chalk transition-[border-color,transform] duration-500 ease-soft hover:-translate-y-1 hover:border-chalk md:grid"
+          >
+            <ArrowUp aria-hidden className="size-5" strokeWidth={1.5} />
+          </a>
+        </div>
+
+        {/* Colophon. The space below keeps it clear of the floating enquiry button. */}
+        <div className="flex flex-col gap-2 border-t border-chalk/15 pt-4 pb-24 md:flex-row md:items-center md:justify-between md:gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 caption-5 text-chalk/60">
+            <span>
+              © {year} {business.name}
+            </span>
+            <span>Photography is illustrative, from Unsplash.</span>
+            <Link href="/privacy" className="link-line inline-flex min-h-11 items-center hover:text-chalk">
+              Privacy
+            </Link>
+            <Link href="/terms" className="link-line inline-flex min-h-11 items-center hover:text-chalk">
+              Terms
+            </Link>
+            <Link href="/admin" className="link-line inline-flex min-h-11 items-center hover:text-chalk">
+              Staff
+            </Link>
+          </div>
+          <MadeByRevolq />
         </div>
       </div>
     </footer>

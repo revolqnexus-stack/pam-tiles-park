@@ -10,22 +10,33 @@ import { business } from "@/data/business";
 import { siteUrl } from "@/lib/format";
 import "./globals.css";
 
-// Self hosted (Latin subset, variable weight) so builds never depend on
-// reaching Google Fonts. Both fonts are under the SIL Open Font License.
-const cormorant = localFont({
-  src: "./fonts/CormorantGaramond-Variable.woff2",
-  weight: "300 700",
-  variable: "--font-cormorant",
+// The Revolq type family: Playfair Display for display, Inter for reading,
+// Space Grotesk for labels. Self hosted (Latin subset, variable weight) so
+// builds never depend on reaching Google Fonts. All SIL Open Font License.
+const playfair = localFont({
+  src: [
+    { path: "./fonts/PlayfairDisplay-Variable.woff2", weight: "400 700", style: "normal" },
+    { path: "./fonts/PlayfairDisplay-Italic-Variable.woff2", weight: "400 700", style: "italic" },
+  ],
+  variable: "--font-playfair",
   display: "swap",
   fallback: ["Georgia", "serif"],
 });
 
-const manrope = localFont({
-  src: "./fonts/Manrope-Variable.woff2",
-  weight: "200 800",
-  variable: "--font-manrope",
+const inter = localFont({
+  src: "./fonts/Inter-Variable.woff2",
+  weight: "200 700",
+  variable: "--font-inter",
   display: "swap",
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
+});
+
+const grotesk = localFont({
+  src: "./fonts/SpaceGrotesk-Variable.woff2",
+  weight: "300 700",
+  variable: "--font-grotesk",
+  display: "swap",
+  fallback: ["ui-monospace", "monospace"],
 });
 
 const description =
@@ -63,7 +74,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${cormorant.variable} ${manrope.variable}`} data-scroll-behavior="smooth">
+    <html lang="en-IN" className={`${playfair.variable} ${inter.variable} ${grotesk.variable}`} data-scroll-behavior="smooth">
       <body className="min-h-dvh bg-ivory font-sans text-graphite">
         <a
           href="#main"
