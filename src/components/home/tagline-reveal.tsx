@@ -38,7 +38,7 @@ export function TaglineReveal() {
     <section aria-label="Our belief" className="bg-ivory">
       <div className="mx-auto max-w-[90rem] px-6 pt-20 pb-16 md:pt-24 md:pb-20 lg:px-12">
         <div ref={ref} className="max-w-4xl">
-          <p className="eyebrow text-olive">Our belief</p>
+          <p className="eyebrow section-no text-olive">Our belief</p>
           <p className="heading-1 mt-6 text-graphite md:text-6xl lg:text-7xl">
             {LINES.map((line, li) => (
               <span key={li} className="block">

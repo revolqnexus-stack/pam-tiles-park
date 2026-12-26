@@ -30,7 +30,7 @@ export function QuickCalculator() {
       <div className="mx-auto max-w-[90rem] px-6 pt-4 pb-20 md:pb-24 lg:px-12">
         <div className="grid gap-6 rounded-3xl bg-stone/35 p-6 md:grid-cols-12 md:items-end md:p-8">
           <div className="md:col-span-4">
-            <p className="eyebrow text-olive">Quick estimate</p>
+            <p className="eyebrow section-no text-olive">Quick estimate</p>
             <h2 id="quick-calc-title" className="heading-4 mt-3">
               Tiles for a room, <em>in seconds.</em>
             </h2>

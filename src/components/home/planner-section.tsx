@@ -9,7 +9,7 @@ export function PlannerSection({ products }: { products: Product[] }) {
       <div className="mx-auto max-w-[90rem] px-6 py-20 md:py-24 lg:px-12">
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow text-olive">The visualiser</p>
+            <p className="eyebrow section-no text-olive">The visualiser</p>
             <h2 id="planner-title" className="heading-2 mt-4 max-w-2xl text-balance">
               Plan the whole bathroom. <em>Then send it to us.</em>
             </h2>

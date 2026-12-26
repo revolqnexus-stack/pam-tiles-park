@@ -123,8 +123,8 @@
   .heading-1 {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: var(--text-4xl);
-    line-height: var(--text-4xl--line-height);
+    font-size: var(--text-5xl);
+    line-height: 1;
     letter-spacing: -0.01em;
   }
   @media (min-width: 48rem) {
@@ -143,8 +143,8 @@
   .heading-2 {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: var(--text-3xl);
-    line-height: var(--text-3xl--line-height);
+    font-size: var(--text-4xl);
+    line-height: var(--text-4xl--line-height);
     letter-spacing: -0.01em;
   }
   @media (min-width: 48rem) {
@@ -163,8 +163,8 @@
   .heading-3 {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: var(--text-2xl);
-    line-height: var(--text-2xl--line-height);
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl--line-height);
   }
   @media (min-width: 48rem) {
     .heading-3 {
@@ -608,4 +608,34 @@
 .reviews-fade {
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent 100%);
   mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent 100%);
+}
+
+@layer components {
+  /* Section numbers on the homepage: "03 / Shop by design" */
+  .home-sections {
+    counter-reset: section;
+  }
+  .home-sections .section-no::before {
+    counter-increment: section;
+    content: counter(section, decimal-leading-zero) " / ";
+    opacity: 0.55;
+  }
+
+  /* Label that follows the pointer over cards (see cursor-label.tsx) */
+  .cursor-label {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(var(--x, -100px), var(--y, -100px), 0) translate(-50%, -50%) scale(0.6);
+    transition:
+      opacity 300ms var(--ease-soft),
+      transform 300ms var(--ease-soft);
+  }
+  .cursor-label[data-on] {
+    opacity: 1;
+    transform: translate3d(var(--x, -100px), var(--y, -100px), 0) translate(-50%, -50%) scale(1);
+  }
 }

@@ -15,6 +15,7 @@ import { ShowroomSection } from "@/components/home/showroom-section";
 import { SpaceExplorer } from "@/components/home/space-explorer";
 import { StudioIntro } from "@/components/home/studio-intro";
 import { TaglineReveal } from "@/components/home/tagline-reveal";
+import { TextureMoment } from "@/components/home/texture-moment";
 import { TrendingProducts } from "@/components/home/trending-products";
 import { WhyUs } from "@/components/home/why-us";
 import { SectionSeam } from "@/components/ui/section-seam";
@@ -49,28 +50,31 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Hero />
-      <HeroFilm />
-      {/* Order agreed with the client. Seams mark only the big tonal shifts. */}
-      <SectionSeam tone="dark" />
-      <ExploreCategories />
-      <SpaceExplorer />
-      <ShopByDesign />
-      <ShopByColour />
-      <TaglineReveal />
-      <FeaturedCollections products={products} eyebrow="Trending now" />
-      <ReelsCarousel />
-      <PlannerSection products={products} />
-      <CalculatorBanner />
-      <TrendingProducts products={products} />
-      <WhyUs />
-      <BrandSection />
-      <SectionSeam tone="dark" />
-      <ShowroomSection />
-      <StudioIntro />
-      <GoogleReviews />
-      <InspirationPreview items={galleryItems} />
-      <QuickCalculator />
+      <div className="home-sections">
+        <Hero />
+        <HeroFilm />
+        {/* Order agreed with the client. Seams mark only the big tonal shifts. */}
+        <SectionSeam tone="dark" />
+        <ExploreCategories />
+        <SpaceExplorer />
+        <ShopByDesign />
+        <ShopByColour />
+        <TaglineReveal />
+        <FeaturedCollections products={products} eyebrow="Trending now" />
+        <ReelsCarousel />
+        <PlannerSection products={products} />
+        <CalculatorBanner />
+        <TrendingProducts products={products} />
+        <TextureMoment />
+        <WhyUs />
+        <BrandSection />
+        <SectionSeam tone="dark" />
+        <ShowroomSection />
+        <StudioIntro />
+        <GoogleReviews />
+        <InspirationPreview items={galleryItems} />
+        <QuickCalculator />
+      </div>
     </>
   );
 }

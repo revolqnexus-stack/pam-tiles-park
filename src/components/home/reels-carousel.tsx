@@ -34,7 +34,7 @@ export function ReelsCarousel() {
       <div className="mx-auto max-w-[90rem] px-6 py-20 md:py-24 lg:px-12">
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow text-stone">Shop by reels</p>
+            <p className="eyebrow section-no text-stone">Shop by reels</p>
             <h2 id="reels-title" className="heading-2 mt-4 max-w-2xl text-balance">
               Walk the showroom <em>from your phone.</em>
             </h2>

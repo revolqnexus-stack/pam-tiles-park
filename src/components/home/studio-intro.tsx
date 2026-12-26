@@ -8,7 +8,7 @@ export function StudioIntro() {
       <div className="mx-auto max-w-[90rem] px-6 py-20 md:py-24 lg:px-12">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-5">
-            <p className="eyebrow text-olive">The studio</p>
+            <p className="eyebrow section-no text-olive">The studio</p>
             <h2 id="studio-title" className="heading-1 mt-6 text-graphite">
               More than a surface.
               <br />

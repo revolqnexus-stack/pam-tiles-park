@@ -10,7 +10,7 @@ export function CalculatorBanner() {
         <Reveal>
           <div className="on-dark relative isolate grid overflow-hidden rounded-3xl bg-olive text-chalk md:grid-cols-12">
             <div className="flex flex-col justify-center gap-6 p-8 md:col-span-7 md:p-12 lg:p-16">
-              <p className="eyebrow text-chalk/70">Tile calculator</p>
+              <p className="eyebrow section-no text-chalk/70">Tile calculator</p>
               <h2 id="calc-banner-title" className="heading-2 text-balance">
                 How many tiles for your room? <em>Know before you visit.</em>
               </h2>

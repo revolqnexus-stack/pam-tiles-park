@@ -44,7 +44,7 @@ export function WhyUs() {
 
         <div className="flex flex-col lg:col-span-5 lg:pt-8">
           <Reveal>
-            <p className="eyebrow text-olive">Why choose us</p>
+            <p className="eyebrow section-no text-olive">Why choose us</p>
             <h2 id="why-title" className="heading-2 mt-4 text-balance text-graphite">
               A showroom that makes <em>choosing easy.</em>
             </h2>

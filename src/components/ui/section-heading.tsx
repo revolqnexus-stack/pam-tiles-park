@@ -16,7 +16,7 @@ export function SectionHeading({ eyebrow, title, intro, action, className = "", 
   return (
     <Reveal className={`grid gap-6 md:grid-cols-12 md:items-end ${className}`}>
       <div className="md:col-span-7">
-        <p className="eyebrow text-olive">{eyebrow}</p>
+        <p className="eyebrow section-no text-olive">{eyebrow}</p>
         <H className={`${as === "h1" ? "heading-1" : "heading-2"} mt-4 text-graphite`}>{title}</H>
       </div>
       {(intro || action) && (

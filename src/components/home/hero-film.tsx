@@ -1,7 +1,7 @@
 "use client";
 
 import { Pause, Play } from "lucide-react";
-import { useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 /**
@@ -11,6 +11,11 @@ import { useEffect, useRef, useState } from "react";
  */
 export function HeroFilm() {
   const ref = useRef<HTMLVideoElement>(null);
+  const stage = useRef<HTMLElement>(null);
+  // Opens from a rounded frame to the full width as it scrolls into view
+  const { scrollYProgress } = useScroll({ target: stage, offset: ["start end", "start 0.15"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.86, 1]);
+  const radius = useTransform(scrollYProgress, [0, 1], [32, 0]);
   const reduce = useReducedMotion();
   const [choice, setChoice] = useState<boolean | null>(null);
   const [visible, setVisible] = useState(false);
@@ -33,8 +38,8 @@ export function HeroFilm() {
   }, [play]);
 
   return (
-    <section aria-label="Bathroom design film" className="bg-graphite">
-      <div className="relative aspect-video w-full overflow-hidden">
+    <section ref={stage} aria-label="Bathroom design film" className="overflow-hidden bg-graphite">
+      <motion.div style={reduce ? undefined : { scale, borderRadius: radius }} className="relative aspect-video w-full overflow-hidden will-change-transform">
         <video
           ref={ref}
           className="absolute inset-0 size-full object-contain"
@@ -57,7 +62,7 @@ export function HeroFilm() {
         >
           {wants ? <Pause aria-hidden className="size-4" strokeWidth={1.5} /> : <Play aria-hidden className="size-4 translate-x-px" strokeWidth={1.5} />}
         </button>
-      </div>
+      </motion.div>
     </section>
   );
 }

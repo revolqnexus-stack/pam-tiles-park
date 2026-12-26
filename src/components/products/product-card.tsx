@@ -21,7 +21,7 @@ type Props = {
 export function ProductCard({ product, index, sizes = "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw", priority }: Props) {
   const brand = brandName(product.brandId);
   return (
-    <article className="group relative flex flex-col">
+    <article data-cursor="View" className="group relative flex flex-col">
       <div className="relative aspect-[4/5] overflow-hidden bg-stone">
         <CardMedia
           slug={product.slug}

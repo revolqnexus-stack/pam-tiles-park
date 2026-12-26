@@ -10,7 +10,7 @@ export function ShowroomSection() {
         <div className="grid gap-12 md:gap-16 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <Reveal>
-              <p className="eyebrow text-stone">Visit the showroom</p>
+              <p className="eyebrow section-no text-stone">Visit the showroom</p>
               <h2 id="showroom-title" className="heading-1 mt-6">
                 Come see the surfaces <em>in person.</em>
               </h2>

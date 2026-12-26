@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Photo } from "@/components/ui/photo";
 import { Rail } from "@/components/ui/rail";
+import { SpaceShowcase } from "./space-showcase";
 import { Reveal } from "@/components/ui/reveal";
 import { PendingNote } from "@/components/ui/badges";
 import { WhatsAppIcon } from "@/components/enquiry/whatsapp-icon";
@@ -11,9 +12,12 @@ import { quickWhatsappUrl } from "@/lib/whatsapp";
 export function SpaceExplorer() {
   return (
     <>
+      <div className="hidden lg:block">
+        <SpaceShowcase spaces={spaces} />
+      </div>
       <Rail
-        id="spaces-title"
-        className="bg-chalk"
+        id="spaces-title-mobile"
+        className="bg-chalk lg:hidden"
         eyebrow="Shop by space"
         title="Tiles for every room in the house."
         intro="Every room asks something different of a surface. Begin with the space, and we will show you what works there."

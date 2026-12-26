@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { FloatingActions } from "@/components/enquiry/floating-actions";
 import { SiteFooter } from "@/components/footer/site-footer";
+import { CursorLabel } from "@/components/ui/cursor-label";
 import { HeaderFallback } from "@/components/navigation/header-fallback";
 import { SiteHeader } from "@/components/navigation/site-header";
 import { Suspense } from "react";
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             {children}
           </main>
           <SiteFooter />
+          <CursorLabel />
           <Suspense fallback={null}>
             <FloatingActions />
           </Suspense>

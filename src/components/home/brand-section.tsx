@@ -27,7 +27,7 @@ export function BrandSection() {
       <div className="mx-auto max-w-[90rem] px-6 py-20 md:py-24 lg:px-12">
         <Reveal className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <p className="eyebrow text-olive">Brands</p>
+            <p className="eyebrow section-no text-olive">Brands</p>
             <h2 id="brands-title" className="heading-2 mt-4 text-balance">
               Materials from <em>names worth knowing.</em>
             </h2>

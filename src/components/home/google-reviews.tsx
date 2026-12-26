@@ -118,7 +118,7 @@ export function GoogleReviews() {
           <Reveal className="flex flex-col gap-6 lg:col-span-4 xl:col-span-3">
             <div className="flex items-center gap-3">
               <GoogleLogo className="size-8" />
-              <p id="google-reviews-title" className="eyebrow text-graphite">
+              <p id="google-reviews-title" className="eyebrow section-no text-graphite">
                 Google reviews
               </p>
             </div>
