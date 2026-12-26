@@ -580,3 +580,26 @@
     display: none;
   }
 }
+
+/* Hero banner timer: a plain linear fill, it measures time rather than moves */
+.hero-progress {
+  animation: hero-progress linear forwards;
+}
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Reel placeholders: a slow push in on the still */
+.reel-still {
+  animation: reel-zoom 14s var(--ease-soft) infinite alternate;
+}
+@keyframes reel-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-progress { animation: none; transform: scaleX(1); }
+  .reel-still { animation: none; }
+}

@@ -2428,10 +2428,10 @@
   },
   {
    "id": "p096",
-   "slug": "p096-thin-rim-table-top-basin-shape-triangular",
+   "slug": "p096-thin-rim-table-top-basin",
    "category": "basins",
    "series": "Lyric",
-   "name": "Thin Rim Table Top Basin, Shape: Triangular",
+   "name": "Thin Rim Table Top Basin (\u0001)",
    "code": "LYS-WHT-38901N",
    "alsoAvailable": [],
    "description": "Thin Rim Table Top Basin, Triangular shape",
@@ -2443,13 +2443,13 @@
    ],
    "images": [
     {
-     "src": "/sanitaryware/p096-thin-rim-table-top-basin-shape-triangular.webp",
+     "src": "/sanitaryware/p096-thin-rim-table-top-basin.webp",
      "w": 646,
      "h": 364,
      "kind": "cutout"
     },
     {
-     "src": "/sanitaryware/p096-thin-rim-table-top-basin-shape-triangular-2.webp",
+     "src": "/sanitaryware/p096-thin-rim-table-top-basin-2.webp",
      "w": 960,
      "h": 606,
      "kind": "photo"
@@ -2650,10 +2650,10 @@
   },
   {
    "id": "p116",
-   "slug": "p116-thin-rim-table-top-basin-shape-round",
+   "slug": "p116-thin-rim-table-top-basin",
    "category": "basins",
    "series": "Solo",
-   "name": "Thin Rim Table Top Basin, Shape: Round",
+   "name": "Thin Rim Table Top Basin (\u0001)",
    "code": "SLS-WHT-6905",
    "alsoAvailable": [],
    "description": "Thin Rim Table Top Basin, Round shape",
@@ -2665,13 +2665,13 @@
    ],
    "images": [
     {
-     "src": "/sanitaryware/p116-thin-rim-table-top-basin-shape-round.webp",
+     "src": "/sanitaryware/p116-thin-rim-table-top-basin.webp",
      "w": 437,
      "h": 370,
      "kind": "cutout"
     },
     {
-     "src": "/sanitaryware/p116-thin-rim-table-top-basin-shape-round-2.webp",
+     "src": "/sanitaryware/p116-thin-rim-table-top-basin-2.webp",
      "w": 469,
      "h": 752,
      "kind": "photo"
@@ -2734,10 +2734,10 @@
   },
   {
    "id": "p120",
-   "slug": "p120-thin-rim-table-top-basin-shape-round",
+   "slug": "p120-thin-rim-table-top-basin",
    "category": "basins",
    "series": "Opal",
-   "name": "Thin Rim Table Top Basin, Shape: Round",
+   "name": "Thin Rim Table Top Basin (\u0001)",
    "code": "OPS-WHT-15905",
    "alsoAvailable": [],
    "description": "Thin Rim Table Top Basin, Round shape",
@@ -2749,13 +2749,13 @@
    ],
    "images": [
     {
-     "src": "/sanitaryware/p120-thin-rim-table-top-basin-shape-round.webp",
+     "src": "/sanitaryware/p120-thin-rim-table-top-basin.webp",
      "w": 618,
      "h": 394,
      "kind": "cutout"
     },
     {
-     "src": "/sanitaryware/p120-thin-rim-table-top-basin-shape-round-2.webp",
+     "src": "/sanitaryware/p120-thin-rim-table-top-basin-2.webp",
      "w": 960,
      "h": 606,
      "kind": "photo"
@@ -2794,10 +2794,10 @@
   },
   {
    "id": "p123",
-   "slug": "p123-thin-rim-table-top-basin-shape-round",
+   "slug": "p123-thin-rim-table-top-basin",
    "category": "basins",
    "series": "Opal",
-   "name": "Thin Rim Table Top Basin, Shape: Round",
+   "name": "Thin Rim Table Top Basin (\u0001)",
    "code": "OPS-WHT-15901N",
    "alsoAvailable": [],
    "description": "Thin Rim Table Top Basin, Round shape",
@@ -2809,7 +2809,7 @@
    ],
    "images": [
     {
-     "src": "/sanitaryware/p123-thin-rim-table-top-basin-shape-round.webp",
+     "src": "/sanitaryware/p123-thin-rim-table-top-basin.webp",
      "w": 644,
      "h": 458,
      "kind": "cutout"

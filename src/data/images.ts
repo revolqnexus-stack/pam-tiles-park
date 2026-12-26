@@ -88,6 +88,18 @@ const registry = {
     height: 6720,
     alt: "Long bathroom with charcoal large format tiles, a freestanding bath and a high window",
   },
+  bathVanity: {
+    id: "1630699144771-f3062d6807f3",
+    width: 6720,
+    height: 4480,
+    alt: "Bright bathroom with a stone topped vanity, an undermount basin with a chrome mixer, a close coupled WC and a mirror cabinet",
+  },
+  bathBasinGrey: {
+    id: "1628602813576-3783a0394e8b",
+    width: 3888,
+    height: 5184,
+    alt: "Round white basin with a chrome mixer on a timber shelf, against large grey stone look wall tiles with a round black mirror",
+  },
   bathStone: {
     id: "1507652313519-d4e9174996dd",
     width: 6547,

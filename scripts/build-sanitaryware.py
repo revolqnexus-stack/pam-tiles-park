@@ -170,7 +170,8 @@ def parse_simple(p):
     desc = re.sub(r",?\s*[PS] Trap\s?-\s?\d+\s?mm", "", desc)
     desc = re.sub(r",?\s*Shape:\s*(\w+)", r", \1 shape", desc)
     desc = desc.strip(" ,")
-    name = p["name"].strip(" ,")
+    name = re.sub(r",?\s*Shape:\s*(\w+),?", r" ()", p["name"]).strip(" ,")
+    name = re.sub(r"\s+,", ",", name)
     return name, desc, specs
 
 

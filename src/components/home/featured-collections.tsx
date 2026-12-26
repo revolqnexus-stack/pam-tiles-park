@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { collections } from "@/data/categories";
 import type { Product } from "@/types/product";
 
-export function FeaturedCollections({ products }: { products: Product[] }) {
+export function FeaturedCollections({ products, eyebrow = "Collections" }: { products: Product[]; eyebrow?: string }) {
   const featured = products.filter((p) => p.featured).slice(0, 6);
   const counts = new Map(collections.map((c) => [c.id, products.filter((p) => p.collections.includes(c.id)).length]));
   const hasDemo = products.some((p) => p.isDemo);
@@ -16,7 +16,7 @@ export function FeaturedCollections({ products }: { products: Product[] }) {
     <section aria-labelledby="collections-title" className="bg-ivory">
       <div className="mx-auto max-w-[90rem] px-6 py-20 md:py-24 lg:px-12">
         <SectionHeading
-          eyebrow="Collections"
+          eyebrow={eyebrow}
           title={<span id="collections-title">Surfaces chosen for the way you live.</span>}
           intro="Marble, stone, timber and concrete looks in finishes from mirror gloss to soft matte. Browse by material, then see them in person."
           action={<ButtonLink href="/collections" variant="outline">View all surfaces</ButtonLink>}

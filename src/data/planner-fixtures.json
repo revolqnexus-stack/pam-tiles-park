@@ -1,0 +1,68 @@
+{
+ "wc": [
+  {
+   "id": "p124",
+   "src": "/sanitaryware/planner/p124.webp",
+   "w": 411,
+   "h": 397
+  },
+  {
+   "id": "p098",
+   "src": "/sanitaryware/planner/p098.webp",
+   "w": 356,
+   "h": 433
+  },
+  {
+   "id": "p113",
+   "src": "/sanitaryware/planner/p113.webp",
+   "w": 385,
+   "h": 286
+  },
+  {
+   "id": "p104",
+   "src": "/sanitaryware/planner/p104.webp",
+   "w": 440,
+   "h": 400
+  }
+ ],
+ "basin": [
+  {
+   "id": "p100",
+   "src": "/sanitaryware/planner/p100.webp",
+   "w": 527,
+   "h": 324
+  },
+  {
+   "id": "p120",
+   "src": "/sanitaryware/planner/p120.webp",
+   "w": 535,
+   "h": 311
+  },
+  {
+   "id": "p117",
+   "src": "/sanitaryware/planner/p117.webp",
+   "w": 459,
+   "h": 330
+  }
+ ],
+ "mixer": [
+  {
+   "id": "p152",
+   "src": "/sanitaryware/planner/p152.webp",
+   "w": 374,
+   "h": 383
+  },
+  {
+   "id": "p164",
+   "src": "/sanitaryware/planner/p164.webp",
+   "w": 467,
+   "h": 414
+  },
+  {
+   "id": "p151",
+   "src": "/sanitaryware/planner/p151.webp",
+   "w": 393,
+   "h": 408
+  }
+ ]
+}

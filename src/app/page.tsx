@@ -1,14 +1,20 @@
 import { Hero } from "@/components/hero/hero";
 import { BrandSection } from "@/components/home/brand-section";
+import { CalculatorBanner } from "@/components/home/calculator-banner";
+import { ExploreCategories } from "@/components/home/explore-categories";
 import { FeaturedCollections } from "@/components/home/featured-collections";
 import { InspirationPreview } from "@/components/home/inspiration-preview";
+import { PlannerSection } from "@/components/home/planner-section";
+import { QuickCalculator } from "@/components/home/quick-calculator";
+import { ReelsCarousel } from "@/components/home/reels-carousel";
 import { ReviewsSection } from "@/components/home/reviews-section";
+import { ShopByDesign } from "@/components/home/shop-by-design";
 import { ShowroomSection } from "@/components/home/showroom-section";
 import { SpaceExplorer } from "@/components/home/space-explorer";
 import { StudioIntro } from "@/components/home/studio-intro";
-import { TextureMoment } from "@/components/home/texture-moment";
 import { TaglineReveal } from "@/components/home/tagline-reveal";
-import { ToolsFeature } from "@/components/home/tools-feature";
+import { TrendingProducts } from "@/components/home/trending-products";
+import { WhyUs } from "@/components/home/why-us";
 import { SectionSeam } from "@/components/ui/section-seam";
 import { business } from "@/data/business";
 import { getProducts } from "@/lib/catalogue";
@@ -42,20 +48,25 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
-      {/* Seams mark only the big tonal shifts: out of the hero, into the
-          showroom and (in the footer) into the closing band. */}
+      {/* Order agreed with the client. Seams mark only the big tonal shifts. */}
       <SectionSeam tone="dark" />
-      <StudioIntro />
+      <ExploreCategories />
       <SpaceExplorer />
+      <ShopByDesign />
       <TaglineReveal />
-      <FeaturedCollections products={products} />
-      <TextureMoment />
-      <ToolsFeature />
-      <InspirationPreview items={galleryItems} />
+      <FeaturedCollections products={products} eyebrow="Trending now" />
+      <ReelsCarousel />
+      <PlannerSection products={products} />
+      <CalculatorBanner />
+      <TrendingProducts products={products} />
+      <WhyUs />
       <BrandSection />
-      <ReviewsSection />
       <SectionSeam tone="dark" />
       <ShowroomSection />
+      <StudioIntro />
+      <ReviewsSection />
+      <InspirationPreview items={galleryItems} />
+      <QuickCalculator />
     </>
   );
 }
