@@ -52,7 +52,7 @@ export const business = {
 
   /** Add real handles only when the owner provides them. */
   social: {
-    instagram: null as string | null,
+    instagram: "https://www.instagram.com/srisudhakartiles/" as string | null,
   },
 
   /** Showroom photographs supplied by the owner. Empty until provided. */

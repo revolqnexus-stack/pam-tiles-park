@@ -7,7 +7,7 @@ import { InspirationPreview } from "@/components/home/inspiration-preview";
 import { PlannerSection } from "@/components/home/planner-section";
 import { QuickCalculator } from "@/components/home/quick-calculator";
 import { ReelsCarousel } from "@/components/home/reels-carousel";
-import { ReviewsSection } from "@/components/home/reviews-section";
+import { GoogleReviews } from "@/components/home/google-reviews";
 import { ShopByDesign } from "@/components/home/shop-by-design";
 import { ShowroomSection } from "@/components/home/showroom-section";
 import { SpaceExplorer } from "@/components/home/space-explorer";
@@ -64,7 +64,7 @@ export default async function HomePage() {
       <SectionSeam tone="dark" />
       <ShowroomSection />
       <StudioIntro />
-      <ReviewsSection />
+      <GoogleReviews />
       <InspirationPreview items={galleryItems} />
       <QuickCalculator />
     </>

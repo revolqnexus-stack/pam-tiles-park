@@ -603,3 +603,9 @@
   .hero-progress { animation: none; transform: scaleX(1); }
   .reel-still { animation: none; }
 }
+
+/* Google reviews: soft fade at the carousel edges (a mask, not a background) */
+.reviews-fade {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent 100%);
+}

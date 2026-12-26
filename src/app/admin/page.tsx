@@ -45,7 +45,7 @@ function ContentChecklist() {
     { label: "Brand relationships confirmed", done: brands.every((b) => b.relationship !== "listed") },
     { label: "Showroom photographs supplied", done: business.showroomPhotos.length > 0 },
     { label: "Real product catalogue added", done: !demoProducts.every((p) => p.isDemo) },
-    { label: "Verified customer reviews added", done: reviews.length > 0 },
+    { label: "Google reviews added", done: reviews.length > 0 },
     { label: "Instagram account provided (optional)", done: Boolean(business.social.instagram) },
   ];
   return (
