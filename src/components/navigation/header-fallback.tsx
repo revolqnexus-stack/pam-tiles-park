@@ -10,6 +10,8 @@ export function HeaderFallback() {
           <Wordmark />
         </Link>
       </div>
+      {/* Same height as the category row, so nothing jumps when it streams in */}
+      <div aria-hidden className="h-11 border-t border-line/70" />
     </header>
   );
 }

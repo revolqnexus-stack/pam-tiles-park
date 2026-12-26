@@ -70,3 +70,15 @@ test("free text is trimmed and length limited", () => {
   assert.match(msg, /\n\nhi there\n/);
   assert.ok(msg.length < 700);
 });
+
+test("price message names the brand, product and code", () => {
+  const msg = buildMessage({
+    kind: "price",
+    businessName,
+    fitting: { brand: "Jaquar", name: "Kubix Prime Wall Hung Basin", code: "KUS-WHT-35801PM", category: "Basins" },
+  });
+  assert.equal(
+    msg,
+    "Hello Sri Sudhakar Tiles Studio.\nCould you share the price of this item?\n\nProduct: Jaquar Kubix Prime Wall Hung Basin\nCode: KUS-WHT-35801PM\nCategory: Basins\n\nIs it in stock at the showroom?",
+  );
+});

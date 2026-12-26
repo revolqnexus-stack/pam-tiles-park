@@ -235,7 +235,7 @@ export function TileCalculator({ products }: { products: Product[] }) {
       </form>
 
       <aside aria-live="polite" className="lg:col-span-5">
-        <div className="on-dark bg-graphite p-6 text-chalk md:p-8 lg:sticky lg:top-28">
+        <div className="on-dark bg-graphite p-6 text-chalk md:p-8 lg:sticky lg:top-36">
           <p className="eyebrow text-stone">Estimate</p>
           {result ? (
             <>

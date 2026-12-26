@@ -20,10 +20,11 @@ const TITLES: Record<EnquiryKind, { title: string; description: string }> = {
   visit: { title: "Plan a showroom visit", description: "Tell us when you would like to come and what you are looking for." },
   bulk: { title: "Bulk or commercial enquiry", description: "For builders, contractors, architects and commercial projects." },
   quotation: { title: "Request a quotation", description: "Share your details and we will send pricing on WhatsApp." },
+  price: { title: "Ask the price", description: "We reply on WhatsApp with the current rate and stock." },
 };
 
 const VISIT_DAYS = ["Today", "Tomorrow", "This weekend", "Next week", "Not sure yet"];
-const LOOKING_FOR = ["Floor tiles", "Wall tiles", "Bathroom", "Kitchen", "Outdoor or elevation", "Not sure yet"];
+const LOOKING_FOR = ["Floor tiles", "Wall tiles", "Bathroom", "Kitchen", "Sanitaryware", "Outdoor or elevation", "Not sure yet"];
 
 type Step = "choose" | "details" | "review";
 

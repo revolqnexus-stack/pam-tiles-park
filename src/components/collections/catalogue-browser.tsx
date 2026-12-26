@@ -20,8 +20,19 @@ const SORTS: { id: Sort; label: string }[] = [
   { id: "size-asc", label: "Size, smallest first" },
 ];
 
+type Surface = "floor" | "wall";
+
+const SURFACES: { id: Surface; label: string }[] = [
+  { id: "floor", label: "Floor tiles" },
+  { id: "wall", label: "Wall tiles" },
+];
+
+/** Floor or wall use, read from the product's suggested use ("Floors and walls") */
+const usedOn = (p: Product, s: Surface) => (s === "floor" ? /floor|terrace|driveway|parking|path|balcon/i : /wall|cladding|elevation|fireplace/i).test(p.usage);
+
 type Filters = {
   q: string;
+  surface: Surface | null;
   category: CollectionId | null;
   space: SpaceId | null;
   finish: FinishId[];
@@ -38,6 +49,7 @@ function readFilters(params: URLSearchParams): Filters {
   const sort = params.get("sort") as Sort | null;
   return {
     q: params.get("q") ?? "",
+    surface: SURFACES.some((x) => x.id === params.get("surface")) ? (params.get("surface") as Surface) : null,
     category: collections.some((c) => c.id === category) ? (category as CollectionId) : null,
     space: spaces.some((s) => s.id === space) ? (space as SpaceId) : null,
     finish: list(params.get("finish")).filter((f): f is FinishId => finishes.some((x) => x.id === f)),
@@ -54,6 +66,7 @@ let lastWritten: string | null = null;
 function writeFilters(f: Filters) {
   const p = new URLSearchParams();
   if (f.q) p.set("q", f.q);
+  if (f.surface) p.set("surface", f.surface);
   if (f.category) p.set("category", f.category);
   if (f.space) p.set("space", f.space);
   if (f.finish.length) p.set("finish", f.finish.join(","));
@@ -100,6 +113,7 @@ export function CatalogueBrowser({ products }: { products: Product[] }) {
   const results = useMemo(() => {
     const q = filters.q.trim().toLowerCase();
     const matched = products.filter((p) => {
+      if (filters.surface && !usedOn(p, filters.surface)) return false;
       if (filters.category && !p.collections.includes(filters.category)) return false;
       if (filters.space && !p.spaces.includes(filters.space)) return false;
       if (filters.finish.length && !filters.finish.includes(p.finish)) return false;
@@ -144,11 +158,13 @@ export function CatalogueBrowser({ products }: { products: Product[] }) {
   }, [products, filters]);
 
   const activeCount =
+    (filters.surface ? 1 : 0) +
     (filters.category ? 1 : 0) + (filters.space ? 1 : 0) + filters.finish.length + filters.size.length + filters.brand.length;
 
-  const clearAll = () => setFilters((f) => ({ ...f, q: "", category: null, space: null, finish: [], size: [], brand: [] }));
+  const clearAll = () => setFilters((f) => ({ ...f, q: "", surface: null, category: null, space: null, finish: [], size: [], brand: [] }));
 
   const chips: { label: string; remove: () => void }[] = [
+    ...(filters.surface ? [{ label: SURFACES.find((x) => x.id === filters.surface)!.label, remove: () => update({ surface: null }) }] : []),
     ...(filters.category ? [{ label: collections.find((c) => c.id === filters.category)!.name, remove: () => update({ category: null }) }] : []),
     ...(filters.space ? [{ label: spaces.find((s) => s.id === filters.space)!.name, remove: () => update({ space: null }) }] : []),
     ...filters.finish.map((f) => ({ label: finishes.find((x) => x.id === f)!.name, remove: () => update({ finish: filters.finish.filter((x) => x !== f) }) })),
@@ -158,6 +174,14 @@ export function CatalogueBrowser({ products }: { products: Product[] }) {
 
   const filterPanel = (
     <div className="flex flex-col gap-12">
+      <FilterGroup title="Use">
+        <RadioList
+          name="surface"
+          value={filters.surface}
+          onChange={(v) => update({ surface: v as Surface | null })}
+          options={SURFACES.map((x) => ({ id: x.id, label: x.label, count: products.filter((p) => usedOn(p, x.id)).length }))}
+        />
+      </FilterGroup>
       <FilterGroup title="Collection">
         <RadioList
           name="category"
@@ -207,7 +231,7 @@ export function CatalogueBrowser({ products }: { products: Product[] }) {
   return (
     <div className="grid gap-12 lg:grid-cols-12">
       <aside aria-label="Filters" className="hidden lg:col-span-3 lg:block">
-        <div className="sticky top-28 max-h-[calc(100dvh-8rem)] overflow-y-auto pr-4 pb-12 scrollbar-none">{filterPanel}</div>
+        <div className="sticky top-36 max-h-[calc(100dvh-10rem)] overflow-y-auto pr-4 pb-12 scrollbar-none">{filterPanel}</div>
       </aside>
 
       <div className="lg:col-span-9">

@@ -3,7 +3,16 @@
  * Kept free of app imports so it can be unit tested directly with Node.
  */
 
-export type EnquiryKind = "general" | "product" | "visit" | "bulk" | "quotation";
+export type EnquiryKind = "general" | "product" | "visit" | "bulk" | "quotation" | "price";
+
+/** A sanitaryware item, used by the "price" enquiry */
+export type FittingLine = {
+  brand: string;
+  name: string;
+  code: string;
+  category: string;
+  url?: string;
+};
 
 export type ProductLine = {
   name: string;
@@ -25,6 +34,7 @@ export type MessageInput = {
   approximateArea?: string;
   message?: string;
   roomType?: string;
+  fitting?: FittingLine;
   product?: ProductLine;
   products?: ProductLine[];
   quantity?: {
@@ -56,6 +66,16 @@ export function buildMessage(input: MessageInput): string {
       if (input.product) lines.push(...productBlock(input.product));
       if (input.roomType) lines.push(`For: ${clean(input.roomType)}`);
       lines.push("", "Could you share more details?");
+      break;
+
+    case "price":
+      lines.push("Could you share the price of this item?", "");
+      if (input.fitting) {
+        const f = input.fitting;
+        lines.push(`Product: ${clean(f.brand)} ${clean(f.name)}`, `Code: ${clean(f.code)}`, `Category: ${clean(f.category)}`);
+        if (f.url) lines.push(`Link: ${f.url}`);
+      }
+      lines.push("", "Is it in stock at the showroom?");
       break;
 
     case "visit":

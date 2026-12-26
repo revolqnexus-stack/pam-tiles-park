@@ -65,7 +65,7 @@ export function WishlistView({ products }: { products: Product[] }) {
         ))}
       </ul>
       <aside className="lg:col-span-4">
-        <div className="bg-chalk p-6 md:p-8 lg:sticky lg:top-28">
+        <div className="bg-chalk p-6 md:p-8 lg:sticky lg:top-36">
           <p className="heading-4">
             {saved.length} saved {saved.length === 1 ? "surface" : "surfaces"}
           </p>

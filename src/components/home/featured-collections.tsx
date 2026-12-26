@@ -26,7 +26,7 @@ export function FeaturedCollections({ products }: { products: Product[] }) {
           {/* Below lg the index follows the products, so the first screen of the
               section shows surfaces rather than a nine row list. */}
           <Reveal as="div" className="order-last lg:order-none lg:col-span-3">
-            <nav aria-label="Collections index" className="lg:sticky lg:top-32">
+            <nav aria-label="Collections index" className="lg:sticky lg:top-40">
               <p className="eyebrow text-ink-soft">Browse by material</p>
               <ul className="mt-6 border-t border-line">
                 {collections.map((c) => (

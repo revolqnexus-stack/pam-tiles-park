@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local scratch work, not part of the site
+    ".shots/**",
+    "research/**",
   ]),
 ]);
 

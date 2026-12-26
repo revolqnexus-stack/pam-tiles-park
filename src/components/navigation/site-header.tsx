@@ -3,8 +3,8 @@
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { ArrowUpRight, ChevronDown, Heart, Phone } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useId, useRef, useState } from "react";
 import { useEnquiry } from "@/components/enquiry/enquiry-provider";
 import { WhatsAppIcon } from "@/components/enquiry/whatsapp-icon";
 import { EASE } from "@/components/ui/reveal";
@@ -24,6 +24,21 @@ export const toolsNav = [
   { href: "/my-space", label: "My Space visualiser", note: "Try a surface on a photo of your room" },
   { href: "/tile-calculator", label: "Tile calculator", note: "Estimate how many tiles you need" },
   { href: "/wishlist", label: "Saved surfaces", note: "Your shortlist, ready to send" },
+];
+
+/** Shop by category row under the main bar, shown on every page */
+export const categoryNav = [
+  { href: "/collections", label: "All tiles" },
+  { href: "/collections?surface=floor", label: "Floor tiles" },
+  { href: "/collections?surface=wall", label: "Wall tiles" },
+  { href: "/collections?space=bathrooms", label: "Bathroom" },
+  { href: "/collections?space=kitchens", label: "Kitchen" },
+  { href: "/collections?space=outdoor", label: "Outdoor & parking" },
+  { href: "/collections?category=marble-look", label: "Marble look" },
+  { href: "/collections?category=wood-look", label: "Wood look" },
+  { href: "/collections?category=stone-look", label: "Stone look" },
+  { href: "/collections?category=large-format", label: "Large format" },
+  { href: "/sanitaryware", label: "Sanitaryware", accent: true },
 ];
 
 /** Routes that open with a full bleed dark photograph under the header */
@@ -237,6 +252,9 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
+        <Suspense fallback={<CategoryRow pathname={pathname} transparent={transparent} query="" />}>
+          <CategoryRowWithQuery pathname={pathname} transparent={transparent} />
+        </Suspense>
       </header>
 
       <AnimatePresence>
@@ -247,7 +265,7 @@ export function SiteHeader() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4, ease: EASE }}
-            className="fixed inset-x-0 top-16 bottom-0 z-50 overflow-y-auto bg-ivory/90 backdrop-blur-2xl backdrop-saturate-150 md:top-20 lg:hidden"
+            className="fixed inset-x-0 top-[6.75rem] bottom-0 z-50 overflow-y-auto bg-ivory/90 backdrop-blur-2xl backdrop-saturate-150 md:top-[7.75rem] lg:hidden"
           >
             <nav aria-label="Mobile" className="flex min-h-full flex-col justify-between gap-12 px-6 pt-6 pb-8">
               <div>
@@ -343,5 +361,50 @@ export function SiteHeader() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+function CategoryRowWithQuery(props: { pathname: string; transparent: boolean }) {
+  const params = useSearchParams();
+  return <CategoryRow {...props} query={params.toString()} />;
+}
+
+/**
+ * Thin, scrollable row of shortcuts into the catalogue, typeset like the
+ * Revolq labels (Space Grotesk caps). The current filter is underlined.
+ */
+function CategoryRow({ pathname, transparent, query }: { pathname: string; transparent: boolean; query: string }) {
+  const here = query ? `${pathname}?${query}` : pathname;
+  return (
+    <nav
+      aria-label="Shop by category"
+      className={`border-t transition-colors duration-500 ease-soft ${transparent ? "border-chalk/15" : "border-line/70"}`}
+    >
+      <ul className="mx-auto flex h-11 max-w-[90rem] items-center gap-1 overflow-x-auto px-3 scrollbar-none lg:justify-center lg:px-12">
+        {categoryNav.map((c) => {
+          const active = c.href === "/sanitaryware" ? isActive(pathname, c.href) : here === c.href;
+          return (
+            <li key={c.href} className="shrink-0">
+              <Link
+                href={c.href}
+                aria-current={active ? "page" : undefined}
+                className={`group/c relative inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 caption-3 uppercase tracking-[0.14em] whitespace-nowrap transition-colors duration-300 ease-soft ${
+                  transparent ? "text-chalk/75 hover:text-chalk aria-[current=page]:text-chalk" : "text-ink-soft hover:text-graphite aria-[current=page]:text-graphite"
+                }`}
+              >
+                {c.accent && <span aria-hidden className="size-1.5 rounded-full bg-bronze" />}
+                {c.label}
+                <span
+                  aria-hidden
+                  className={`absolute inset-x-3 bottom-1 h-px origin-left scale-x-0 transition-transform duration-500 ease-soft group-hover/c:scale-x-100 group-aria-[current=page]/c:scale-x-100 ${
+                    transparent ? "bg-chalk" : "bg-graphite"
+                  }`}
+                />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }

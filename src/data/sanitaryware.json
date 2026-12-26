@@ -1,0 +1,4429 @@
+{
+ "brand": "Jaquar",
+ "source": "Jaquar Customer Guide Vol. 22, 05-2026",
+ "categories": [
+  {
+   "id": "basins",
+   "name": "Basins"
+  },
+  {
+   "id": "wcs-bidets",
+   "name": "WCs & Bidets"
+  },
+  {
+   "id": "faucets",
+   "name": "Faucets"
+  },
+  {
+   "id": "showers",
+   "name": "Showers"
+  },
+  {
+   "id": "shower-enclosures",
+   "name": "Shower Enclosures"
+  },
+  {
+   "id": "bathtubs",
+   "name": "Bathtubs"
+  },
+  {
+   "id": "whirlpools",
+   "name": "Whirlpools"
+  },
+  {
+   "id": "spas",
+   "name": "Spas"
+  },
+  {
+   "id": "sauna-steam",
+   "name": "Sauna & Steam"
+  }
+ ],
+ "products": [
+  {
+   "id": "p001",
+   "slug": "p001-hydrozone",
+   "category": "spas",
+   "series": null,
+   "name": "Hydrozone",
+   "code": "WSP-WHT-SPA5S590VX",
+   "alsoAvailable": [],
+   "description": "Hydrozone Swim Spa with Stairs panel, Hard Cover",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "5930 × 2300 × 1300 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "5 seater"
+    },
+    {
+     "label": "Jets",
+     "value": "76"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p001-hydrozone.webp",
+     "w": 960,
+     "h": 838,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p002",
+   "slug": "p002-aquagym-max-extreme",
+   "category": "spas",
+   "series": null,
+   "name": "Aquagym Max Extreme",
+   "code": "WSP-SLV-SPA4S449VX",
+   "alsoAvailable": [],
+   "description": "Aquagym Max Extreme with Stairs panel, Thermic Cover",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "4490 × 2310 × 1300 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "4 seater"
+    },
+    {
+     "label": "Jets",
+     "value": "86"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p002-aquagym-max-extreme.webp",
+     "w": 960,
+     "h": 865,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p003",
+   "slug": "p003-aqua-swim",
+   "category": "spas",
+   "series": null,
+   "name": "Aqua Swim",
+   "code": "WSP-SLV-AQUASWIM13TP",
+   "alsoAvailable": [],
+   "description": "Jaquar aqua swim top with swim jets, chromotherapy & uv filtration system",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "4490 × 2300 × 1300 mm"
+    },
+    {
+     "label": "Jets",
+     "value": "2"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p003-aqua-swim.webp",
+     "w": 960,
+     "h": 838,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p004",
+   "slug": "p004-palladium",
+   "category": "spas",
+   "series": null,
+   "name": "Palladium",
+   "code": "WSP-SLV-SPA8S3520VX",
+   "alsoAvailable": [],
+   "description": "Palladium Spa with Stairs panel, Hard Cover",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "3520 × 2290 × 920 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "9 seater"
+    },
+    {
+     "label": "Jets",
+     "value": "93"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p004-palladium.webp",
+     "w": 960,
+     "h": 838,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p005",
+   "slug": "p005-polaris",
+   "category": "spas",
+   "series": null,
+   "name": "Polaris",
+   "code": "JSP-WHT-SPAPOLARIS6S",
+   "alsoAvailable": [],
+   "description": "Polaris Spa Shell Color - Pearl Blend with Stairs panel, Thermic Cover",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "2200 × 2200 × 900 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "6 seater"
+    },
+    {
+     "label": "Jets",
+     "value": "66"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p005-polaris.webp",
+     "w": 960,
+     "h": 865,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p006",
+   "slug": "p006-xenon",
+   "category": "spas",
+   "series": null,
+   "name": "Xenon",
+   "code": "WSP-SLV-SPA7S2340VX",
+   "alsoAvailable": [],
+   "description": "Xenon Spa with Stairs panel, Hard Cover",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "2300 × 2300 × 920 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "6 seater"
+    },
+    {
+     "label": "Jets",
+     "value": "45"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p006-xenon.webp",
+     "w": 960,
+     "h": 837,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p007",
+   "slug": "p007-breva",
+   "category": "spas",
+   "series": null,
+   "name": "Breva",
+   "code": "JSP-WHT-SPABREVA5S",
+   "alsoAvailable": [],
+   "description": "Breva Spa Shell Color- Pearl Blend with Stairs panel, Thermic Cover",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "2000 × 2000 × 900 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "5 seater"
+    },
+    {
+     "label": "Jets",
+     "value": "55"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p007-breva.webp",
+     "w": 960,
+     "h": 838,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p008",
+   "slug": "p008-mercury",
+   "category": "spas",
+   "series": null,
+   "name": "Mercury",
+   "code": "WSP-SLV-SPA5S1990VX",
+   "alsoAvailable": [],
+   "description": "Mercury Spa with Stairs panels, Hard Cover",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "2000 × 2000 × 920 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "5 seater"
+    },
+    {
+     "label": "Jets",
+     "value": "49"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p008-mercury.webp",
+     "w": 960,
+     "h": 865,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p009",
+   "slug": "p009-nirvana",
+   "category": "spas",
+   "series": null,
+   "name": "Nirvana",
+   "code": "WSP-SLV-SPANIRWANA",
+   "alsoAvailable": [],
+   "description": "Nirwana Spa (5 seater), with Stairs panels & Hard Cover",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "2150 × 2150 × 920 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "5 seater"
+    },
+    {
+     "label": "Jets",
+     "value": "25"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p009-nirvana.webp",
+     "w": 960,
+     "h": 837,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p010",
+   "slug": "p010-neon",
+   "category": "spas",
+   "series": null,
+   "name": "Neon",
+   "code": "WSP-SLV-SPA3S2060VX",
+   "alsoAvailable": [],
+   "description": "Neon Spa, with Stai Panels, Hard Cover",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "2060 × 1690 × 820 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "3 seater"
+    },
+    {
+     "label": "Jets",
+     "value": "54"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p010-neon.webp",
+     "w": 960,
+     "h": 838,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p011",
+   "slug": "p011-nuovo",
+   "category": "spas",
+   "series": null,
+   "name": "Nuovo",
+   "code": "JSP-WHT-SPANUOVO2S",
+   "alsoAvailable": [],
+   "description": "Nuovo Spa with Headrest, Shell Color- Stunning White, Stairs panel, and High Density Lockable Spa Cover",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "1950 × 1400 × 750 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "2 seater"
+    },
+    {
+     "label": "Jets",
+     "value": "49"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p011-nuovo.webp",
+     "w": 960,
+     "h": 865,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p012",
+   "slug": "p012-avante",
+   "category": "spas",
+   "series": null,
+   "name": "Avante",
+   "code": "WSP-SLV-SPAAVANTE",
+   "alsoAvailable": [],
+   "description": "Spa Avante Top with Hardcover and Panels",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "1870 × 1280 × 740 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "2 seater"
+    },
+    {
+     "label": "Jets",
+     "value": "16"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p012-avante.webp",
+     "w": 960,
+     "h": 837,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p013",
+   "slug": "p013-gemini",
+   "category": "spas",
+   "series": null,
+   "name": "Gemini",
+   "code": "WSP-SLV-SPANF2001X",
+   "alsoAvailable": [],
+   "description": "Gemini Spa with Stairs panels, Hard Cover",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "2100 × 1100 × 740 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "2 seater"
+    },
+    {
+     "label": "Jets",
+     "value": "10"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p013-gemini.webp",
+     "w": 927,
+     "h": 893,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p014",
+   "slug": "p014-fisher-2",
+   "category": "spas",
+   "series": null,
+   "name": "Fisher 2",
+   "code": "WSP-SLV-SPAFISHER",
+   "alsoAvailable": [],
+   "description": "Fisher 2 Spa with Stairs panels, Hard Cover",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "1650 × 1650 × 740 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "2 seater"
+    },
+    {
+     "label": "Jets",
+     "value": "16"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p014-fisher-2.webp",
+     "w": 960,
+     "h": 866,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p022",
+   "slug": "p022-kubix-prime-whirlpool",
+   "category": "whirlpools",
+   "series": null,
+   "name": "Kubix Prime whirlpool",
+   "code": "JWP-WHT-KUBIXPM180CX",
+   "alsoAvailable": [
+    "JWP-WHT-KUBIXPM180WX",
+    "JWP-WHT-KUBIXPM180FLTCX"
+   ],
+   "description": "Whirlpool bath. Front and side panels are sold separately.",
+   "specs": [
+    {
+     "label": "Combi System",
+     "value": "JWP-WHT-KUBIXPM180CX"
+    },
+    {
+     "label": "Water System",
+     "value": "JWP-WHT-KUBIXPM180WX"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p022-kubix-prime-whirlpool.webp",
+     "w": 960,
+     "h": 732,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p023",
+   "slug": "p023-arc-whirlpool",
+   "category": "whirlpools",
+   "series": null,
+   "name": "Arc whirlpool",
+   "code": "JWP-WHT-ARC190CX",
+   "alsoAvailable": [
+    "JWP-WHT-ARC190WX"
+   ],
+   "description": "Whirlpool bath. Front and side panels are sold separately.",
+   "specs": [
+    {
+     "label": "Combi System",
+     "value": "JWP-WHT-ARC190CX"
+    },
+    {
+     "label": "Water System",
+     "value": "JWP-WHT-ARC190WX"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p023-arc-whirlpool.webp",
+     "w": 960,
+     "h": 732,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p024",
+   "slug": "p024-d-arc-whirlpool",
+   "category": "whirlpools",
+   "series": null,
+   "name": "D'Arc whirlpool",
+   "code": "JWP-WHT-DARC180WX",
+   "alsoAvailable": [
+    "JWP-WHT-DARC180FLTCX"
+   ],
+   "description": "Whirlpool bath. Front and side panels are sold separately.",
+   "specs": [
+    {
+     "label": "Water System",
+     "value": "JWP-WHT-DARC180WX"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p024-d-arc-whirlpool.webp",
+     "w": 960,
+     "h": 701,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p025",
+   "slug": "p025-vignette-prime-whirlpool",
+   "category": "whirlpools",
+   "series": null,
+   "name": "Vignette Prime whirlpool",
+   "code": "JWP-WHT-VGNT190WX",
+   "alsoAvailable": [
+    "JWP-WHT-VGNT190FLTCX"
+   ],
+   "description": "Whirlpool bath. Front and side panels are sold separately.",
+   "specs": [
+    {
+     "label": "Water System",
+     "value": "JWP-WHT-VGNT190WX"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p025-vignette-prime-whirlpool.webp",
+     "w": 960,
+     "h": 701,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p026",
+   "slug": "p026-kubix-whirlpool",
+   "category": "whirlpools",
+   "series": null,
+   "name": "Kubix whirlpool",
+   "code": "JWP-WHT-KUBIX180CX",
+   "alsoAvailable": [
+    "JWP-WHT-KUBIX180WX",
+    "JWP-WHT-KUBIX180FLTCX"
+   ],
+   "description": "Whirlpool bath. Front and side panels are sold separately.",
+   "specs": [
+    {
+     "label": "Combi System",
+     "value": "JWP-WHT-KUBIX180CX"
+    },
+    {
+     "label": "Water System",
+     "value": "JWP-WHT-KUBIX180WX"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p026-kubix-whirlpool.webp",
+     "w": 960,
+     "h": 733,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p027",
+   "slug": "p027-fonte-whirlpool",
+   "category": "whirlpools",
+   "series": null,
+   "name": "Fonte whirlpool",
+   "code": "JWP-WHT-FONTE180CX",
+   "alsoAvailable": [
+    "JWP-WHT-FONTE180WX",
+    "JWP-WHT-FONTE180FLTCX"
+   ],
+   "description": "Whirlpool bath. Front and side panels are sold separately.",
+   "specs": [
+    {
+     "label": "Combi System",
+     "value": "JWP-WHT-FONTE180CX"
+    },
+    {
+     "label": "Water System",
+     "value": "JWP-WHT-FONTE180WX"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p027-fonte-whirlpool.webp",
+     "w": 960,
+     "h": 733,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p028",
+   "slug": "p028-alive-whirlpool",
+   "category": "whirlpools",
+   "series": null,
+   "name": "Alive whirlpool",
+   "code": "JWP-WHT-ALIVE180WX",
+   "alsoAvailable": [],
+   "description": "Whirlpool bath. Front and side panels are sold separately.",
+   "specs": [
+    {
+     "label": "Water System",
+     "value": "JWP-WHT-ALIVE180WX"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p028-alive-whirlpool.webp",
+     "w": 960,
+     "h": 701,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p029",
+   "slug": "p029-fonte-1700-1500-whirlpool",
+   "category": "whirlpools",
+   "series": null,
+   "name": "Fonte 1700/1500 whirlpool",
+   "code": "JWP-WHT-FONTE150CX",
+   "alsoAvailable": [
+    "JWP-WHT-FONTE170WX",
+    "JWP-WHT-FONTE150WX",
+    "JWP-WHT-FONTE170FLTCX"
+   ],
+   "description": "Whirlpool bath. Front and side panels are sold separately.",
+   "specs": [
+    {
+     "label": "Combi System",
+     "value": "JWP-WHT-FONTE150CX"
+    },
+    {
+     "label": "Water System",
+     "value": "JWP-WHT-FONTE170WX"
+    },
+    {
+     "label": "Water System",
+     "value": "JWP-WHT-FONTE150WX"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p029-fonte-1700-1500-whirlpool.webp",
+     "w": 960,
+     "h": 701,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p030",
+   "slug": "p030-fonte-1600-whirlpool",
+   "category": "whirlpools",
+   "series": null,
+   "name": "Fonte 1600 whirlpool",
+   "code": "JWP-WHT-FONTE160CX",
+   "alsoAvailable": [
+    "JWP-WHT-FONTE160WX"
+   ],
+   "description": "Whirlpool bath. Front and side panels are sold separately.",
+   "specs": [
+    {
+     "label": "Combi System",
+     "value": "JWP-WHT-FONTE160CX"
+    },
+    {
+     "label": "Water System",
+     "value": "JWP-WHT-FONTE160WX"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p030-fonte-1600-whirlpool.webp",
+     "w": 960,
+     "h": 732,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p031",
+   "slug": "p031-fusion-whirlpool",
+   "category": "whirlpools",
+   "series": null,
+   "name": "Fusion whirlpool",
+   "code": "JWP-WHT-GMI140CX",
+   "alsoAvailable": [
+    "JWP-WHT-GMI140WX"
+   ],
+   "description": "Whirlpool bath. Front and side panels are sold separately.",
+   "specs": [
+    {
+     "label": "Combi System",
+     "value": "JWP-WHT-GMI140CX"
+    },
+    {
+     "label": "Water System",
+     "value": "JWP-WHT-GMI140WX"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p031-fusion-whirlpool.webp",
+     "w": 960,
+     "h": 732,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p032",
+   "slug": "p032-fonte-r-whirlpool",
+   "category": "whirlpools",
+   "series": null,
+   "name": "Fonte-R whirlpool",
+   "code": "JWP-WHT-POINT150WX",
+   "alsoAvailable": [],
+   "description": "Whirlpool bath.",
+   "specs": [
+    {
+     "label": "Water System",
+     "value": "JWP-WHT-POINT150WX"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p032-fonte-r-whirlpool.webp",
+     "w": 960,
+     "h": 701,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p033",
+   "slug": "p033-laguna-whirlpool",
+   "category": "whirlpools",
+   "series": null,
+   "name": "Laguna whirlpool",
+   "code": "JWP-WHT-LAGUNA180WX",
+   "alsoAvailable": [
+    "JWP-WHT-LAGUNA180FLTCX"
+   ],
+   "description": "Whirlpool bath. Front and side panels are sold separately.",
+   "specs": [
+    {
+     "label": "Water System",
+     "value": "JWP-WHT-LAGUNA180WX"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p033-laguna-whirlpool.webp",
+     "w": 960,
+     "h": 701,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p034",
+   "slug": "p034-laguna-1700-whirlpool",
+   "category": "whirlpools",
+   "series": null,
+   "name": "Laguna 1700 whirlpool",
+   "code": "JWP-WHT-LAGUNA170CX",
+   "alsoAvailable": [
+    "JWP-WHT-LAGUNA170WX"
+   ],
+   "description": "Whirlpool bath. Front and side panels are sold separately.",
+   "specs": [
+    {
+     "label": "Combi System",
+     "value": "JWP-WHT-LAGUNA170CX"
+    },
+    {
+     "label": "Water System",
+     "value": "JWP-WHT-LAGUNA170WX"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p034-laguna-1700-whirlpool.webp",
+     "w": 960,
+     "h": 732,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p035",
+   "slug": "p035-opal-prime-whirlpool",
+   "category": "whirlpools",
+   "series": null,
+   "name": "Opal Prime whirlpool",
+   "code": "JWP-WHT-OPALPM180CX",
+   "alsoAvailable": [
+    "JWP-WHT-OPALPM180WX"
+   ],
+   "description": "Whirlpool bath. Front and side panels are sold separately.",
+   "specs": [
+    {
+     "label": "Combi System",
+     "value": "JWP-WHT-OPALPM180CX"
+    },
+    {
+     "label": "Water System",
+     "value": "JWP-WHT-OPALPM180WX"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p035-opal-prime-whirlpool.webp",
+     "w": 960,
+     "h": 731,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p036",
+   "slug": "p036-laguna-6001-freestanding-tub",
+   "category": "bathtubs",
+   "series": null,
+   "name": "Laguna 6001 freestanding tub",
+   "code": "JBT-WHT-FSBTLG6001",
+   "alsoAvailable": [],
+   "description": "Free Standing Bathtub with Built-In Overflow, Pop-Up Waste",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p036-laguna-6001-freestanding-tub.webp",
+     "w": 960,
+     "h": 943,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p037",
+   "slug": "p037-laguna-6005-freestanding-tub",
+   "category": "bathtubs",
+   "series": null,
+   "name": "Laguna 6005 freestanding tub",
+   "code": "JBT-WHT-FSBTLG6005",
+   "alsoAvailable": [],
+   "description": "Free Standing Bathtub with Holes",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p037-laguna-6005-freestanding-tub.webp",
+     "w": 960,
+     "h": 943,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p038",
+   "slug": "p038-queens-freestanding-tub",
+   "category": "bathtubs",
+   "series": null,
+   "name": "Queens freestanding tub",
+   "code": "JBT-WHT-FSBTMAD1778",
+   "alsoAvailable": [
+    "JBT-WHT-FSBTMAD1778G"
+   ],
+   "description": "Free Standing Bathtub with Gold Over Flow, Waste & Legs",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p038-queens-freestanding-tub.webp",
+     "w": 960,
+     "h": 871,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p039",
+   "slug": "p039-alaska-freestanding-tub",
+   "category": "bathtubs",
+   "series": null,
+   "name": "Alaska freestanding tub",
+   "code": "JBT-WHT-FSBT177542X",
+   "alsoAvailable": [],
+   "description": "Free Standing Bathtub with Over Flow & Drain",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p039-alaska-freestanding-tub.webp",
+     "w": 960,
+     "h": 871,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p040",
+   "slug": "p040-saipan-freestanding-tub",
+   "category": "bathtubs",
+   "series": null,
+   "name": "Saipan freestanding tub",
+   "code": "JBT-WHT-FSBT177544X",
+   "alsoAvailable": [],
+   "description": "Free Standing Bathtub with Over Flow & Drain",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p040-saipan-freestanding-tub.webp",
+     "w": 960,
+     "h": 943,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p041",
+   "slug": "p041-julia-freestanding-tub",
+   "category": "bathtubs",
+   "series": null,
+   "name": "Julia freestanding tub",
+   "code": "JBT-WHT-FSBT177840X",
+   "alsoAvailable": [],
+   "description": "Free Standing Bathtub with Over Flow & Drain",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p041-julia-freestanding-tub.webp",
+     "w": 960,
+     "h": 942,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p042",
+   "slug": "p042-eggy-freestanding-tub",
+   "category": "bathtubs",
+   "series": null,
+   "name": "Eggy freestanding tub",
+   "code": "JBT-WHT-FSBTPB278X",
+   "alsoAvailable": [],
+   "description": "Free Standing Bathtub with Over Flow &",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p042-eggy-freestanding-tub.webp",
+     "w": 960,
+     "h": 871,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p043",
+   "slug": "p043-oliv-freestanding-tub",
+   "category": "bathtubs",
+   "series": null,
+   "name": "Oliv freestanding tub",
+   "code": "JBT-WHT-FSBT167543X",
+   "alsoAvailable": [],
+   "description": "Free Standing Bathtub with built in over flow & pop-up waste",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p043-oliv-freestanding-tub.webp",
+     "w": 960,
+     "h": 870,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p044",
+   "slug": "p044-vignette-prime-built-in-tub",
+   "category": "bathtubs",
+   "series": null,
+   "name": "Vignette Prime built-in tub",
+   "code": "JBT-WHT-VGNTP190X",
+   "alsoAvailable": [
+    "JBT-WHT-VGNTP190FX"
+   ],
+   "description": "Built in bathtub. A drain pipe or Europa kit is needed to install it.",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p044-vignette-prime-built-in-tub.webp",
+     "w": 960,
+     "h": 732,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p045",
+   "slug": "p045-alive-built-in-tub",
+   "category": "bathtubs",
+   "series": null,
+   "name": "Alive built-in tub",
+   "code": "JBT-WHT-ALIVE180X",
+   "alsoAvailable": [
+    "JBT-WHT-ALIVE180FX"
+   ],
+   "description": "Built in bathtub. A drain pipe or Europa kit is needed to install it.",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p045-alive-built-in-tub.webp",
+     "w": 960,
+     "h": 731,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p046",
+   "slug": "p046-kubix-built-in-tub",
+   "category": "bathtubs",
+   "series": null,
+   "name": "Kubix built-in tub",
+   "code": "JBT-WHT-KUBIX180FX",
+   "alsoAvailable": [],
+   "description": "Built in bathtub. A drain pipe or Europa kit is needed to install it.",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p046-kubix-built-in-tub.webp",
+     "w": 960,
+     "h": 701,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p047",
+   "slug": "p047-fonte-1500-built-in-tub",
+   "category": "bathtubs",
+   "series": null,
+   "name": "Fonte 1500 built-in tub",
+   "code": "JBT-WHT-FONT150FX",
+   "alsoAvailable": [],
+   "description": "Built in bathtub. A drain pipe or Europa kit is needed to install it.",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p047-fonte-1500-built-in-tub.webp",
+     "w": 960,
+     "h": 701,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p048",
+   "slug": "p048-fusion-built-in-tub",
+   "category": "bathtubs",
+   "series": null,
+   "name": "Fusion built-in tub",
+   "code": "JBT-WHT-FUSN140X",
+   "alsoAvailable": [
+    "JBT-WHT-FUSN140FX"
+   ],
+   "description": "Built in bathtub. A drain pipe or Europa kit is needed to install it.",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p048-fusion-built-in-tub.webp",
+     "w": 960,
+     "h": 732,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p049",
+   "slug": "p049-laguna-1800-built-in-tub",
+   "category": "bathtubs",
+   "series": null,
+   "name": "Laguna 1800 built-in tub",
+   "code": "JBT-WHT-LAGUNA180X",
+   "alsoAvailable": [
+    "JBT-WHT-LAGUNA180FX"
+   ],
+   "description": "Built in bathtub. A drain pipe or Europa kit is needed to install it.",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p049-laguna-1800-built-in-tub.webp",
+     "w": 960,
+     "h": 731,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p050",
+   "slug": "p050-laguna-1700-built-in-tub",
+   "category": "bathtubs",
+   "series": null,
+   "name": "Laguna 1700 built-in tub",
+   "code": "JBT-WHT-LAGUNA170FX",
+   "alsoAvailable": [],
+   "description": "Built in bathtub. A drain pipe or Europa kit is needed to install it.",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p050-laguna-1700-built-in-tub.webp",
+     "w": 960,
+     "h": 683,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p051",
+   "slug": "p051-opal-prime-built-in-tub",
+   "category": "bathtubs",
+   "series": null,
+   "name": "Opal Prime built-in tub",
+   "code": "JBT-WHT-OPALPM180FX",
+   "alsoAvailable": [],
+   "description": "Built in bathtub. A drain pipe or Europa kit is needed to install it.",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p051-opal-prime-built-in-tub.webp",
+     "w": 960,
+     "h": 682,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p015",
+   "slug": "p015-kubix",
+   "category": "sauna-steam",
+   "series": null,
+   "name": "Kubix",
+   "code": "JSA-NAW-T16120",
+   "alsoAvailable": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "1750 × 1200 × 2100 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p015-kubix.webp",
+     "w": 960,
+     "h": 838,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p016",
+   "slug": "p016-serene",
+   "category": "sauna-steam",
+   "series": null,
+   "name": "Serene",
+   "code": "JSA-NAW-S004175",
+   "alsoAvailable": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "1750 × 1200 × 2100 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "3-4 Person"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p016-serene.webp",
+     "w": 960,
+     "h": 866,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p017",
+   "slug": "p017-kaya-ir",
+   "category": "sauna-steam",
+   "series": null,
+   "name": "Kaya-IR",
+   "code": "JSA-NAW-MD3150IH",
+   "alsoAvailable": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "1500 × 1100 × 2100 mm"
+    },
+    {
+     "label": "Seats",
+     "value": "3 Persons"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p017-kaya-ir.webp",
+     "w": 960,
+     "h": 837,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p018",
+   "slug": "p018-solo",
+   "category": "sauna-steam",
+   "series": null,
+   "name": "Solo",
+   "code": "JSA-NAW-DLX9011",
+   "alsoAvailable": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "900 × 1050 × 1900 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p018-solo.webp",
+     "w": 960,
+     "h": 838,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p019",
+   "slug": "p019-paire",
+   "category": "sauna-steam",
+   "series": null,
+   "name": "Paire",
+   "code": "JSA-NAW-DLX9022",
+   "alsoAvailable": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "1300 × 1050 × 1900 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p019-paire.webp",
+     "w": 960,
+     "h": 865,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p020",
+   "slug": "p020-smart-vapour-steam-cabin",
+   "category": "sauna-steam",
+   "series": null,
+   "name": "Smart Vapour steam cabin",
+   "code": "JSG-BLK-PIUVAP5000ST",
+   "alsoAvailable": [],
+   "description": "",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "600 × 330 × 420 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p020-smart-vapour-steam-cabin.webp",
+     "w": 960,
+     "h": 827,
+     "kind": "photo"
+    },
+    {
+     "src": "/sanitaryware/p020-smart-vapour-steam-cabin-2.webp",
+     "w": 675,
+     "h": 473,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p021",
+   "slug": "p021-mid-series-steam-generator",
+   "category": "sauna-steam",
+   "series": null,
+   "name": "MID Series steam generator",
+   "code": "JSG-WHT-NMID40",
+   "alsoAvailable": [
+    "JSG-WHT-NMID60",
+    "JSG-WHT-NMID90",
+    "JSG-WHT-NMID120",
+    "JSG-WHT-NMID150",
+    "JSG-WHT-NMID180",
+    "JSG-WHT-NMID225",
+    "JSG-WHT-NMID240"
+   ],
+   "description": "",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p021-mid-series-steam-generator.webp",
+     "w": 750,
+     "h": 960,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p052",
+   "slug": "p052-selfy-shower-panel",
+   "category": "showers",
+   "series": null,
+   "name": "Selfy shower panel",
+   "code": "SHP-SSF-ST88158B",
+   "alsoAvailable": [],
+   "description": "Selfy Shower Panel 1600x200 mm With Anti Finger Print In Stainless Steel Body Anti-finger print stainless steel body, Inbuilt ABS top shower with 60 nozzles, 2 Moveable ABS body massage jets, Hand shower with flexible hose, Brass Spout, Shelf, Thermostatic mixer with diverter 40cm stainless steel braided hose, Minimum water pressure required 2 bar, Cascade shower",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "1600 × 200 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p052-selfy-shower-panel.webp",
+     "w": 960,
+     "h": 586,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p053",
+   "slug": "p053-shinny-shower-panel",
+   "category": "showers",
+   "series": null,
+   "name": "Shinny shower panel",
+   "code": "SHP-SSF-ST8896",
+   "alsoAvailable": [],
+   "description": "Shinny Shower Panel 1600X200mm With Chrome Plated In Stainless Steel Finish Anti-finger print stainless steel body, Movable ABS top shower Cascade shower, 2 Moveable ABS body massage jets Hand shower with flexible hose, Brass Spout, Thermostatic mixer with diverter, 40cm stainless steel braided hose, Minimum Water pressure required 2 bar",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "1600×200 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p053-shinny-shower-panel.webp",
+     "w": 960,
+     "h": 586,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p054",
+   "slug": "p054-curve-neo-shower-panel",
+   "category": "showers",
+   "series": null,
+   "name": "Curve Neo shower panel",
+   "code": "SHP-WHT-TMCURVENEO",
+   "alsoAvailable": [],
+   "description": "Curve Neo Shower Panel 1500x230 mm In White Almunium Body Dual tone aluminium body, Inbuilt ABS top shower with 60 nozzles 4 Moveable ABS body massage jets, Hand shower with flexible hose Brass Spout, Thermostatic mixer with diverter, 40cm stainless steel braided hose, Minimum water pressure required 2 bar",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "1500 × 230 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p054-curve-neo-shower-panel.webp",
+     "w": 960,
+     "h": 522,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p055",
+   "slug": "p055-glassy-black-shower-panel",
+   "category": "showers",
+   "series": null,
+   "name": "Glassy Black shower panel",
+   "code": "SHP-BLK-ST86112",
+   "alsoAvailable": [],
+   "description": "Glassy- Black 1400X250mm Shower Panel With Thermostat Mixer, Black Tempered Glass With Special Surface Black tempered glass body, Moveable ABS top shower, 2 Moveable ABS body massage jets, Hand shower with flexible hose Brass Spout, Shelf, Thermostatic mixer with diverter, 40cm stainless steel braided hose, Minimum water pressure required 2 bar",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "1400×250 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p055-glassy-black-shower-panel.webp",
+     "w": 960,
+     "h": 522,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p062",
+   "slug": "p062-maze-prime-square-shape-single-function-shower-4",
+   "category": "showers",
+   "series": null,
+   "name": "Maze Prime Square Shape Single Function Shower 450 X 450mm AISI 304 st",
+   "code": "OHS-1679",
+   "alsoAvailable": [],
+   "description": "Maze Prime Square Shape Single Function Shower 450 X 450mm AISI 304 stainless steel with RGB LED light remote control & installation kit for false ceiling, Chromo therapy (RGB): LED x 0.23W with 12V Power Supply (SMPS) including Controller, connecting to AC 100-240V, 50-60Hz",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "450 × 450 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p062-maze-prime-square-shape-single-function-shower-4.webp",
+     "w": 317,
+     "h": 317,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p063",
+   "slug": "p063-maze-prime-round-shape-single-function-shower-45",
+   "category": "showers",
+   "series": null,
+   "name": "Maze Prime Round Shape Single Function Shower 450mm AISI 304 stainless",
+   "code": "OHS-1673",
+   "alsoAvailable": [],
+   "description": "Maze Prime Round Shape Single Function Shower 450mm AISI 304 stainless steel with RGB LED light remote control & installation kit for false ceiling, Chromo therapy (RGB): LED x 0.23W with 12V Power Supply (SMPS) including Controller, connecting to AC 100-240V, 50-60Hz",
+   "specs": [
+    {
+     "label": "Diameter",
+     "value": "450 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p063-maze-prime-round-shape-single-function-shower-45.webp",
+     "w": 384,
+     "h": 372,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p064",
+   "slug": "p064-alive-maze-prime-single-function-shower-450-x-35",
+   "category": "showers",
+   "series": null,
+   "name": "Alive- Maze Prime Single Function Shower 450 X 350mm AISI 304 stainles",
+   "code": "OHS-85857",
+   "alsoAvailable": [],
+   "description": "Alive- Maze Prime Single Function Shower 450 X 350mm AISI 304 stainless steel with RGB LED light remote control & installation kit for false ceiling, Chromo therapy (RGB): LED x 0.23W with 12V Power Supply (SMPS) including Controller, connecting to AC 100-240V, 50-60Hz",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "450 × 350 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p064-alive-maze-prime-single-function-shower-450-x-35.webp",
+     "w": 257,
+     "h": 168,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p065",
+   "slug": "p065-duoflo-shower-round-shape-350mm-aisi-304-stainle",
+   "category": "showers",
+   "series": null,
+   "name": "Duoflo Shower Round Shape 350mm AISI 304 stainless steel",
+   "code": "OHS-1695",
+   "alsoAvailable": [],
+   "description": "Duoflo Shower Round Shape 350mm AISI 304 stainless steel with Installation kit for false ceiling, 2-functions Rain, Waterfall",
+   "specs": [
+    {
+     "label": "Diameter",
+     "value": "350 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p065-duoflo-shower-round-shape-350mm-aisi-304-stainle.webp",
+     "w": 522,
+     "h": 315,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p066",
+   "slug": "p066-duoflo-shower-square-shape-350-x-350mm-aisi-304-",
+   "category": "showers",
+   "series": null,
+   "name": "Duoflo Shower Square Shape 350 X 350mm AISI 304 stainless steel",
+   "code": "OHS-1697",
+   "alsoAvailable": [],
+   "description": "Duoflo Shower Square Shape 350 X 350mm AISI 304 stainless steel with Installation kit for false ceiling, 2-functions Rain, 4 X Mist",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "350 × 350 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p066-duoflo-shower-square-shape-350-x-350mm-aisi-304-.webp",
+     "w": 587,
+     "h": 282,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p067",
+   "slug": "p067-duoflo-shower-square-shape-350-x-350mm-aisi-304-",
+   "category": "showers",
+   "series": null,
+   "name": "Duoflo Shower Square Shape 350 X 350mm AISI 304 stainless steel",
+   "code": "OHS-1699",
+   "alsoAvailable": [],
+   "description": "Duoflo Shower Square Shape 350 X 350mm AISI 304 stainless steel with Installation kit for false ceiling, 2-functions Rain, Waterfall",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "350 × 350 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p067-duoflo-shower-square-shape-350-x-350mm-aisi-304-.webp",
+     "w": 554,
+     "h": 326,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p068",
+   "slug": "p068-hand-shower-140mm-round-shape-single-flow",
+   "category": "showers",
+   "series": null,
+   "name": "Hand Shower 140mm Round Shape Single Flow",
+   "code": "HSH-1727",
+   "alsoAvailable": [],
+   "description": "Hand Shower 140mm Round Shape Single Flow with Air Effect (ABS Body & Face Plate Chrome Plated) with Rubit Cleaning System",
+   "specs": [
+    {
+     "label": "Diameter",
+     "value": "140 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p068-hand-shower-140mm-round-shape-single-flow.webp",
+     "w": 200,
+     "h": 388,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p069",
+   "slug": "p069-hand-shower-140mm-round-shape-multi-flow-rain-ma",
+   "category": "showers",
+   "series": null,
+   "name": "Hand Shower 140mm Round Shape Multi Flow (Rain & Massage)",
+   "code": "HSH-1729",
+   "alsoAvailable": [],
+   "description": "Hand Shower 140mm Round Shape Multi Flow (Rain & Massage) with Air Effect (ABS Body & Face Plate Chrome Plated) with Rubit Cleaning System",
+   "specs": [
+    {
+     "label": "Diameter",
+     "value": "140 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p069-hand-shower-140mm-round-shape-multi-flow-rain-ma.webp",
+     "w": 203,
+     "h": 389,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p070",
+   "slug": "p070-hand-shower-105mm-round-shape-single-flow",
+   "category": "showers",
+   "series": null,
+   "name": "Hand Shower 105mm Round Shape Single Flow",
+   "code": "HSH-1715",
+   "alsoAvailable": [],
+   "description": "Hand Shower 105mm Round Shape Single Flow with Air Effect (ABS Body & Face Plate Chrome Plated) with Rubit Cleaning System",
+   "specs": [
+    {
+     "label": "Diameter",
+     "value": "105 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p070-hand-shower-105mm-round-shape-single-flow.webp",
+     "w": 194,
+     "h": 393,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p071",
+   "slug": "p071-led-overhead-shower-180mm-circular-shape-single-",
+   "category": "showers",
+   "series": null,
+   "name": "LED Overhead Shower 180mm Circular Shape Single Flow (ABS Body & Face",
+   "code": "OHS-1763",
+   "alsoAvailable": [],
+   "description": "LED Overhead Shower 180mm Circular Shape Single Flow (ABS Body & Face Plate Chrome Plated) with Rubit Cleaning System",
+   "specs": [
+    {
+     "label": "Diameter",
+     "value": "180 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p071-led-overhead-shower-180mm-circular-shape-single-.webp",
+     "w": 361,
+     "h": 393,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p072",
+   "slug": "p072-overhead-shower-250mm-round-shape-single-flow-ab",
+   "category": "showers",
+   "series": null,
+   "name": "Overhead Shower 250mm Round Shape Single Flow (ABS Body & Face Plate C",
+   "code": "OHS-1765",
+   "alsoAvailable": [],
+   "description": "Overhead Shower 250mm Round Shape Single Flow (ABS Body & Face Plate Chrome Plated) with Rubit Cleaning System",
+   "specs": [
+    {
+     "label": "Diameter",
+     "value": "250 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p072-overhead-shower-250mm-round-shape-single-flow-ab.webp",
+     "w": 562,
+     "h": 209,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p073",
+   "slug": "p073-led-overhead-shower-180mm-circular-shape-single-",
+   "category": "showers",
+   "series": null,
+   "name": "LED Overhead Shower 180mm Circular Shape Single Flow (ABS Body",
+   "code": "OHS-BLM-1763",
+   "alsoAvailable": [],
+   "description": "LED Overhead Shower 180mm Circular Shape Single Flow (ABS Body with Face Plate Black Matt) with Rubit Cleaning System",
+   "specs": [
+    {
+     "label": "Diameter",
+     "value": "180 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p073-led-overhead-shower-180mm-circular-shape-single-.webp",
+     "w": 363,
+     "h": 393,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p074",
+   "slug": "p074-overhead-shower-120mm-round-shape-multi-flow-rai",
+   "category": "showers",
+   "series": null,
+   "name": "Overhead Shower 120mm Round Shape Multi Flow (Rain, Soft & Massage) AB",
+   "code": "OHS-1799",
+   "alsoAvailable": [],
+   "description": "Overhead Shower 120mm Round Shape Multi Flow (Rain, Soft & Massage) ABS Body Chrome Plated with Gray Face Plate & Rubit Cleaning System",
+   "specs": [
+    {
+     "label": "Diameter",
+     "value": "120 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p074-overhead-shower-120mm-round-shape-multi-flow-rai.webp",
+     "w": 335,
+     "h": 257,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p075",
+   "slug": "p075-overhead-shower-120mm-round-shape-multi-flow-rai",
+   "category": "showers",
+   "series": null,
+   "name": "Overhead Shower 120mm Round Shape Multi Flow (Rain, Soft, Massage & Ca",
+   "code": "OHS-1779",
+   "alsoAvailable": [],
+   "description": "Overhead Shower 120mm Round Shape Multi Flow (Rain, Soft, Massage & Cascade) ABS Body Chrome Plated with Gray Face Plate & Rubit Cleaning System",
+   "specs": [
+    {
+     "label": "Diameter",
+     "value": "120 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p075-overhead-shower-120mm-round-shape-multi-flow-rai.webp",
+     "w": 369,
+     "h": 270,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p076",
+   "slug": "p076-hand-shower-24mm-round-shape-single-flow-abs-bod",
+   "category": "showers",
+   "series": null,
+   "name": "Hand Shower 24mm Round Shape Single Flow (ABS Body)",
+   "code": "HSH-5537N",
+   "alsoAvailable": [],
+   "description": "Hand Shower 24mm Round Shape Single Flow (ABS Body) with Rubit Cleaning System",
+   "specs": [
+    {
+     "label": "Diameter",
+     "value": "24 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p076-hand-shower-24mm-round-shape-single-flow-abs-bod.webp",
+     "w": 42,
+     "h": 319,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p077",
+   "slug": "p077-hand-shower-95mm-round-shape-multi-flow-rain-sof",
+   "category": "showers",
+   "series": null,
+   "name": "Hand Shower 95mm Round Shape Multi Flow (Rain, Soft & Massage) ABS Bod",
+   "code": "HSH-1739",
+   "alsoAvailable": [],
+   "description": "Hand Shower 95mm Round Shape Multi Flow (Rain, Soft & Massage) ABS Body Chrome Plated with Gray Face Plate & Rubit Cleaning System",
+   "specs": [
+    {
+     "label": "Diameter",
+     "value": "95 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p077-hand-shower-95mm-round-shape-multi-flow-rain-sof.webp",
+     "w": 178,
+     "h": 373,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p078",
+   "slug": "p078-hand-shower-100mm-round-shape-multi-flow-rain-so",
+   "category": "showers",
+   "series": null,
+   "name": "Hand Shower 100mm Round Shape Multi Flow (Rain, Soft & Massage) ABS Bo",
+   "code": "HSH-1939",
+   "alsoAvailable": [],
+   "description": "Hand Shower 100mm Round Shape Multi Flow (Rain, Soft & Massage) ABS Body Chrome Plated with Gray Face Plate & Rubit Cleaning System",
+   "specs": [
+    {
+     "label": "Diameter",
+     "value": "100 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p078-hand-shower-100mm-round-shape-multi-flow-rain-so.webp",
+     "w": 196,
+     "h": 392,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p079",
+   "slug": "p079-hand-shower-120mm-round-shape-multi-flow-rain-so",
+   "category": "showers",
+   "series": null,
+   "name": "Hand Shower 120mm Round Shape Multi Flow (Rain, Soft, Massage & Cascad",
+   "code": "HSH-1731",
+   "alsoAvailable": [],
+   "description": "Hand Shower 120mm Round Shape Multi Flow (Rain, Soft, Massage & Cascade) ABS Body Chrome Plated with Gray Face Plate & Rubit Cleaning System",
+   "specs": [
+    {
+     "label": "Diameter",
+     "value": "120 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p079-hand-shower-120mm-round-shape-multi-flow-rain-so.webp",
+     "w": 204,
+     "h": 388,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p056",
+   "slug": "p056-enna-antique-copper-enclosure",
+   "category": "shower-enclosures",
+   "series": null,
+   "name": "Enna Antique Copper enclosure",
+   "code": "JSE-ACR-ENNA1012X",
+   "alsoAvailable": [
+    "JSE-ACR-ENNA1212X",
+    "JSE-ACR-ENNA1512X",
+    "JSE-ACR-ENNA9090X",
+    "JSE-ACR-ENNA1515X",
+    "JSE-ACR-ENNA1010X"
+   ],
+   "description": "Corner entry shower enclosure with doors sliding to both sides.",
+   "specs": [
+    {
+     "label": "Glass",
+     "value": "6 mm"
+    },
+    {
+     "label": "Finish",
+     "value": "Antique Copper"
+    },
+    {
+     "label": "Size",
+     "value": "1000 × 1200 mm, 1950 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "1200 × 1200 mm, 1950 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "1500 × 1200 mm, 1950 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "900 × 900 mm, 1950 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "1500 × 1500 mm, 1950 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "1000 × 1000 mm, 1950 mm high"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p056-enna-antique-copper-enclosure.webp",
+     "w": 471,
+     "h": 548,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p057",
+   "slug": "p057-fusion-plus-gold-enclosure",
+   "category": "shower-enclosures",
+   "series": null,
+   "name": "Fusion Plus Gold enclosure",
+   "code": "JSE-GLD-FUSP1290RX",
+   "alsoAvailable": [
+    "JSE-GLD-FUSP1210RX",
+    "JSE-GLD-FUSP1280RX"
+   ],
+   "description": "Corner shower enclosure with a sliding door and entry from the front.",
+   "specs": [
+    {
+     "label": "Glass",
+     "value": "8 mm"
+    },
+    {
+     "label": "Finish",
+     "value": "Gold"
+    },
+    {
+     "label": "Size",
+     "value": "1200 × 900 mm, 2000 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "1200 × 1000 mm, 2000 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "1200 × 800 mm, 2000 mm high"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p057-fusion-plus-gold-enclosure.webp",
+     "w": 471,
+     "h": 555,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p058",
+   "slug": "p058-enna-black-matt-enclosure",
+   "category": "shower-enclosures",
+   "series": null,
+   "name": "Enna Black Matt enclosure",
+   "code": "JSE-BLM-ENNA1012X",
+   "alsoAvailable": [
+    "JSE-BLM-ENNA1212X",
+    "JSE-BLM-ENNA1512X",
+    "JSE-BLM-ENNA9090X",
+    "JSE-BLM-ENNA1515X",
+    "JSE-BLM-ENNA1010X"
+   ],
+   "description": "Corner entry shower enclosure with doors sliding to both sides.",
+   "specs": [
+    {
+     "label": "Glass",
+     "value": "6 mm"
+    },
+    {
+     "label": "Finish",
+     "value": "Black Matt"
+    },
+    {
+     "label": "Size",
+     "value": "1000 × 1200 mm, 1950 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "1200 × 1200 mm, 1950 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "1500 × 1200 mm, 1950 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "900 × 900 mm, 1950 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "1500 × 1500 mm, 1950 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "1000 × 1000 mm, 1950 mm high"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p058-enna-black-matt-enclosure.webp",
+     "w": 471,
+     "h": 520,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p059",
+   "slug": "p059-delta-chrome-enclosure",
+   "category": "shower-enclosures",
+   "series": null,
+   "name": "Delta Chrome enclosure",
+   "code": "JSE-CHR-DEL1010X",
+   "alsoAvailable": [
+    "JSE-CHR-DEL1212X",
+    "JSE-CHR-DEL9090X"
+   ],
+   "description": "Corner entry, half round shower enclosure with a curved sliding door.",
+   "specs": [
+    {
+     "label": "Glass",
+     "value": "6 mm"
+    },
+    {
+     "label": "Finish",
+     "value": "Chrome"
+    },
+    {
+     "label": "Size",
+     "value": "1000 × 1000 mm, 1950 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "1200 × 1200 mm, 1950 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "900 × 900 mm, 1950 mm high"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p059-delta-chrome-enclosure.webp",
+     "w": 471,
+     "h": 550,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p060",
+   "slug": "p060-fusion-plus-chrome-enclosure",
+   "category": "shower-enclosures",
+   "series": null,
+   "name": "Fusion Plus Chrome enclosure",
+   "code": "JSE-CHR-FUSP1280X",
+   "alsoAvailable": [
+    "JSE-CHR-FUSP1290X",
+    "JSE-CHR-FUSP1210X"
+   ],
+   "description": "L shaped shower enclosure with a sliding door and entry from the front.",
+   "specs": [
+    {
+     "label": "Glass",
+     "value": "8 mm"
+    },
+    {
+     "label": "Finish",
+     "value": "Chrome"
+    },
+    {
+     "label": "Size",
+     "value": "1200 × 800 mm, 2000 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "1200 × 900 mm, 2000 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "1200 × 1000 mm, 2000 mm high"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p060-fusion-plus-chrome-enclosure.webp",
+     "w": 471,
+     "h": 494,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p061",
+   "slug": "p061-delta-black-enclosure",
+   "category": "shower-enclosures",
+   "series": null,
+   "name": "Delta Black enclosure",
+   "code": "JSE-BLM-DEL1010X",
+   "alsoAvailable": [
+    "JSE-BLM-DEL9090X",
+    "JSE-BLM-DEL1212X"
+   ],
+   "description": "Corner entry, half round shower enclosure with a curved sliding door.",
+   "specs": [
+    {
+     "label": "Glass",
+     "value": "6 mm"
+    },
+    {
+     "label": "Finish",
+     "value": "Black Matt"
+    },
+    {
+     "label": "Size",
+     "value": "1000 × 1000 mm, 1950 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "1200 × 1200 mm, 1950 mm high"
+    },
+    {
+     "label": "Size",
+     "value": "900 × 900 mm, 1950 mm high"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p061-delta-black-enclosure.webp",
+     "w": 471,
+     "h": 493,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p084",
+   "slug": "p084-wall-hung-integrated-basin",
+   "category": "basins",
+   "series": "Ornamix",
+   "name": "Wall Hung Integrated Basin",
+   "code": "ONS-WHT-10801",
+   "alsoAvailable": [],
+   "description": "Wall Hung Integrated Basin, with Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "495 × 440 × 365 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p084-wall-hung-integrated-basin.webp",
+     "w": 540,
+     "h": 432,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p084-wall-hung-integrated-basin-2.webp",
+     "w": 960,
+     "h": 606,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p088",
+   "slug": "p088-table-top-basin",
+   "category": "basins",
+   "series": "Arc",
+   "name": "Table Top Basin",
+   "code": "ACS-WHT-87901",
+   "alsoAvailable": [],
+   "description": "Table Top Basin",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "575 × 430 × 175 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p088-table-top-basin.webp",
+     "w": 654,
+     "h": 467,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p088-table-top-basin-2.webp",
+     "w": 960,
+     "h": 606,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p089",
+   "slug": "p089-under-counter-basin",
+   "category": "basins",
+   "series": "Arc",
+   "name": "Under Counter Basin",
+   "code": "ACS-WHT-87701",
+   "alsoAvailable": [],
+   "description": "Under Counter Basin with Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "640 × 490 × 155 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p089-under-counter-basin.webp",
+     "w": 661,
+     "h": 391,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p089-under-counter-basin-2.webp",
+     "w": 960,
+     "h": 707,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p091",
+   "slug": "p091-wall-hung-basin",
+   "category": "basins",
+   "series": "Arc",
+   "name": "Wall Hung Basin",
+   "code": "ACS-WHT-87801",
+   "alsoAvailable": [],
+   "description": "Wall Hung Basin with Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "635 × 485 × 305 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p091-wall-hung-basin.webp",
+     "w": 628,
+     "h": 478,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p092",
+   "slug": "p092-counter-top-basin",
+   "category": "basins",
+   "series": "Kubix",
+   "name": "Counter Top Basin",
+   "code": "KUS-WHT-35601",
+   "alsoAvailable": [],
+   "description": "Counter Top Basin",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "500 × 435 × 180 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p092-counter-top-basin.webp",
+     "w": 639,
+     "h": 412,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p092-counter-top-basin-2.webp",
+     "w": 960,
+     "h": 606,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p093",
+   "slug": "p093-counter-top-basin",
+   "category": "basins",
+   "series": "Kubix",
+   "name": "Counter Top Basin",
+   "code": "KUS-WHT-35603",
+   "alsoAvailable": [],
+   "description": "Counter Top Basin",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "610 × 470 × 170 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p093-counter-top-basin.webp",
+     "w": 643,
+     "h": 348,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p093-counter-top-basin-2.webp",
+     "w": 960,
+     "h": 707,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p094",
+   "slug": "p094-floor-standing-basin",
+   "category": "basins",
+   "series": "Kubix",
+   "name": "Floor Standing Basin",
+   "code": "KUS-WHT-35401N",
+   "alsoAvailable": [],
+   "description": "Floor Standing Basin with Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "510 × 460 × 870 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p094-floor-standing-basin.webp",
+     "w": 392,
+     "h": 525,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p095",
+   "slug": "p095-wall-hung-integrated-basin",
+   "category": "basins",
+   "series": "Kubix",
+   "name": "Wall Hung Integrated Basin",
+   "code": "KUS-WHT-35803",
+   "alsoAvailable": [],
+   "description": "Wall Hung Integrated Basin with Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "490 × 430 × 390 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p095-wall-hung-integrated-basin.webp",
+     "w": 614,
+     "h": 543,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p096",
+   "slug": "p096-thin-rim-table-top-basin-shape-triangular",
+   "category": "basins",
+   "series": "Lyric",
+   "name": "Thin Rim Table Top Basin, Shape: Triangular",
+   "code": "LYS-WHT-38901N",
+   "alsoAvailable": [],
+   "description": "Thin Rim Table Top Basin, Triangular shape",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "600 × 410 × 100 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p096-thin-rim-table-top-basin-shape-triangular.webp",
+     "w": 646,
+     "h": 364,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p096-thin-rim-table-top-basin-shape-triangular-2.webp",
+     "w": 960,
+     "h": 606,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p097",
+   "slug": "p097-table-top-basin",
+   "category": "basins",
+   "series": "Lyric",
+   "name": "Table Top Basin",
+   "code": "LYS-WHT-38931",
+   "alsoAvailable": [],
+   "description": "Table Top Basin",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "635 × 410 × 120 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p097-table-top-basin.webp",
+     "w": 634,
+     "h": 425,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p097-table-top-basin-2.webp",
+     "w": 960,
+     "h": 704,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p100",
+   "slug": "p100-table-top-basin",
+   "category": "basins",
+   "series": "Aria",
+   "name": "Table Top Basin",
+   "code": "ARS-WHT-39901",
+   "alsoAvailable": [],
+   "description": "Table Top Basin",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "420 × 420 × 135 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p100-table-top-basin.webp",
+     "w": 611,
+     "h": 407,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p100-table-top-basin-2.webp",
+     "w": 754,
+     "h": 713,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p101",
+   "slug": "p101-table-top-basin",
+   "category": "basins",
+   "series": "Aria",
+   "name": "Table Top Basin",
+   "code": "ARS-WHT-39903",
+   "alsoAvailable": [],
+   "description": "Table Top Basin",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "700 × 435 × 135 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p101-table-top-basin.webp",
+     "w": 493,
+     "h": 384,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p101-table-top-basin-2.webp",
+     "w": 469,
+     "h": 752,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p102",
+   "slug": "p102-wall-hung-integrated-basin",
+   "category": "basins",
+   "series": "Aria",
+   "name": "Wall Hung Integrated Basin",
+   "code": "ARS-WHT-39803",
+   "alsoAvailable": [],
+   "description": "Wall Hung Integrated Basin with Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "500 × 440 × 385 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p102-wall-hung-integrated-basin.webp",
+     "w": 570,
+     "h": 493,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p103",
+   "slug": "p103-wall-hung-basin",
+   "category": "basins",
+   "series": "Aria",
+   "name": "Wall Hung Basin",
+   "code": "ARS-WHT-39801",
+   "alsoAvailable": [],
+   "description": "Wall Hung Basin with Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "570 × 470 × 190 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p103-wall-hung-basin.webp",
+     "w": 408,
+     "h": 345,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p108",
+   "slug": "p108-table-top-basin",
+   "category": "basins",
+   "series": null,
+   "name": "Table Top Basin",
+   "code": "QPS-WHT-7901PM",
+   "alsoAvailable": [],
+   "description": "Table Top Basin",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "600 × 460 × 195 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p108-table-top-basin.webp",
+     "w": 616,
+     "h": 444,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p108-table-top-basin-2.webp",
+     "w": 960,
+     "h": 498,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p110",
+   "slug": "p110-under-counter-basin",
+   "category": "basins",
+   "series": null,
+   "name": "Under Counter Basin",
+   "code": "QPS-WHT-7701PM",
+   "alsoAvailable": [],
+   "description": "Under Counter Basin with Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "590 × 430 × 215 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p110-under-counter-basin.webp",
+     "w": 737,
+     "h": 515,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p116",
+   "slug": "p116-thin-rim-table-top-basin-shape-round",
+   "category": "basins",
+   "series": "Solo",
+   "name": "Thin Rim Table Top Basin, Shape: Round",
+   "code": "SLS-WHT-6905",
+   "alsoAvailable": [],
+   "description": "Thin Rim Table Top Basin, Round shape",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "360 × 360 × 120 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p116-thin-rim-table-top-basin-shape-round.webp",
+     "w": 437,
+     "h": 370,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p116-thin-rim-table-top-basin-shape-round-2.webp",
+     "w": 469,
+     "h": 752,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p117",
+   "slug": "p117-table-top-basin",
+   "category": "basins",
+   "series": "Solo",
+   "name": "Table Top Basin",
+   "code": "SLS-WHT-6901",
+   "alsoAvailable": [],
+   "description": "Table Top Basin",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "485 × 370 × 150 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p117-table-top-basin.webp",
+     "w": 531,
+     "h": 401,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p117-table-top-basin-2.webp",
+     "w": 754,
+     "h": 713,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p118",
+   "slug": "p118-counter-top-basin",
+   "category": "basins",
+   "series": "Solo",
+   "name": "Counter Top Basin",
+   "code": "SLS-WHT-6601",
+   "alsoAvailable": [],
+   "description": "Counter Top Basin",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "600 × 400 × 185 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p118-counter-top-basin.webp",
+     "w": 600,
+     "h": 336,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p120",
+   "slug": "p120-thin-rim-table-top-basin-shape-round",
+   "category": "basins",
+   "series": "Opal",
+   "name": "Thin Rim Table Top Basin, Shape: Round",
+   "code": "OPS-WHT-15905",
+   "alsoAvailable": [],
+   "description": "Thin Rim Table Top Basin, Round shape",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "415 × 415 × 135 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p120-thin-rim-table-top-basin-shape-round.webp",
+     "w": 618,
+     "h": 394,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p120-thin-rim-table-top-basin-shape-round-2.webp",
+     "w": 960,
+     "h": 606,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p121",
+   "slug": "p121-wall-hung-integrated-basin",
+   "category": "basins",
+   "series": "Opal",
+   "name": "Wall Hung Integrated Basin",
+   "code": "OPS-WHT-15803",
+   "alsoAvailable": [],
+   "description": "Wall Hung Integrated Basin with Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "530 × 460 × 400 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p121-wall-hung-integrated-basin.webp",
+     "w": 553,
+     "h": 478,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p121-wall-hung-integrated-basin-2.webp",
+     "w": 960,
+     "h": 707,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p123",
+   "slug": "p123-thin-rim-table-top-basin-shape-round",
+   "category": "basins",
+   "series": "Opal",
+   "name": "Thin Rim Table Top Basin, Shape: Round",
+   "code": "OPS-WHT-15901N",
+   "alsoAvailable": [],
+   "description": "Thin Rim Table Top Basin, Round shape",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "480 × 480 × 135 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p123-thin-rim-table-top-basin-shape-round.webp",
+     "w": 644,
+     "h": 458,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p128",
+   "slug": "p128-table-top-basin",
+   "category": "basins",
+   "series": "Continental",
+   "name": "Table Top Basin",
+   "code": "CNS-WHT-903",
+   "alsoAvailable": [],
+   "description": "Table Top Basin",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "425 × 340 × 175 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p128-table-top-basin.webp",
+     "w": 494,
+     "h": 371,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p128-table-top-basin-2.webp",
+     "w": 462,
+     "h": 713,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p129",
+   "slug": "p129-table-top-basin",
+   "category": "basins",
+   "series": "Continental",
+   "name": "Table Top Basin",
+   "code": "CNS-WHT-905",
+   "alsoAvailable": [],
+   "description": "Table Top Basin",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "420 × 420 × 155 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p129-table-top-basin.webp",
+     "w": 460,
+     "h": 387,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p129-table-top-basin-2.webp",
+     "w": 469,
+     "h": 752,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p130",
+   "slug": "p130-under-counter-basin",
+   "category": "basins",
+   "series": "Continental",
+   "name": "Under Counter Basin",
+   "code": "CNS-WHT-701",
+   "alsoAvailable": [],
+   "description": "Under Counter Basin with Fixing Accessories, Rectangular shape",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "485 × 370 × 205 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p130-under-counter-basin.webp",
+     "w": 389,
+     "h": 284,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p131",
+   "slug": "p131-under-counter-basin",
+   "category": "basins",
+   "series": "Continental",
+   "name": "Under Counter Basin",
+   "code": "CNS-WHT-705",
+   "alsoAvailable": [],
+   "description": "Under Counter Basin with Fixing Accessories, Oval shape",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "605 × 430 × 200 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p131-under-counter-basin.webp",
+     "w": 508,
+     "h": 428,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p132",
+   "slug": "p132-table-top-basin",
+   "category": "basins",
+   "series": "Kubix Prime",
+   "name": "Table Top Basin",
+   "code": "KUS-WHT-35931PM",
+   "alsoAvailable": [],
+   "description": "Table Top Basin",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "600 × 440 × 150 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p132-table-top-basin.webp",
+     "w": 591,
+     "h": 362,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p132-table-top-basin-2.webp",
+     "w": 960,
+     "h": 606,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p133",
+   "slug": "p133-table-top-basin-without-tap-hole",
+   "category": "basins",
+   "series": "Kubix Prime",
+   "name": "Table Top Basin (Without Tap Hole)",
+   "code": "KUS-WHT-35933PM",
+   "alsoAvailable": [],
+   "description": "Table Top Basin (Without Tap Hole)",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "600 × 440 × 150 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p133-table-top-basin-without-tap-hole.webp",
+     "w": 576,
+     "h": 396,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p133-table-top-basin-without-tap-hole-2.webp",
+     "w": 960,
+     "h": 704,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p134",
+   "slug": "p134-wall-hung-basin",
+   "category": "basins",
+   "series": "Kubix Prime",
+   "name": "Wall Hung Basin",
+   "code": "KUS-WHT-35801PM",
+   "alsoAvailable": [],
+   "description": "Wall Hung Basin with Fixing Accessories KUS-WHT-35301PM Full Pedestal For KUS-WHT-35801PM",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "600 × 435 × 185 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p134-wall-hung-basin.webp",
+     "w": 419,
+     "h": 451,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p135",
+   "slug": "p135-wall-hung-basin",
+   "category": "basins",
+   "series": "Kubix Prime",
+   "name": "Wall Hung Basin",
+   "code": "KUS-WHT-35801PM",
+   "alsoAvailable": [],
+   "description": "Wall Hung Basin with Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "600 × 435 × 185 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p135-wall-hung-basin.webp",
+     "w": 591,
+     "h": 400,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p136",
+   "slug": "p136-under-counter-basin",
+   "category": "basins",
+   "series": "Laguna",
+   "name": "Under Counter Basin",
+   "code": "LAS-WHT-91705",
+   "alsoAvailable": [],
+   "description": "Under Counter Basin with Fixing Accessories, Round shape",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "350 × 350 × 160 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p136-under-counter-basin.webp",
+     "w": 682,
+     "h": 452,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p137",
+   "slug": "p137-under-counter-basin",
+   "category": "basins",
+   "series": "Laguna",
+   "name": "Under Counter Basin",
+   "code": "LAS-WHT-91707",
+   "alsoAvailable": [],
+   "description": "Under Counter Basin with Fixing Accessories, Round shape",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "450 × 450 × 170 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p137-under-counter-basin.webp",
+     "w": 685,
+     "h": 452,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p138",
+   "slug": "p138-wall-hung-basin",
+   "category": "basins",
+   "series": "Laguna",
+   "name": "Wall Hung Basin",
+   "code": "LAS-WHT-91807",
+   "alsoAvailable": [],
+   "description": "Wall Hung Basin with Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "600 × 450 × 175 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p138-wall-hung-basin.webp",
+     "w": 766,
+     "h": 377,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p139",
+   "slug": "p139-table-top-basin",
+   "category": "basins",
+   "series": "Laguna",
+   "name": "Table Top Basin",
+   "code": "LAS-WHT-91901",
+   "alsoAvailable": [],
+   "description": "Table Top Basin, with Fixing Accessories, Square shape",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "380 × 380 × 130 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p139-table-top-basin.webp",
+     "w": 718,
+     "h": 365,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p080",
+   "slug": "p080-bidspa-rimless-bowl",
+   "category": "wcs-bidets",
+   "series": "Bidspa",
+   "name": "Bidspa Rimless Bowl",
+   "code": "ITS-WHT-15753NS250PPZ",
+   "alsoAvailable": [],
+   "description": "Bidspa Rimless Bowl with Cistern For Coupled WC with Electronic PP Seat Cover, Conversion Bend, Dual Flush Cistern Fitting, Fixing Accessories (With Conversion Bend)",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "380 × 645 × 805 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "S trap, 250 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p080-bidspa-rimless-bowl.webp",
+     "w": 325,
+     "h": 439,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p081",
+   "slug": "p081-bidspa-rimless-back-to-wall-wc",
+   "category": "wcs-bidets",
+   "series": "Bidspa",
+   "name": "Bidspa Rimless Back To Wall WC",
+   "code": "ITS-WHT-15955P180PP",
+   "alsoAvailable": [],
+   "description": "Bidspa Rimless Back To Wall WC with Electronic PP Seat Cover, Hinges, Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "370 × 580 × 430 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "P trap, 180 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p081-bidspa-rimless-back-to-wall-wc.webp",
+     "w": 430,
+     "h": 365,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p082",
+   "slug": "p082-bidspa-rimless-bowl",
+   "category": "wcs-bidets",
+   "series": "Bidspa",
+   "name": "Bidspa Rimless Bowl",
+   "code": "ITS-WHT-15753NP180PPZ",
+   "alsoAvailable": [],
+   "description": "Bidspa Rimless Bowl with Cistern For Coupled WC with Electronic PP Seat Cover, Hinges, Dual Flush Cistern Fitting, Fixing Accessories and Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "380 × 645 × 805 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "P trap, 180 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p082-bidspa-rimless-bowl.webp",
+     "w": 331,
+     "h": 452,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p083",
+   "slug": "p083-bidspa-rimless-back-to-wall-wc",
+   "category": "wcs-bidets",
+   "series": "Bidspa",
+   "name": "Bidspa Rimless Back To Wall WC",
+   "code": "ITS-WHT-6955P180PP",
+   "alsoAvailable": [],
+   "description": "Bidspa Rimless Back To Wall WC with Electronic PP Seat Cover, Hinges, Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "375 × 525 × 395 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "P trap, 180 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p083-bidspa-rimless-back-to-wall-wc.webp",
+     "w": 392,
+     "h": 232,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p085",
+   "slug": "p085-rimless-back-to-wall-wc",
+   "category": "wcs-bidets",
+   "series": "Ornamix",
+   "name": "Rimless Back to Wall WC",
+   "code": "ONS-WHT-10955P180UFSM",
+   "alsoAvailable": [],
+   "description": "Rimless Back to Wall WC with UF soft close slim seat cover, Hinges, Fixing Accessories and Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "360 × 575 × 410 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "P trap, 180 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p085-rimless-back-to-wall-wc.webp",
+     "w": 450,
+     "h": 390,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p085-rimless-back-to-wall-wc-2.webp",
+     "w": 960,
+     "h": 704,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p086",
+   "slug": "p086-rimless-blind-installation-wall-hung-wc",
+   "category": "wcs-bidets",
+   "series": "Ornamix",
+   "name": "Rimless, Blind Installation Wall Hung WC",
+   "code": "ONS-WHT-10953BIUFSM",
+   "alsoAvailable": [],
+   "description": "Rimless, Blind Installation Wall Hung WC with UF soft close slim seat cover, Hinges, Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "370 × 490 × 365 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p086-rimless-blind-installation-wall-hung-wc.webp",
+     "w": 474,
+     "h": 400,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p087",
+   "slug": "p087-rimless-bowl",
+   "category": "wcs-bidets",
+   "series": "Ornamix",
+   "name": "Rimless Bowl",
+   "code": "ONS-WHT-10753NS250UFSMZ",
+   "alsoAvailable": [],
+   "description": "Rimless Bowl with Cistern For Coupled WC with UF Soft Close Slim Seat Cover, Hinges, Conversion Bend, Dual Flush Cistern Fitting, Fixing Accessories and Accessories Set (With Conversion Bend)",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "390 × 645 × 845 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "S trap, 250 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p087-rimless-bowl.webp",
+     "w": 317,
+     "h": 439,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p090",
+   "slug": "p090-rimless-blind-installation-wall-hung-wc",
+   "category": "wcs-bidets",
+   "series": "Arc",
+   "name": "Rimless Blind Installation Wall Hung WC",
+   "code": "ACS-WHT-87953BIUFSM",
+   "alsoAvailable": [],
+   "description": "Rimless Blind Installation Wall Hung WC with UF Soft Close Slim Seat Cover, Hinges, Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "380 × 520 × 375 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p090-rimless-blind-installation-wall-hung-wc.webp",
+     "w": 554,
+     "h": 480,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p098",
+   "slug": "p098-rimless-single-piece-wc",
+   "category": "wcs-bidets",
+   "series": "Lyric",
+   "name": "Rimless Single Piece WC",
+   "code": "LYS-WHT-38853P180UFSM",
+   "alsoAvailable": [],
+   "description": "Rimless Single Piece WC with UF Soft Close Slim Seat Cover, Hinges, Dual Flush Cistern Fitting, Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "355 × 655 × 770 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "P trap, 180 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p098-rimless-single-piece-wc.webp",
+     "w": 424,
+     "h": 500,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p099",
+   "slug": "p099-rimless-single-piece-wc",
+   "category": "wcs-bidets",
+   "series": "Lyric",
+   "name": "Rimless Single Piece WC",
+   "code": "LYS-WHT-38853S220UFSMY",
+   "alsoAvailable": [],
+   "description": "Rimless Single Piece WC with UF Soft Close Slim Seat Cover, Hinges, Dual Flush Cistern Fitting, Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "350 × 650 × 710 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "S trap, 220 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p099-rimless-single-piece-wc.webp",
+     "w": 423,
+     "h": 500,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p104",
+   "slug": "p104-rimless-blind-installation-wall-hung-wc",
+   "category": "wcs-bidets",
+   "series": "Aria",
+   "name": "Rimless, Blind Installation Wall Hung WC",
+   "code": "ARS-WHT-39953BIUFSM",
+   "alsoAvailable": [],
+   "description": "Rimless, Blind Installation Wall Hung WC with UF Soft Close Slim Seat Cover, Hinges, Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "345 × 495 × 365 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p104-rimless-blind-installation-wall-hung-wc.webp",
+     "w": 510,
+     "h": 468,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p105",
+   "slug": "p105-wall-hung-wc",
+   "category": "wcs-bidets",
+   "series": "Aria",
+   "name": "Wall Hung WC",
+   "code": "ARS-WHT-39951UFSM",
+   "alsoAvailable": [],
+   "description": "Wall Hung WC with UF Soft Close Slim Seat Cover, Hinges, Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "360 × 580 × 360 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p105-wall-hung-wc.webp",
+     "w": 584,
+     "h": 487,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p106",
+   "slug": "p106-rimless-back-to-wall-wc",
+   "category": "wcs-bidets",
+   "series": "Aria",
+   "name": "Rimless Back To Wall WC",
+   "code": "ARS-WHT-39955P180UFSM",
+   "alsoAvailable": [],
+   "description": "Rimless Back To Wall WC with UF Soft Close Slim Seat Cover, Hinges, Fixing Accessories and Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "360 × 605 × 410 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "P trap, 180 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p106-rimless-back-to-wall-wc.webp",
+     "w": 505,
+     "h": 491,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p107",
+   "slug": "p107-wall-hung-bidet",
+   "category": "wcs-bidets",
+   "series": "Aria",
+   "name": "Wall Hung Bidet",
+   "code": "ARS-WHT-39153",
+   "alsoAvailable": [],
+   "description": "Wall Hung Bidet with Accessories set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "360 × 570 × 340 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p107-wall-hung-bidet.webp",
+     "w": 614,
+     "h": 469,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p109",
+   "slug": "p109-rimless-bowl",
+   "category": "wcs-bidets",
+   "series": null,
+   "name": "Rimless Bowl",
+   "code": "QPS-WHT-7753P180UFSPMZ",
+   "alsoAvailable": [],
+   "description": "Rimless Bowl with Side Flush Cistern For Coupled Cover, Hinges, Single Flush Cistern Fitting and",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "420 × 710 × 810 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "P trap, 180 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p109-rimless-bowl.webp",
+     "w": 388,
+     "h": 503,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p111",
+   "slug": "p111-rimless-bowl",
+   "category": "wcs-bidets",
+   "series": null,
+   "name": "Rimless Bowl",
+   "code": "QPS-WHT-7753S250UFSPMZ",
+   "alsoAvailable": [],
+   "description": "Rimless Bowl with Side Flush Cistern For Coupled WC, UF Soft Close Seat Cover, Hinges, Conversion Bend, Single Flush Cistern Fitting and Fixing Accessories (With Conversion Bend)",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "420 × 710 × 810 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "S trap, 250 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p111-rimless-bowl.webp",
+     "w": 395,
+     "h": 504,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p112",
+   "slug": "p112-rimless-single-piece-wc",
+   "category": "wcs-bidets",
+   "series": "Vignette",
+   "name": "Rimless Single Piece WC",
+   "code": "VGS-WHT-81853S300UF",
+   "alsoAvailable": [],
+   "description": "Rimless Single Piece WC with UF Soft Close Seat Cover, Hinges, Dual Flush Cistern Fitting, Fixing Accessories and Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "395 × 710 × 730 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "S trap, 300 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p112-rimless-single-piece-wc.webp",
+     "w": 334,
+     "h": 445,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p112-rimless-single-piece-wc-2.webp",
+     "w": 960,
+     "h": 707,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p113",
+   "slug": "p113-rimless-wall-hung-wc",
+   "category": "wcs-bidets",
+   "series": "Vignette",
+   "name": "Rimless Wall Hung WC",
+   "code": "VGS-WHT-81953UF",
+   "alsoAvailable": [],
+   "description": "Rimless Wall Hung WC with UF soft close seat cover, Hinges, Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "390 × 570 × 365 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p113-rimless-wall-hung-wc.webp",
+     "w": 444,
+     "h": 346,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p113-rimless-wall-hung-wc-2.webp",
+     "w": 960,
+     "h": 606,
+     "kind": "photo"
+    }
+   ]
+  },
+  {
+   "id": "p114",
+   "slug": "p114-single-piece-wc",
+   "category": "wcs-bidets",
+   "series": "Vignette",
+   "name": "Single Piece WC",
+   "code": "VGS-WHT-81851S300UF",
+   "alsoAvailable": [],
+   "description": "Single Piece WC with UF Soft Close Seat Cover, Hinges, Dual Flush Cistern Fitting, Fixing Accessories and Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "380 × 710 × 740 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "S trap, 300 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p114-single-piece-wc.webp",
+     "w": 385,
+     "h": 453,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p115",
+   "slug": "p115-rimless-single-piece-wc",
+   "category": "wcs-bidets",
+   "series": "Vignette",
+   "name": "Rimless Single Piece WC",
+   "code": "VGS-WHT-81853P180UF",
+   "alsoAvailable": [],
+   "description": "Rimless Single Piece WC with UF Soft Close Seat Cover, Hinges, Dual Flush Cistern Fitting, Fixing Accessories and Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "395 × 710 × 730 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "P trap, 180 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p115-rimless-single-piece-wc.webp",
+     "w": 368,
+     "h": 475,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p119",
+   "slug": "p119-rimless-blind-installation-wall-hung-wc-hinges-a",
+   "category": "wcs-bidets",
+   "series": "Solo",
+   "name": "Rimless, Blind Installation Wall Hung WC Hinges and Accessories Set",
+   "code": "SLS-WHT-6953BIUFSMN",
+   "alsoAvailable": [],
+   "description": "Rimless, Blind Installation Wall Hung WC Hinges and Accessories Set (Without Skirting",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "360 × 375 × 520 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p119-rimless-blind-installation-wall-hung-wc-hinges-a.webp",
+     "w": 441,
+     "h": 258,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p122",
+   "slug": "p122-floor-mounted-bidet",
+   "category": "wcs-bidets",
+   "series": "Opal",
+   "name": "Floor Mounted Bidet",
+   "code": "OPS-WHT-15151T",
+   "alsoAvailable": [],
+   "description": "Floor Mounted Bidet with Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "360 × 580 × 405 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p122-floor-mounted-bidet.webp",
+     "w": 514,
+     "h": 482,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p124",
+   "slug": "p124-rimless-back-to-wall-wc",
+   "category": "wcs-bidets",
+   "series": "Opal",
+   "name": "Rimless Back To Wall WC",
+   "code": "OPS-WHT-15955P180UFSM",
+   "alsoAvailable": [],
+   "description": "Rimless Back To Wall WC with UF soft close slim seat cover, Hinges, Fixing Accessories and Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "360 × 560 × 420 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "P trap, 180 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p124-rimless-back-to-wall-wc.webp",
+     "w": 473,
+     "h": 459,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p125",
+   "slug": "p125-tankless-wall-hung-wc",
+   "category": "wcs-bidets",
+   "series": "Opal",
+   "name": "Tankless Wall Hung WC",
+   "code": "OPS-WHT-15961NBIUFSMTL",
+   "alsoAvailable": [],
+   "description": "Tankless Wall Hung WC with Sensor and Lazer Light Flush, with Battery and Electric Operated, UF Soft Close Slim Seat Cover, Hinges, Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "360 × 580 × 380 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "P trap, 180 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p125-tankless-wall-hung-wc.webp",
+     "w": 562,
+     "h": 436,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p126",
+   "slug": "p126-tankless-single-piece-wc",
+   "category": "wcs-bidets",
+   "series": "Opal",
+   "name": "Tankless Single Piece WC",
+   "code": "OPS-WHT-15851S300UFSMTL",
+   "alsoAvailable": [],
+   "description": "Tankless Single Piece WC with UF Soft Close Slim Seat Cover, Hinges, Single Flush with Sensor & Manual Operated, Fixing Accessories and Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "360 × 580 × 450 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "S trap, 300 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p126-tankless-single-piece-wc.webp",
+     "w": 482,
+     "h": 446,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p127",
+   "slug": "p127-tankless-single-piece-wc",
+   "category": "wcs-bidets",
+   "series": "Opal",
+   "name": "Tankless Single Piece WC",
+   "code": "OPS-WHT-15851P180UFSMTL",
+   "alsoAvailable": [],
+   "description": "Tankless Single Piece WC with UF Soft Close Slim Seat Cover, Hinges, Single Flush With Sensor Operated, Fixing Accessories and Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "360 × 580 × 450 mm"
+    },
+    {
+     "label": "Trap",
+     "value": "P trap, 180 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p127-tankless-single-piece-wc.webp",
+     "w": 481,
+     "h": 437,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p140",
+   "slug": "p140-blind-installation-wall-hung-bidet",
+   "category": "wcs-bidets",
+   "series": "Laguna",
+   "name": "Blind Installation Wall Hung Bidet",
+   "code": "LAS-WHT-91153N",
+   "alsoAvailable": [],
+   "description": "Blind Installation Wall Hung Bidet with Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "375 × 525 × 285 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p140-blind-installation-wall-hung-bidet.webp",
+     "w": 587,
+     "h": 435,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p141",
+   "slug": "p141-floor-mount-bidet",
+   "category": "wcs-bidets",
+   "series": "Laguna",
+   "name": "Floor Mount Bidet",
+   "code": "LAS-WHT-91151",
+   "alsoAvailable": [],
+   "description": "Floor Mount Bidet with Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "370 × 520 × 410 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p141-floor-mount-bidet.webp",
+     "w": 589,
+     "h": 472,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p142",
+   "slug": "p142-blind-installation-wall-hung-bidet",
+   "category": "wcs-bidets",
+   "series": "Laguna",
+   "name": "Blind Installation Wall Hung Bidet",
+   "code": "LAS-WHT-91153",
+   "alsoAvailable": [],
+   "description": "Blind Installation Wall Hung Bidet with Fixing Accessories",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "370 × 525 × 280 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p142-blind-installation-wall-hung-bidet.webp",
+     "w": 660,
+     "h": 453,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p143",
+   "slug": "p143-rimless-back-to-wall-wc",
+   "category": "wcs-bidets",
+   "series": "Laguna",
+   "name": "Rimless Back To Wall WC",
+   "code": "LAS-WHT-91953BIUFSM",
+   "alsoAvailable": [],
+   "description": "Rimless Back To Wall WC with UF Soft Close Slim Seat Cover, Hinges, Fixing Accessories and Accessories Set",
+   "specs": [
+    {
+     "label": "Size",
+     "value": "370 × 530 × 360 mm"
+    }
+   ],
+   "images": [
+    {
+     "src": "/sanitaryware/p143-rimless-back-to-wall-wc.webp",
+     "w": 802,
+     "h": 536,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p144",
+   "slug": "p144-floor-mounted-single-lever-basin-mixer",
+   "category": "faucets",
+   "series": "Laguna",
+   "name": "Floor Mounted Single Lever Basin Mixer",
+   "code": "LAG-CHR-91027",
+   "alsoAvailable": [],
+   "description": "Floor Mounted Single Lever Basin Mixer",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p144-floor-mounted-single-lever-basin-mixer.webp",
+     "w": 207,
+     "h": 515,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p145",
+   "slug": "p145-single-lever-1-hole-bidet-mixer",
+   "category": "faucets",
+   "series": "Laguna",
+   "name": "Single Lever 1-Hole Bidet Mixer",
+   "code": "LAG-CHR-91213B",
+   "alsoAvailable": [],
+   "description": "Single Lever 1-Hole Bidet Mixer with Popup Waste System with 375mm Long Braided Hoses",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p145-single-lever-1-hole-bidet-mixer.webp",
+     "w": 427,
+     "h": 396,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p146",
+   "slug": "p146-single-lever-1-hole-bidet-mixer",
+   "category": "faucets",
+   "series": "Laguna",
+   "name": "Single Lever 1-Hole Bidet Mixer",
+   "code": "LAG-CHR-91213BWF",
+   "alsoAvailable": [],
+   "description": "Single Lever 1-Hole Bidet Mixer with Popup Waste System, 375mm Long Braided Hoses and Base Flange",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p146-single-lever-1-hole-bidet-mixer.webp",
+     "w": 393,
+     "h": 394,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p147",
+   "slug": "p147-single-lever-wall-mixer",
+   "category": "faucets",
+   "series": "Fusion Prime",
+   "name": "Single Lever Wall Mixer",
+   "code": "FUP-CHR-29115PM",
+   "alsoAvailable": [],
+   "description": "Single Lever Wall Mixer with Provision for Connection to Exposed Shower Pipe (SHA-1211N) with Connecting Legs & Wall Flanges",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p147-single-lever-wall-mixer.webp",
+     "w": 537,
+     "h": 320,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p148",
+   "slug": "p148-single-lever-wall-mixer-3-in-1-system",
+   "category": "faucets",
+   "series": "Fusion Prime",
+   "name": "Single Lever Wall Mixer 3-in-1 System",
+   "code": "FUP-CHR-29125PM",
+   "alsoAvailable": [],
+   "description": "Single Lever Wall Mixer 3-in-1 System with Provision for both Hand Shower and Overhead Shower Complete with 115mm Long Bend Pipe, Connecting Legs & Wall Flange (without Hand & Overhead Shower)",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p148-single-lever-wall-mixer-3-in-1-system.webp",
+     "w": 470,
+     "h": 522,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p149",
+   "slug": "p149-single-lever-exposed-shower-mixer-for-connection",
+   "category": "faucets",
+   "series": "Fusion Prime",
+   "name": "Single Lever Exposed Shower Mixer for Connection to Hand Shower",
+   "code": "FUP-CHR-29149PM",
+   "alsoAvailable": [],
+   "description": "Single Lever Exposed Shower Mixer for Connection to Hand Shower with Connecting Legs & Wall Flanges",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p149-single-lever-exposed-shower-mixer-for-connection.webp",
+     "w": 532,
+     "h": 370,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p150",
+   "slug": "p150-single-lever-sink-mixer",
+   "category": "faucets",
+   "series": "Fusion Prime",
+   "name": "Single Lever Sink Mixer",
+   "code": "FUP-CHR-29165PM",
+   "alsoAvailable": [],
+   "description": "Single Lever Sink Mixer with Swinging Spout on Upper Side (Wall Mounted Model) with Connecting Legs & Wall Flanges",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p150-single-lever-sink-mixer.webp",
+     "w": 361,
+     "h": 461,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p151",
+   "slug": "p151-central-hole-basin-mixer-without-popup-waste-sys",
+   "category": "faucets",
+   "series": "Queen’s Prime",
+   "name": "Central Hole Basin Mixer without Popup Waste System",
+   "code": "QQP-CHR-7167BPM",
+   "alsoAvailable": [],
+   "description": "Central Hole Basin Mixer without Popup Waste System with 450mm Long Braided Hoses",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p151-central-hole-basin-mixer-without-popup-waste-sys.webp",
+     "w": 459,
+     "h": 474,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p152",
+   "slug": "p152-central-hole-basin-mixer",
+   "category": "faucets",
+   "series": "Queen’s Prime",
+   "name": "Central Hole Basin Mixer",
+   "code": "QQP-CHR-7169BPM",
+   "alsoAvailable": [],
+   "description": "Central Hole Basin Mixer with Popup Waste System with 450mm Long Braided Hoses",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p152-central-hole-basin-mixer.webp",
+     "w": 436,
+     "h": 445,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p153",
+   "slug": "p153-3-hole-basin-mixer-without-popup-waste-system",
+   "category": "faucets",
+   "series": "Queen’s Prime",
+   "name": "3-Hole Basin Mixer without Popup Waste System",
+   "code": "QQP-CHR-7189PM",
+   "alsoAvailable": [],
+   "description": "3-Hole Basin Mixer without Popup Waste System",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p153-3-hole-basin-mixer-without-popup-waste-system.webp",
+     "w": 354,
+     "h": 387,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p153-3-hole-basin-mixer-without-popup-waste-system-2.webp",
+     "w": 152,
+     "h": 169,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p154",
+   "slug": "p154-3-hole-basin-mixer",
+   "category": "faucets",
+   "series": "Queen’s Prime",
+   "name": "3-Hole Basin Mixer",
+   "code": "QQP-CHR-7191PM",
+   "alsoAvailable": [],
+   "description": "3-Hole Basin Mixer with Popup Waste System",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p154-3-hole-basin-mixer.webp",
+     "w": 375,
+     "h": 386,
+     "kind": "cutout"
+    },
+    {
+     "src": "/sanitaryware/p154-3-hole-basin-mixer-2.webp",
+     "w": 153,
+     "h": 166,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p155",
+   "slug": "p155-single-lever-wall-mixer",
+   "category": "faucets",
+   "series": "Kubix Prime",
+   "name": "Single Lever Wall Mixer",
+   "code": "KUP-CHR-35119PM",
+   "alsoAvailable": [],
+   "description": "Single Lever Wall Mixer with Provision of Hand Shower, But without Hand Shower",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p155-single-lever-wall-mixer.webp",
+     "w": 590,
+     "h": 352,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p156",
+   "slug": "p156-single-lever-wall-mixer-3-in-1-system",
+   "category": "faucets",
+   "series": "Kubix Prime",
+   "name": "Single Lever Wall Mixer 3-in-1 System",
+   "code": "KUP-CHR-35125PM",
+   "alsoAvailable": [],
+   "description": "Single Lever Wall Mixer 3-in-1 System with Provision for both Hand Shower and Overhead Shower Complete with 115mm Long Bend Pipe, Connecting Legs & Wall Flange (without Hand & Overhead Shower)",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p156-single-lever-wall-mixer-3-in-1-system.webp",
+     "w": 451,
+     "h": 508,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p157",
+   "slug": "p157-single-lever-exposed-shower-mixer-for-connection",
+   "category": "faucets",
+   "series": "Kubix Prime",
+   "name": "Single Lever Exposed Shower Mixer for Connection to Hand Shower",
+   "code": "KUP-CHR-35149PM",
+   "alsoAvailable": [],
+   "description": "Single Lever Exposed Shower Mixer for Connection to Hand Shower with Connecting Legs & Wall Flanges",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p157-single-lever-exposed-shower-mixer-for-connection.webp",
+     "w": 569,
+     "h": 405,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p158",
+   "slug": "p158-single-lever-1-hole-bidet-mixer",
+   "category": "faucets",
+   "series": "Kubix Prime",
+   "name": "Single Lever 1-Hole Bidet Mixer",
+   "code": "KUP-CHR-35213BPM",
+   "alsoAvailable": [],
+   "description": "Single Lever 1-Hole Bidet Mixer with Popup Waste System with 375mm Long Braided Hoses",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p158-single-lever-1-hole-bidet-mixer.webp",
+     "w": 538,
+     "h": 464,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p159",
+   "slug": "p159-single-lever-wall-mixer",
+   "category": "faucets",
+   "series": "Opal Prime",
+   "name": "Single Lever Wall Mixer",
+   "code": "OPP-CHR-15117PM",
+   "alsoAvailable": [],
+   "description": "Single Lever Wall Mixer with Provision For Overhead Shower with 115mm Long Bend Pipe On Upper Side, Connecting Legs & Wall Flanges",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p159-single-lever-wall-mixer.webp",
+     "w": 414,
+     "h": 459,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p160",
+   "slug": "p160-single-lever-wall-mixer-3-in-1-system",
+   "category": "faucets",
+   "series": "Opal Prime",
+   "name": "Single Lever Wall Mixer 3-in-1 System",
+   "code": "OPP-CHR-15125PM",
+   "alsoAvailable": [],
+   "description": "Single Lever Wall Mixer 3-in-1 System with Provision for both Hand Shower and Overhead Shower Complete with 115mm Long Bend Pipe, Connecting Legs & Wall Flange (without Hand & Overhead Shower)",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p160-single-lever-wall-mixer-3-in-1-system.webp",
+     "w": 435,
+     "h": 481,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p161",
+   "slug": "p161-single-lever-exposed-shower-mixer-for-connection",
+   "category": "faucets",
+   "series": "Opal Prime",
+   "name": "Single Lever Exposed Shower Mixer for Connection to Hand Shower",
+   "code": "OPP-CHR-15149PM",
+   "alsoAvailable": [],
+   "description": "Single Lever Exposed Shower Mixer for Connection to Hand Shower with Connecting Legs & Wall Flanges",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p161-single-lever-exposed-shower-mixer-for-connection.webp",
+     "w": 473,
+     "h": 366,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p162",
+   "slug": "p162-single-lever-sink-mixer",
+   "category": "faucets",
+   "series": "Opal Prime",
+   "name": "Single Lever Sink Mixer",
+   "code": "OPP-CHR-15173BPM",
+   "alsoAvailable": [],
+   "description": "Single Lever Sink Mixer with Swinging Spout (Table Mounted) with 450mm Long Braided Hoses",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p162-single-lever-sink-mixer.webp",
+     "w": 599,
+     "h": 358,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p163",
+   "slug": "p163-3-hole-basin-mixer-without-popup-waste-system-15",
+   "category": "faucets",
+   "series": "Arc",
+   "name": "3-Hole Basin Mixer without Popup Waste System, 15mm Cartridge",
+   "code": "ARC-CHR-87189",
+   "alsoAvailable": [],
+   "description": "3-Hole Basin Mixer without Popup Waste System, 15mm Cartridge Size",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p163-3-hole-basin-mixer-without-popup-waste-system-15.webp",
+     "w": 583,
+     "h": 507,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p164",
+   "slug": "p164-3-hole-basin-mixer",
+   "category": "faucets",
+   "series": "Arc",
+   "name": "3-Hole Basin Mixer",
+   "code": "ARC-CHR-87191",
+   "alsoAvailable": [],
+   "description": "3-Hole Basin Mixer with Popup Waste System, 15mm Cartridge Size",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p164-3-hole-basin-mixer.webp",
+     "w": 543,
+     "h": 490,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p165",
+   "slug": "p165-single-lever-wall-mixer",
+   "category": "faucets",
+   "series": "Florentine Prime",
+   "name": "Single Lever Wall Mixer",
+   "code": "FLP-CHR-5115PM",
+   "alsoAvailable": [],
+   "description": "Single Lever Wall Mixer with Provision for Connection to Exposed Shower Pipe (SHA-1211N) with Connecting Legs & Wall Flanges",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p165-single-lever-wall-mixer.webp",
+     "w": 531,
+     "h": 350,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p166",
+   "slug": "p166-single-lever-wall-mixer-3-in-1-system",
+   "category": "faucets",
+   "series": "Florentine Prime",
+   "name": "Single Lever Wall Mixer 3-in-1 System",
+   "code": "FLP-CHR-5125PM",
+   "alsoAvailable": [],
+   "description": "Single Lever Wall Mixer 3-in-1 System with Provision for both Hand Shower and Overhead Shower Complete with 115mm Long Bend Pipe, Connecting Legs & Wall Flange (without Hand & Overhead Shower)",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p166-single-lever-wall-mixer-3-in-1-system.webp",
+     "w": 422,
+     "h": 504,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p167",
+   "slug": "p167-single-lever-exposed-shower-mixer-for-connection",
+   "category": "faucets",
+   "series": "Florentine Prime",
+   "name": "Single Lever Exposed Shower Mixer for Connection to Hand Shower",
+   "code": "FLP-CHR-5149PM",
+   "alsoAvailable": [],
+   "description": "Single Lever Exposed Shower Mixer for Connection to Hand Shower with Connecting Legs & Wall Flanges",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p167-single-lever-exposed-shower-mixer-for-connection.webp",
+     "w": 552,
+     "h": 439,
+     "kind": "cutout"
+    }
+   ]
+  },
+  {
+   "id": "p168",
+   "slug": "p168-single-lever-sink-mixer",
+   "category": "faucets",
+   "series": "Florentine Prime",
+   "name": "Single Lever Sink Mixer",
+   "code": "FLP-CHR-5165PM",
+   "alsoAvailable": [],
+   "description": "Single Lever Sink Mixer with Swinging Spout on Upper Side (Wall Mounted Model) with Connecting Legs & Wall Flanges",
+   "specs": [],
+   "images": [
+    {
+     "src": "/sanitaryware/p168-single-lever-sink-mixer.webp",
+     "w": 461,
+     "h": 448,
+     "kind": "cutout"
+    }
+   ]
+  }
+ ]
+}

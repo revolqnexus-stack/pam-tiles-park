@@ -82,7 +82,7 @@ async function ProductDetail({ params }: Props) {
 
   return (
     <article className="pb-24 lg:pb-24">
-      <div className="mx-auto max-w-[90rem] px-6 pt-24 md:pt-32 lg:px-12">
+      <div className="mx-auto max-w-[90rem] px-6 pt-32 md:pt-40 lg:px-12">
         <nav aria-label="Breadcrumb" className="py-6">
           <ol className="flex flex-wrap items-center gap-2 caption-4 uppercase tracking-[0.14em] text-ink-soft">
             <li>
@@ -118,7 +118,7 @@ async function ProductDetail({ params }: Props) {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
+            <div className="lg:sticky lg:top-36">
               <Reveal>
                 <p className="eyebrow text-olive">{collectionName(product.category)}</p>
                 <h1 className="heading-1 mt-4 text-graphite">{product.name}</h1>

@@ -22,6 +22,20 @@ export function enquiryUrl(input: Omit<MessageInput, "businessName">): string {
   return whatsappUrl(business.phone.whatsapp, buildMessage({ ...input, businessName: business.name }));
 }
 
+/** "Ask price" link for a sanitaryware item */
+export function fittingPriceUrl(f: { name: string; code: string; category: string; slug: string }, brand: string, base?: string): string {
+  return enquiryUrl({
+    kind: "price",
+    fitting: {
+      brand,
+      name: f.name,
+      code: f.code,
+      category: f.category,
+      url: base ? `${base.replace(/\/$/, "")}/sanitaryware/${f.slug}` : undefined,
+    },
+  });
+}
+
 export function quickWhatsappUrl(text?: string): string {
   return whatsappUrl(
     business.phone.whatsapp,

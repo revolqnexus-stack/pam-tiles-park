@@ -49,3 +49,9 @@ next-env.d.ts
 
 # renderer download cache
 .cache/
+
+# Competitor research (third-party content, not for commit)
+research/
+
+# Raw catalogue export from the client; the site uses public/sanitaryware
+public/saniwares/
