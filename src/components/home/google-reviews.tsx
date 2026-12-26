@@ -1,6 +1,6 @@
 "use client";
 
-import Autoplay from "embla-carousel-autoplay";
+import AutoScroll from "embla-carousel-auto-scroll";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, Star } from "lucide-react";
 import { useReducedMotion } from "motion/react";
@@ -9,7 +9,8 @@ import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
 import { Reveal } from "@/components/ui/reveal";
 import { googleUrl, rating, reviewCount, reviews, type Review } from "@/data/reviews";
 
-const DELAY = 4000;
+/** Pixels per frame, about 36 px a second: slow enough to read while it moves */
+const SPEED = 0.6;
 
 function Stars({ value, size = "size-4" }: { value: number; size?: string }) {
   return (
@@ -36,14 +37,15 @@ function GoogleLogo({ className }: { className: string }) {
 }
 
 /**
- * Google reviews: a compact summary and an Embla carousel. Autoplay advances
- * one card every 4 s, loops, and pauses while the visitor hovers, focuses,
- * touches or presses pause. Reduced motion turns autoplay off.
+ * Google reviews: a compact summary and an Embla carousel that glides
+ * continuously in a loop. It pauses while the visitor hovers, focuses, drags,
+ * touches or presses pause, and resumes afterwards. Arrows and keys jump a
+ * card at a time. Reduced motion keeps it still.
  */
 export function GoogleReviews() {
   const reduce = useReducedMotion();
-  const [emblaRef, embla] = useEmblaCarousel({ loop: true, align: "start", slidesToScroll: 1, duration: 32 }, [
-    Autoplay({ delay: DELAY, playOnInit: false, stopOnInteraction: false, stopOnMouseEnter: false, stopOnFocusIn: false }),
+  const [emblaRef, embla] = useEmblaCarousel({ loop: true, align: "start", slidesToScroll: 1, duration: 32, dragFree: true }, [
+    AutoScroll({ speed: SPEED, startDelay: 0, playOnInit: false, stopOnInteraction: false, stopOnMouseEnter: false, stopOnFocusIn: false }),
   ]);
 
   const [selected, setSelected] = useState(0);
@@ -53,8 +55,10 @@ export function GoogleReviews() {
   const [focused, setFocused] = useState(false);
   const [touching, setTouching] = useState(false);
   const [canScroll, setCanScroll] = useState(true);
+  // True from a drag or arrow press until the carousel settles
+  const [moving, setMoving] = useState(false);
 
-  const shouldPlay = !reduce && !userPaused && !hovered && !focused && !touching && canScroll;
+  const shouldPlay = !reduce && !userPaused && !hovered && !focused && !touching && !moving && canScroll;
 
   useEffect(() => {
     if (!embla) return;
@@ -64,21 +68,33 @@ export function GoogleReviews() {
     onSelect();
     onView();
     onInit();
-    embla.on("select", onSelect).on("slidesInView", onView).on("reInit", onInit).on("reInit", onSelect);
+    const onDrag = () => setMoving(true);
+    const onSettle = () => setMoving(false);
+    embla.on("select", onSelect).on("slidesInView", onView).on("reInit", onInit).on("reInit", onSelect).on("pointerDown", onDrag).on("settle", onSettle);
     return () => {
-      embla.off("select", onSelect).off("slidesInView", onView).off("reInit", onInit).off("reInit", onSelect);
+      embla.off("select", onSelect).off("slidesInView", onView).off("reInit", onInit).off("reInit", onSelect).off("pointerDown", onDrag).off("settle", onSettle);
     };
   }, [embla]);
 
   useEffect(() => {
-    const auto = embla?.plugins().autoplay;
+    const auto = embla?.plugins().autoScroll;
     if (!auto) return;
-    if (shouldPlay) auto.play();
-    else auto.stop();
+    if (shouldPlay && !auto.isPlaying()) auto.play();
+    else if (!shouldPlay && auto.isPlaying()) auto.stop();
   }, [embla, shouldPlay]);
 
-  const prev = useCallback(() => embla?.scrollPrev(), [embla]);
-  const next = useCallback(() => embla?.scrollNext(), [embla]);
+  const step = useCallback(
+    (dir: 1 | -1) => {
+      if (!embla) return;
+      setMoving(true);
+      embla.plugins().autoScroll?.stop();
+      if (dir > 0) embla.scrollNext();
+      else embla.scrollPrev();
+    },
+    [embla],
+  );
+  const prev = useCallback(() => step(-1), [step]);
+  const next = useCallback(() => step(1), [step]);
 
   const onKey = (e: KeyboardEvent) => {
     if (e.key === "ArrowLeft") {

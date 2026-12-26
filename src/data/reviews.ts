@@ -13,8 +13,8 @@ export const rating: number | null = null;
 /** TODO: total number of Google reviews, e.g. 312 */
 export const reviewCount: number | null = null;
 
-/** TODO: link to the reviews on Google (Business Profile "Read reviews" link) */
-export const googleUrl: string | null = null;
+/** The Google Maps listing, where all reviews can be read */
+export const googleUrl: string | null = "https://www.google.com/maps/place/Sri+Sudhakar+Tiles+Studio/";
 
 export type Review = {
   id: string;

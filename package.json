@@ -14,7 +14,7 @@
     "@hookform/resolvers": "^7.0.29",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",
-    "embla-carousel-autoplay": "^8.6.0",
+    "embla-carousel-auto-scroll": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
