@@ -265,7 +265,7 @@ export function SiteHeader() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4, ease: EASE }}
-            className="fixed inset-x-0 top-[6.75rem] bottom-0 z-50 overflow-y-auto bg-ivory/90 backdrop-blur-2xl backdrop-saturate-150 md:top-[7.75rem] lg:hidden"
+            className="fixed inset-x-0 top-[7.5rem] bottom-0 z-50 overflow-y-auto bg-ivory/90 backdrop-blur-2xl backdrop-saturate-150 md:top-[8.5rem] lg:hidden"
           >
             <nav aria-label="Mobile" className="flex min-h-full flex-col justify-between gap-12 px-6 pt-6 pb-8">
               <div>
@@ -376,11 +376,13 @@ function CategoryRowWithQuery(props: { pathname: string; transparent: boolean })
 function CategoryRow({ pathname, transparent, query }: { pathname: string; transparent: boolean; query: string }) {
   const here = query ? `${pathname}?${query}` : pathname;
   return (
-    <nav
-      aria-label="Shop by category"
-      className={`border-t transition-colors duration-500 ease-soft ${transparent ? "border-chalk/15" : "border-line/70"}`}
-    >
-      <ul className="mx-auto flex h-11 max-w-[90rem] items-center gap-1 overflow-x-auto px-3 scrollbar-none lg:justify-center lg:px-12">
+    <nav aria-label="Shop by category" className="mx-auto flex h-14 max-w-[90rem] items-start justify-center px-3 lg:px-12">
+      {/* One floating glass pill, same material as the primary nav. Scrolls sideways when it runs out of room. */}
+      <ul
+        className={`flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full p-1 scrollbar-none transition-colors duration-500 ease-soft ${
+          transparent ? "glass-dark text-chalk" : "glass text-graphite"
+        }`}
+      >
         {categoryNav.map((c) => {
           const active = c.href === "/sanitaryware" ? isActive(pathname, c.href) : here === c.href;
           return (
@@ -388,18 +390,10 @@ function CategoryRow({ pathname, transparent, query }: { pathname: string; trans
               <Link
                 href={c.href}
                 aria-current={active ? "page" : undefined}
-                className={`group/c relative inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 caption-3 uppercase tracking-[0.14em] whitespace-nowrap transition-colors duration-300 ease-soft ${
-                  transparent ? "text-chalk/75 hover:text-chalk aria-[current=page]:text-chalk" : "text-ink-soft hover:text-graphite aria-[current=page]:text-graphite"
-                }`}
+                className="glass-pill inline-flex min-h-9 items-center gap-1.5 px-3.5 caption-3 uppercase tracking-[0.14em] whitespace-nowrap lg:px-3 lg:tracking-[0.1em]"
               >
                 {c.accent && <span aria-hidden className="size-1.5 rounded-full bg-bronze" />}
                 {c.label}
-                <span
-                  aria-hidden
-                  className={`absolute inset-x-3 bottom-1 h-px origin-left scale-x-0 transition-transform duration-500 ease-soft group-hover/c:scale-x-100 group-aria-[current=page]/c:scale-x-100 ${
-                    transparent ? "bg-chalk" : "bg-graphite"
-                  }`}
-                />
               </Link>
             </li>
           );
