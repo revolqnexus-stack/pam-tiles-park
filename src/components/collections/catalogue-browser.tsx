@@ -7,6 +7,7 @@ import { ProductCard } from "@/components/products/product-card";
 import { Sheet } from "@/components/ui/sheet";
 import { brands } from "@/data/brands";
 import { collections, finishes, spaces } from "@/data/categories";
+import { colours, hasColour, type ColourId } from "@/data/colours";
 import { formatSize, sizeKey } from "@/lib/format";
 import type { CollectionId, FinishId, Product, SpaceId } from "@/types/product";
 
@@ -33,6 +34,7 @@ const usedOn = (p: Product, s: Surface) => (s === "floor" ? /floor|terrace|drive
 type Filters = {
   q: string;
   surface: Surface | null;
+  colour: ColourId | null;
   category: CollectionId | null;
   space: SpaceId | null;
   finish: FinishId[];
@@ -50,6 +52,7 @@ function readFilters(params: URLSearchParams): Filters {
   return {
     q: params.get("q") ?? "",
     surface: SURFACES.some((x) => x.id === params.get("surface")) ? (params.get("surface") as Surface) : null,
+    colour: colours.some((c) => c.id === params.get("colour")) ? (params.get("colour") as ColourId) : null,
     category: collections.some((c) => c.id === category) ? (category as CollectionId) : null,
     space: spaces.some((s) => s.id === space) ? (space as SpaceId) : null,
     finish: list(params.get("finish")).filter((f): f is FinishId => finishes.some((x) => x.id === f)),
@@ -67,6 +70,7 @@ function writeFilters(f: Filters) {
   const p = new URLSearchParams();
   if (f.q) p.set("q", f.q);
   if (f.surface) p.set("surface", f.surface);
+  if (f.colour) p.set("colour", f.colour);
   if (f.category) p.set("category", f.category);
   if (f.space) p.set("space", f.space);
   if (f.finish.length) p.set("finish", f.finish.join(","));
@@ -114,6 +118,7 @@ export function CatalogueBrowser({ products }: { products: Product[] }) {
     const q = filters.q.trim().toLowerCase();
     const matched = products.filter((p) => {
       if (filters.surface && !usedOn(p, filters.surface)) return false;
+      if (filters.colour && !hasColour(p, filters.colour)) return false;
       if (filters.category && !p.collections.includes(filters.category)) return false;
       if (filters.space && !p.spaces.includes(filters.space)) return false;
       if (filters.finish.length && !filters.finish.includes(p.finish)) return false;
@@ -159,12 +164,14 @@ export function CatalogueBrowser({ products }: { products: Product[] }) {
 
   const activeCount =
     (filters.surface ? 1 : 0) +
+    (filters.colour ? 1 : 0) +
     (filters.category ? 1 : 0) + (filters.space ? 1 : 0) + filters.finish.length + filters.size.length + filters.brand.length;
 
-  const clearAll = () => setFilters((f) => ({ ...f, q: "", surface: null, category: null, space: null, finish: [], size: [], brand: [] }));
+  const clearAll = () => setFilters((f) => ({ ...f, q: "", surface: null, colour: null, category: null, space: null, finish: [], size: [], brand: [] }));
 
   const chips: { label: string; remove: () => void }[] = [
     ...(filters.surface ? [{ label: SURFACES.find((x) => x.id === filters.surface)!.label, remove: () => update({ surface: null }) }] : []),
+    ...(filters.colour ? [{ label: colours.find((x) => x.id === filters.colour)!.name, remove: () => update({ colour: null }) }] : []),
     ...(filters.category ? [{ label: collections.find((c) => c.id === filters.category)!.name, remove: () => update({ category: null }) }] : []),
     ...(filters.space ? [{ label: spaces.find((s) => s.id === filters.space)!.name, remove: () => update({ space: null }) }] : []),
     ...filters.finish.map((f) => ({ label: finishes.find((x) => x.id === f)!.name, remove: () => update({ finish: filters.finish.filter((x) => x !== f) }) })),
@@ -180,6 +187,14 @@ export function CatalogueBrowser({ products }: { products: Product[] }) {
           value={filters.surface}
           onChange={(v) => update({ surface: v as Surface | null })}
           options={SURFACES.map((x) => ({ id: x.id, label: x.label, count: products.filter((p) => usedOn(p, x.id)).length }))}
+        />
+      </FilterGroup>
+      <FilterGroup title="Colour">
+        <RadioList
+          name="colour"
+          value={filters.colour}
+          onChange={(v) => update({ colour: v as ColourId | null })}
+          options={colours.map((c) => ({ id: c.id, label: c.name, count: products.filter((p) => hasColour(p, c.id)).length }))}
         />
       </FilterGroup>
       <FilterGroup title="Collection">

@@ -9,6 +9,7 @@ import { QuickCalculator } from "@/components/home/quick-calculator";
 import { ReelsCarousel } from "@/components/home/reels-carousel";
 import { GoogleReviews } from "@/components/home/google-reviews";
 import { ShopByDesign } from "@/components/home/shop-by-design";
+import { ShopByColour } from "@/components/home/shop-by-colour";
 import { ShowroomSection } from "@/components/home/showroom-section";
 import { SpaceExplorer } from "@/components/home/space-explorer";
 import { StudioIntro } from "@/components/home/studio-intro";
@@ -53,6 +54,7 @@ export default async function HomePage() {
       <ExploreCategories />
       <SpaceExplorer />
       <ShopByDesign />
+      <ShopByColour />
       <TaglineReveal />
       <FeaturedCollections products={products} eyebrow="Trending now" />
       <ReelsCarousel />
