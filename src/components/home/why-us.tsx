@@ -1,54 +1,72 @@
-import { Bath, Calculator, MessageCircle, Store } from "lucide-react";
+import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
-import { SectionHeading } from "@/components/ui/section-heading";
 
 /** Reasons that are true of the business today. No invented numbers. */
 const reasons = [
   {
-    icon: Bath,
     title: "Tiles and sanitaryware in one place",
     body: "Floors, walls and the complete Jaquar bathroom range, so the tile and the basin are chosen together.",
   },
   {
-    icon: Store,
     title: "See it before you buy",
     body: "Judge colour and sheen in daylight at the showroom in Srinivasa Nagar, or preview it first in the planner.",
   },
   {
-    icon: MessageCircle,
     title: "Quick answers on WhatsApp",
     body: "Send a code or a photo and ask for the price and stock. No forms, no waiting for a call back.",
   },
   {
-    icon: Calculator,
     title: "Quantities worked out",
     body: "Room size in, tile count out, with wastage. We confirm the box count before you order.",
   },
 ];
 
+/**
+ * Editorial spread: one large photograph carries the section, the reasons
+ * sit beside it as a numbered index rather than a row of identical cards.
+ */
 export function WhyUs() {
   return (
     <section aria-labelledby="why-title" className="bg-ivory">
-      <div className="mx-auto max-w-[90rem] px-6 py-20 md:py-24 lg:px-12">
-        <SectionHeading
-          eyebrow="Why choose us"
-          title={
-            <span id="why-title">
+      <div className="mx-auto grid max-w-[90rem] gap-12 px-6 py-20 md:py-24 lg:grid-cols-12 lg:gap-16 lg:px-12">
+        <Reveal className="relative lg:col-span-7">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-stone sm:aspect-[4/3] lg:aspect-[5/6]">
+            <Photo name="bathDark" sizes="(min-width: 1024px) 55vw, 100vw" className="object-[50%_60%]" />
+          </div>
+          {/* Offset material swatch breaks the rectangle, as on a sample board */}
+          <div className="absolute -bottom-6 right-6 hidden w-40 overflow-hidden rounded-2xl ring-8 ring-ivory sm:block lg:-right-8 lg:bottom-16 lg:w-48">
+            <div className="relative aspect-square bg-stone">
+              <Photo name="texAnthracite" alt="" sizes="192px" />
+            </div>
+          </div>
+          <p className="caption-5 mt-4 max-w-sm text-ink-soft sm:max-w-xs">Large format charcoal floor and walls, with the bath and fittings picked at the same counter.</p>
+        </Reveal>
+
+        <div className="flex flex-col lg:col-span-5 lg:pt-8">
+          <Reveal>
+            <p className="eyebrow text-olive">Why choose us</p>
+            <h2 id="why-title" className="heading-2 mt-4 text-balance text-graphite">
               A showroom that makes <em>choosing easy.</em>
-            </span>
-          }
-        />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-6">
-          {reasons.map((r, i) => (
-            <Reveal as="li" key={r.title} delay={i * 0.06} className="flex flex-col gap-4 rounded-3xl bg-chalk p-6 ring-1 ring-line/70 md:p-8">
-              <span className="grid size-12 place-items-center rounded-full bg-stone/50 text-olive">
-                <r.icon aria-hidden className="size-5" strokeWidth={1.5} />
-              </span>
-              <h3 className="heading-5 text-balance">{r.title}</h3>
-              <p className="body-6 text-ink-soft text-pretty">{r.body}</p>
-            </Reveal>
-          ))}
-        </ul>
+            </h2>
+            <p className="body-3 mt-6 max-w-md text-pretty text-ink-soft">
+              One visit covers the floor, the walls and the bathroom. The team helps you compare, count and decide.
+            </p>
+          </Reveal>
+
+          <ol className="mt-10 flex flex-col border-b border-line md:mt-12">
+            {reasons.map((r, i) => (
+              <Reveal as="li" key={r.title} delay={i * 0.06}>
+                <div className="group grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-line py-6 transition-colors duration-300 ease-soft hover:border-taupe">
+                  <span className="caption-4 pt-1 font-mono text-taupe transition-colors duration-300 ease-soft group-hover:text-bronze">0{i + 1}</span>
+                  <div className="transition-transform duration-500 ease-soft group-hover:translate-x-1">
+                    <h3 className="title-2 text-graphite">{r.title}</h3>
+                    <p className="body-6 mt-2 max-w-md text-pretty text-ink-soft">{r.body}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

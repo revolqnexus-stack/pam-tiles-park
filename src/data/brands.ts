@@ -15,15 +15,17 @@ export type Brand = {
   id: string;
   name: string;
   relationship: BrandRelationship;
+  /** One line on what the brand makes. Plain facts only, no claims about stock. */
+  note: string;
   /** Path to an approved logo file. null until permission is granted. */
   logo: string | null;
   show: boolean;
 };
 
 export const brands: Brand[] = [
-  { id: "varmora", name: "Varmora", relationship: "listed", logo: null, show: true },
-  { id: "creanza", name: "Creanza", relationship: "listed", logo: null, show: true },
-  { id: "orient-bell", name: "Orient Bell", relationship: "listed", logo: null, show: true },
+  { id: "varmora", name: "Varmora", relationship: "listed", note: "Floor, wall and bathroom tiles, made in Morbi, Gujarat.", logo: "/brands/varmora.svg", show: true },
+  { id: "creanza", name: "Creanza", relationship: "listed", note: "Tiles for floors and walls. Ask which designs are in.", logo: null, show: true },
+  { id: "orient-bell", name: "Orient Bell", relationship: "listed", note: "Indian maker of floor, wall and outdoor tiles.", logo: null, show: true },
 ];
 
 /** Public wording for each relationship. Never stronger than what is known. */

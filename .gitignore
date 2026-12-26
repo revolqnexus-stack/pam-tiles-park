@@ -55,3 +55,7 @@ research/
 
 # Raw catalogue export from the client; the site uses public/sanitaryware
 public/saniwares/
+
+# Raw uploads, encoded copies live in public/video and public/brands
+public/hero video/
+public/svg/*.zip

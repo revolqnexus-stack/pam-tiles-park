@@ -8,6 +8,7 @@ import { PlannerSection } from "@/components/home/planner-section";
 import { QuickCalculator } from "@/components/home/quick-calculator";
 import { ReelsCarousel } from "@/components/home/reels-carousel";
 import { GoogleReviews } from "@/components/home/google-reviews";
+import { HeroFilm } from "@/components/home/hero-film";
 import { ShopByDesign } from "@/components/home/shop-by-design";
 import { ShopByColour } from "@/components/home/shop-by-colour";
 import { ShowroomSection } from "@/components/home/showroom-section";
@@ -49,6 +50,7 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
+      <HeroFilm />
       {/* Order agreed with the client. Seams mark only the big tonal shifts. */}
       <SectionSeam tone="dark" />
       <ExploreCategories />
