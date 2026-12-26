@@ -4,15 +4,13 @@ import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { siteUrl } from "@/lib/format";
-import { fittings } from "@/lib/sanitaryware";
+import { getFittings } from "@/lib/sanitaryware-data";
 import type { Product } from "@/types/product";
 
-/** Showroom picks. Swap these ids for the owner's real best sellers. */
-const PICKS = ["p124", "p093", "p152", "p113", "p120", "p164", "p098", "p063"];
-
-export function TrendingProducts({ products }: { products: Product[] }) {
-  const tiles = products.filter((p) => !p.featured).slice(0, 4);
-  const picks = PICKS.map((id) => fittings.find((f) => f.id === id)).filter((f) => f !== undefined);
+/** Items ticked "Trending" in Admin, sanitaryware and tiles. */
+export async function TrendingProducts({ products }: { products: Product[] }) {
+  const tiles = (products.some((p) => p.trending) ? products.filter((p) => p.trending) : products.filter((p) => !p.featured)).slice(0, 4);
+  const picks = (await getFittings()).filter((f) => f.trending).slice(0, 8);
   const base = siteUrl();
 
   return (

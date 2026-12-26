@@ -1,5 +1,7 @@
 "use client";
 
+import { pickVariant } from "./storage/variants";
+
 type LoaderArgs = { src: string; width: number; quality?: number };
 
 /**
@@ -17,5 +19,6 @@ export default function imageLoader({ src, width, quality }: LoaderArgs): string
     url.searchParams.set("fit", "crop");
     return url.toString();
   }
-  return src;
+  // Uploads stored at fixed widths (see lib/storage/variants.ts)
+  return pickVariant(src, width);
 }

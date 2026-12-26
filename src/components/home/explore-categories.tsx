@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { fittings } from "@/lib/sanitaryware";
+import { staticFittings as fittings } from "@/lib/sanitaryware";
 
 type Category = { href: string; name: string; note: string } & ({ photo: string } | { product: string });
 

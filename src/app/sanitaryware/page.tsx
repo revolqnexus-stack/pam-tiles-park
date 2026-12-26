@@ -3,7 +3,8 @@ import { Suspense } from "react";
 import { SanitarywareBrowser } from "@/components/sanitaryware/sanitaryware-browser";
 import { PageIntro } from "@/components/ui/page-intro";
 import { siteUrl } from "@/lib/format";
-import { fittings, sanitarywareBrand } from "@/lib/sanitaryware";
+import { sanitarywareBrand } from "@/lib/sanitaryware";
+import { getFittings } from "@/lib/sanitaryware-data";
 
 export const metadata: Metadata = {
   title: "Sanitaryware",
@@ -11,7 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/sanitaryware" },
 };
 
-export default function SanitarywarePage() {
+export default async function SanitarywarePage() {
+  const fittings = await getFittings();
   return (
     <>
       <PageIntro
@@ -21,7 +23,7 @@ export default function SanitarywarePage() {
             The whole bathroom, <em>under one roof.</em>
           </>
         }
-        intro={`${fittings.length} ${sanitarywareBrand} pieces, from basin mixers to steam rooms. Find the code, tap Ask price and we reply on WhatsApp with today's rate and stock.`}
+        intro={`${fittings.length} pieces, from basin mixers to steam rooms. Find the code, tap Ask price and we reply on WhatsApp with today's rate and stock.`}
       />
       <section aria-label="Sanitaryware catalogue" className="mx-auto max-w-[90rem] px-6 pb-24 lg:px-12">
         <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-stone/40" />}>

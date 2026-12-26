@@ -5,7 +5,8 @@ import { signOut } from "@/app/admin/actions";
 
 const nav = [
   { href: "/admin", label: "Overview", key: "overview" },
-  { href: "/admin/products", label: "Products", key: "products" },
+  { href: "/admin/products", label: "Tiles", key: "products" },
+  { href: "/admin/sanitaryware", label: "Sanitaryware", key: "sanitaryware" },
   { href: "/admin/enquiries", label: "Enquiries", key: "enquiries" },
 ] as const;
 

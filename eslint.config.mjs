@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     // Local scratch work, not part of the site
     ".shots/**",
     "research/**",
+    "public/saniwares/**",
   ]),
 ]);
 

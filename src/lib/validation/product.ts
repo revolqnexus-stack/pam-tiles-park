@@ -63,6 +63,7 @@ export const productFormSchema = z.object({
     .refine((v) => v === "" || /^https:\/\//.test(v), "Use an https image address.")
     .transform((v) => (v === "" ? null : v)),
   featured: z.boolean(),
+  trending: z.boolean(),
   published: z.boolean(),
   sort_order: z.coerce.number().int().min(0).max(9999).default(0),
 });
@@ -90,6 +91,7 @@ export function productFormFromData(fd: FormData) {
     image_url: String(fd.get("image_url") ?? ""),
     room_image_url: String(fd.get("room_image_url") ?? ""),
     featured: fd.get("featured") === "on",
+    trending: fd.get("trending") === "on",
     published: fd.get("published") === "on",
     sort_order: String(fd.get("sort_order") ?? "0"),
   };

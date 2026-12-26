@@ -1,12 +1,12 @@
 "use client";
 
-import { ImageUp } from "lucide-react";
+import { UploadButton } from "./image-upload";
+import { pickVariant } from "@/lib/storage/variants";
 import { useActionState, useState } from "react";
 import { saveProduct, type FormState } from "@/app/admin/actions";
 import { inputClass } from "@/components/forms/field";
 import { buttonClass } from "@/components/ui/button";
 import { collections, finishes, spaces } from "@/data/categories";
-import { createBrowserSupabase } from "@/lib/supabase/browser";
 
 export type ProductFormValues = {
   id?: string;
@@ -27,6 +27,7 @@ export type ProductFormValues = {
   image_url: string;
   room_image_url: string;
   featured: boolean;
+  trending: boolean;
   published: boolean;
   sort_order: string;
 };
@@ -49,6 +50,7 @@ export const emptyProduct: ProductFormValues = {
   image_url: "",
   room_image_url: "",
   featured: false,
+  trending: false,
   published: false,
   sort_order: "0",
 };
@@ -62,37 +64,20 @@ const slugify = (s: string) =>
     .slice(0, 120);
 
 function ImageField({ name, label, value, onChange, error }: { name: string; label: string; value: string; onChange: (v: string) => void; error?: string }) {
-  const [status, setStatus] = useState<string | null>(null);
-  const upload = async (file: File | undefined) => {
-    if (!file) return;
-    if (!/^image\/(jpeg|png|webp|avif)$/.test(file.type)) return setStatus("Use a JPG, PNG, WebP or AVIF image.");
-    if (file.size > 10 * 1024 * 1024) return setStatus("Images must be under 10 MB.");
-    const supabase = createBrowserSupabase();
-    if (!supabase) return setStatus("Uploads need Supabase to be configured.");
-    setStatus("Uploading…");
-    const path = `products/${crypto.randomUUID()}.${file.type.split("/")[1]}`;
-    const { error: upErr } = await supabase.storage.from("surfaces").upload(path, file, { contentType: file.type, cacheControl: "31536000" });
-    if (upErr) return setStatus(`Upload failed: ${upErr.message}`);
-    onChange(supabase.storage.from("surfaces").getPublicUrl(path).data.publicUrl);
-    setStatus("Uploaded.");
-  };
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={name} className="title-4">
         {label}
       </label>
-      <div className="flex gap-2">
+      <div className="flex items-start gap-2">
         <input id={name} name={name} value={value} onChange={(e) => onChange(e.target.value)} placeholder="https://" className={inputClass(!!error)} />
-        <label className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 border border-line px-4 button-sm hover:border-graphite">
-          <ImageUp aria-hidden className="size-4" strokeWidth={1.5} /> Upload
-          <input type="file" accept="image/*" className="sr-only" onChange={(e) => upload(e.target.files?.[0])} />
-        </label>
+        <UploadButton folder="products" onUploaded={(img) => onChange(img.src)} />
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {value.startsWith("https://") && <img src={value} alt="" className="mt-2 h-24 w-24 bg-stone object-cover" />}
-      {(error || status) && (
-        <p role={error ? "alert" : "status"} className={`caption-4 ${error ? "text-[#9a3b2f]" : "text-ink-soft"}`}>
-          {error ?? status}
+      {value.startsWith("https://") && <img src={pickVariant(value, 480)} alt="" className="mt-2 h-24 w-24 bg-stone object-cover" />}
+      {error && (
+        <p role="alert" className="caption-4 text-[#9a3b2f]">
+          {error}
         </p>
       )}
     </div>
@@ -283,7 +268,11 @@ export function ProductForm({ initial, brandOptions }: { initial: ProductFormVal
           {text("sort_order", "Sort order", "Lower numbers appear first", { inputMode: "numeric" })}
           <label className="flex min-h-11 items-center gap-3 body-5">
             <input type="checkbox" name="featured" checked={v.featured} onChange={(e) => set({ featured: e.target.checked })} className="size-4 accent-olive" />
-            Feature on the homepage
+            Feature on the homepage (Trending now)
+          </label>
+          <label className="flex min-h-11 items-center gap-3 body-5">
+            <input type="checkbox" name="trending" checked={v.trending} onChange={(e) => set({ trending: e.target.checked })} className="size-4 accent-olive" />
+            Show in Trending products
           </label>
           <label className="flex min-h-11 items-center gap-3 body-5">
             <input type="checkbox" name="published" checked={v.published} onChange={(e) => set({ published: e.target.checked })} className="size-4 accent-olive" />

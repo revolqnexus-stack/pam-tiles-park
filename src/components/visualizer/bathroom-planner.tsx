@@ -7,7 +7,8 @@ import fixtureData from "@/data/planner-fixtures.json";
 import { business } from "@/data/business";
 import { imageUrl } from "@/data/images";
 import { formatSize } from "@/lib/format";
-import { fittings, fittingTitle, sanitarywareBrand, type Fitting } from "@/lib/sanitaryware";
+// Planner cut outs are prepared offline from the bundled import
+import { staticFittings as fittings, fittingTitle, sanitarywareBrand, type Fitting } from "@/lib/sanitaryware";
 import { floorArea, groutSvg, tilesFor, wallArea, type WallLayout } from "@/lib/visualizer/bathroom";
 import { quickWhatsappUrl } from "@/lib/whatsapp";
 import type { Product } from "@/types/product";

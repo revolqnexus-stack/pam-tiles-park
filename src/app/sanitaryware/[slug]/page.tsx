@@ -8,19 +8,22 @@ import { FittingCard } from "@/components/sanitaryware/fitting-card";
 import { ButtonLink } from "@/components/ui/button";
 import { ImageReveal, Reveal } from "@/components/ui/reveal";
 import { siteUrl } from "@/lib/format";
-import { fittingCategoryName, fittings, fittingTitle, getFitting, relatedFittings, sanitarywareBrand } from "@/lib/sanitaryware";
+import { fittingCategoryName, fittingTitle, relatedFittings, staticFittings } from "@/lib/sanitaryware";
+import { getFittingBySlug, getFittings } from "@/lib/sanitaryware-data";
 import { fittingPriceUrl } from "@/lib/whatsapp";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return fittings.map((f) => ({ slug: f.slug }));
+export async function generateStaticParams() {
+  // New Admin items render on first visit; the bundled ones are prebuilt
+  const all = await getFittings();
+  return (all.length ? all : staticFittings).map((f) => ({ slug: f.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const f = getFitting((await params).slug);
+  const f = await getFittingBySlug((await params).slug);
   if (!f) return { title: "Product not found" };
-  const title = `${sanitarywareBrand} ${fittingTitle(f)}`;
+  const title = `${f.brand} ${fittingTitle(f)}`;
   return {
     title,
     description: `${title} (${f.code}). ${f.description || fittingCategoryName(f.category)}. Ask the price on WhatsApp.`.slice(0, 300),
@@ -38,17 +41,17 @@ export default function FittingPage({ params }: Props) {
 }
 
 async function FittingDetail({ params }: Props) {
-  const f = getFitting((await params).slug);
+  const f = await getFittingBySlug((await params).slug);
   if (!f) notFound();
 
   const title = fittingTitle(f);
   const category = fittingCategoryName(f.category);
-  const related = relatedFittings(f, 4);
+  const related = relatedFittings(await getFittings(), f, 4);
   const base = siteUrl();
-  const priceUrl = fittingPriceUrl({ ...f, category }, sanitarywareBrand, base);
+  const priceUrl = fittingPriceUrl({ ...f, category }, f.brand, base);
 
   const rows: [string, string][] = [
-    ["Brand", sanitarywareBrand],
+    ["Brand", f.brand],
     ["Category", category],
     ...(f.series ? ([["Series", f.series]] as [string, string][]) : []),
     ["Code", f.code],
@@ -90,7 +93,7 @@ async function FittingDetail({ params }: Props) {
               >
                 <Image
                   src={img.src}
-                  alt={`${sanitarywareBrand} ${title}${i > 0 ? ", second view" : ""}`}
+                  alt={`${f.brand} ${title}${i > 0 ? ", second view" : ""}`}
                   width={img.w}
                   height={img.h}
                   priority={i === 0}
@@ -105,7 +108,7 @@ async function FittingDetail({ params }: Props) {
             <div className="lg:sticky lg:top-36">
               <Reveal>
                 <p className="eyebrow text-olive">
-                  {sanitarywareBrand} · {category}
+                  {f.brand} · {category}
                 </p>
                 <h1 className="heading-2 mt-4 text-graphite text-balance md:heading-1">{title}</h1>
                 <p className="mt-4 font-mono caption-1 tracking-wide text-ink-soft">{f.code}</p>
@@ -142,7 +145,7 @@ async function FittingDetail({ params }: Props) {
                   )}
                 </dl>
                 <p className="caption-5 mt-4 text-ink-soft">
-                  Details from the {sanitarywareBrand} customer guide. Prices change, so the showroom confirms the rate and stock when you ask.
+                  Details from the {f.brand} customer guide. Prices change, so the showroom confirms the rate and stock when you ask.
                 </p>
               </Reveal>
             </div>

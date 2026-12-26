@@ -57,6 +57,8 @@ export type Product = {
   /** Image showing a similar surface in a room */
   roomImage: ImageKey;
   featured: boolean;
+  /** Shown under Trending products on the homepage */
+  trending?: boolean;
   /**
    * true for illustrative sample content created before the real catalogue
    * was collected. Demo products must never be presented as verified stock.

@@ -25,6 +25,7 @@ type ProductRow = {
   image_url: string;
   room_image_url: string | null;
   featured: boolean;
+  trending?: boolean | null;
   is_demo: boolean;
 };
 
@@ -47,6 +48,7 @@ function fromRow(row: ProductRow): Product {
     image: row.image_url,
     roomImage: row.room_image_url ?? row.image_url,
     featured: row.featured,
+    trending: Boolean(row.trending),
     isDemo: row.is_demo,
   };
 }

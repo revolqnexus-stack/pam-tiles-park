@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { WhatsAppIcon } from "@/components/enquiry/whatsapp-icon";
-import { fittingCategoryName, fittingTitle, sanitarywareBrand, type Fitting } from "@/lib/sanitaryware";
+import { fittingCategoryName, fittingTitle, type Fitting } from "@/lib/sanitaryware";
 import { fittingPriceUrl } from "@/lib/whatsapp";
 
 type Props = { fitting: Fitting; priority?: boolean; siteUrl?: string };
@@ -20,7 +20,7 @@ export function FittingCard({ fitting, priority, siteUrl }: Props) {
       <div className={`relative aspect-square overflow-hidden ${img.kind === "photo" ? "bg-stone" : "bg-white"}`}>
         <Image
           src={img.src}
-          alt={`${sanitarywareBrand} ${title}, ${category.toLowerCase()}`}
+          alt={`${fitting.brand} ${title}, ${category.toLowerCase()}`}
           width={img.w}
           height={img.h}
           priority={priority}
@@ -31,7 +31,7 @@ export function FittingCard({ fitting, priority, siteUrl }: Props) {
           }`}
         />
         <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-chalk/85 px-2.5 py-1 backdrop-blur-md caption-4 uppercase tracking-[0.14em] text-graphite">
-          {sanitarywareBrand}
+          {fitting.brand}
         </span>
       </div>
       <div className="flex flex-1 flex-col p-4 sm:p-5">
@@ -48,7 +48,7 @@ export function FittingCard({ fitting, priority, siteUrl }: Props) {
         {size && <p className="caption-5 mt-0.5 text-ink-soft tabular-nums">{size}</p>}
         <div className="mt-auto pt-4">
         <a
-          href={fittingPriceUrl({ ...fitting, category }, sanitarywareBrand, siteUrl)}
+          href={fittingPriceUrl({ ...fitting, category }, fitting.brand, siteUrl)}
           target="_blank"
           rel="noopener noreferrer"
           className="relative z-10 inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-full border border-graphite/30 px-4 button-xsm uppercase tracking-[0.14em] text-graphite transition-colors duration-300 ease-soft hover:border-olive hover:bg-olive hover:text-chalk active:scale-[0.98]"

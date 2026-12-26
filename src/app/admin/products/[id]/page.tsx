@@ -52,6 +52,7 @@ async function Editor({ params }: Props) {
       image_url: data.image_url,
       room_image_url: data.room_image_url ?? "",
       featured: data.featured,
+      trending: Boolean(data.trending),
       published: data.published,
       sort_order: String(data.sort_order ?? 0),
     };
