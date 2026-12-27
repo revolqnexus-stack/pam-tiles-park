@@ -29,7 +29,7 @@ export const roomRenders: Record<string, TileRender> = {
 
 /** Floors for the homepage hero switcher, in display order. */
 export const heroFloors: { slug: string; name: string; image: string; src: string }[] = [
-  { slug: "statuario-bianco", name: "Statuario Bianco", image: "texStatuario", src: "/renders/hero/statuario-bianco.webp" },
-  { slug: "pietra-grafite", name: "Pietra Grafite", image: "texGraphiteStone", src: "/renders/hero/pietra-grafite.webp" },
-  { slug: "cemento-taupe", name: "Cemento Taupe", image: "texCement", src: "/renders/hero/cemento-taupe.webp" },
+  { slug: "statuario-bianco", name: "Statuario Bianco", image: "texStatuario", src: "/renders/hero/statuario-bianco-1600.webp" },
+  { slug: "pietra-grafite", name: "Pietra Grafite", image: "texGraphiteStone", src: "/renders/hero/pietra-grafite-1600.webp" },
+  { slug: "cemento-taupe", name: "Cemento Taupe", image: "texCement", src: "/renders/hero/cemento-taupe-1600.webp" },
 ];

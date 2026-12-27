@@ -50,7 +50,8 @@ export function HeroFilm() {
           preload="metadata"
           aria-label="Film of bathroom designs"
         >
-          <source src="/video/vertis-720.mp4" type="video/mp4" media="(max-width: 767px)" />
+          <source src="/video/vertis-540.mp4" type="video/mp4" media="(max-width: 767px)" />
+          <source src="/video/vertis-720.mp4" type="video/mp4" media="(max-width: 1279px)" />
           <source src="/video/vertis-1080.mp4" type="video/mp4" />
         </video>
         <button

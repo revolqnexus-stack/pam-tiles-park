@@ -3,7 +3,7 @@
 Pre-renders tile visualisations for the website.
 
   * Hero floor switcher: the homepage hero room with its oak floor retiled in
-    a few catalogue surfaces  ->  public/renders/hero/<slug>.webp
+    a few catalogue surfaces  ->  public/renders/hero/<slug>-1600.webp (plus -960 and -480)
   * Product cards: every catalogue surface laid at its real size in one
     reference room (floor or wall, depending on its use)
                                 ->  public/renders/rooms/<slug>.webp

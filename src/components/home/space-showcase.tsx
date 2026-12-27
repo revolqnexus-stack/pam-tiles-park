@@ -1,19 +1,44 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Photo } from "@/components/ui/photo";
 import { Reveal } from "@/components/ui/reveal";
 import type { Space } from "@/data/categories";
 
+/** How long the pointer must rest on a room before the photo changes */
+const INTENT_MS = 160;
+
 /**
  * Desktop "Shop by space": room names as a large index on the left, one
  * photograph on the right that changes to whichever room is hovered or
- * focused. Photos crossfade on opacity only.
+ * focused.
+ *
+ * Calm by design: a short rest is needed before the photo changes, so a
+ * pointer passing down the list does not flick through every room. The new
+ * photo fades in over the old one (which stays fully visible underneath, so
+ * nothing flashes through) and then drifts slowly to rest.
  */
 export function SpaceShowcase({ spaces }: { spaces: Space[] }) {
   const [active, setActive] = useState(0);
+  const [previous, setPrevious] = useState<number | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const current = spaces[active];
+
+  const show = (i: number) => {
+    if (i === active) return;
+    setPrevious(active);
+    setActive(i);
+  };
+  const cancel = () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+  };
+  const queue = (i: number) => {
+    cancel();
+    timer.current = setTimeout(() => show(i), INTENT_MS);
+  };
+  useEffect(() => cancel, []);
 
   return (
     <section aria-labelledby="spaces-title" className="bg-chalk">
@@ -25,18 +50,21 @@ export function SpaceShowcase({ spaces }: { spaces: Space[] }) {
               Tiles for every room <em>in the house.</em>
             </h2>
           </Reveal>
-          <ul className="mt-12 flex flex-col">
+          <ul className="mt-12 flex flex-col" onPointerLeave={cancel}>
             {spaces.map((s, i) => {
               const on = i === active;
               return (
                 <li key={s.id}>
                   <Link
                     href={`/collections?space=${s.id}`}
-                    onPointerEnter={() => setActive(i)}
-                    onFocus={() => setActive(i)}
+                    onPointerEnter={() => queue(i)}
+                    onFocus={() => {
+                      cancel();
+                      show(i);
+                    }}
                     className="group flex items-baseline gap-6 py-3"
                   >
-                    <span className={`caption-4 w-6 font-mono transition-colors duration-300 ease-soft ${on ? "text-bronze" : "text-taupe"}`}>0{i + 1}</span>
+                    <span className={`caption-4 w-6 font-mono transition-colors duration-500 ease-soft ${on ? "text-bronze" : "text-taupe"}`}>0{i + 1}</span>
                     <span
                       className={`heading-3 flex-1 transition-colors duration-500 ease-soft lg:text-4xl ${
                         on ? "text-graphite" : "text-taupe group-hover:text-ink-soft"
@@ -45,7 +73,7 @@ export function SpaceShowcase({ spaces }: { spaces: Space[] }) {
                       {s.name}
                       <span className="sr-only">. {s.description}</span>
                     </span>
-                    <span aria-hidden className={`transition-[opacity,transform] duration-500 ease-soft ${on ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"}`}>
+                    <span aria-hidden className={`transition-[opacity,transform] duration-700 ease-soft ${on ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"}`}>
                       →
                     </span>
                   </Link>
@@ -63,16 +91,27 @@ export function SpaceShowcase({ spaces }: { spaces: Space[] }) {
             aria-hidden
             className="group relative block aspect-[5/4] overflow-hidden rounded-3xl bg-stone"
           >
-            {spaces.map((s, i) => (
-              <div
-                key={s.id}
-                className={`absolute inset-0 transition-[opacity,transform] duration-700 ease-soft ${i === active ? "scale-100 opacity-100" : "scale-105 opacity-0"}`}
-              >
-                <Photo name={s.image} alt="" sizes="(min-width: 1440px) 760px, 55vw" />
-              </div>
-            ))}
-            <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-6">
-              <p className="glass-dark max-w-sm rounded-2xl px-5 py-4 body-6 text-chalk">
+            {spaces.map((s, i) => {
+              const isActive = i === active;
+              const isPrevious = i === previous;
+              // Active fades in on top; the previous photo holds underneath
+              // at full opacity; the rest wait, hidden and slightly enlarged.
+              const layer = isActive
+                ? "z-20 opacity-100 transition-opacity duration-[1100ms] ease-soft motion-reduce:duration-300"
+                : isPrevious
+                  ? "z-10 opacity-100"
+                  : "z-0 opacity-0";
+              const drift = isActive || isPrevious ? "scale-100 transition-transform duration-[2400ms] ease-soft" : "scale-[1.06]";
+              return (
+                <div key={s.id} className={`absolute inset-0 ${layer}`}>
+                  <div className={`absolute inset-0 motion-reduce:scale-100 motion-reduce:transition-none ${drift}`}>
+                    <Photo name={s.image} alt="" sizes="(min-width: 1440px) 760px, 55vw" />
+                  </div>
+                </div>
+              );
+            })}
+            <div className="absolute inset-x-4 bottom-4 z-30">
+              <p key={current.id} className="glass-dark animate-[fade-up_700ms_var(--ease-soft)_both] max-w-sm rounded-2xl px-5 py-4 body-6 text-chalk motion-reduce:animate-none">
                 {current.description}
               </p>
             </div>

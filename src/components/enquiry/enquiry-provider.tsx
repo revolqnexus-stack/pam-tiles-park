@@ -2,7 +2,10 @@
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import type { EnquiryKind, MessageInput, ProductLine } from "@/lib/whatsapp/messages";
-import { EnquiryDialog } from "./enquiry-dialog";
+import dynamic from "next/dynamic";
+
+// The form and its validation load the first time someone opens it, not with every page
+const EnquiryDialog = dynamic(() => import("./enquiry-dialog").then((m) => m.EnquiryDialog), { ssr: false });
 
 export type EnquiryRequest = {
   /** Omit to let the visitor choose the enquiry type */
@@ -35,7 +38,7 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
   return (
     <EnquiryContext.Provider value={value}>
       {children}
-      <EnquiryDialog key={session} request={request} onClose={() => setRequest(null)} />
+      {session > 0 && <EnquiryDialog key={session} request={request} onClose={() => setRequest(null)} />}
     </EnquiryContext.Provider>
   );
 }

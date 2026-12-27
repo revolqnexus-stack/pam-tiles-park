@@ -59,7 +59,7 @@ export function FloorLayers({ state }: { state: FloorState }) {
           src={floor.src}
           alt=""
           fill
-          sizes="100vw"
+          sizes="(max-width: 767px) 220vw, 100vw"
           loading="eager"
           className={`object-cover object-[30%_center] transition-opacity duration-1000 ease-soft ${
             state.active === i + 1 ? "opacity-100" : "opacity-0"
