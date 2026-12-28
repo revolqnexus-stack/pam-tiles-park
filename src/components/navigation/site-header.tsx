@@ -131,7 +131,7 @@ export function SiteHeader() {
         >
           <Link
             href="/"
-            className="shrink-0 py-2 transition-opacity duration-300 ease-soft hover:opacity-75"
+            className="group/logo shrink-0 rounded-full py-2"
             aria-label={`${business.name}, home`}
           >
             <Wordmark muted={transparent ? "text-chalk/75" : "text-ink-soft"} />

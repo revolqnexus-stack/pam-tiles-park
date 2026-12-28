@@ -60,3 +60,5 @@ public/saniwares/
 public/hero video/
 public/svg/*.zip
 public/about/*.png
+public/logo/*.png
+!public/logo/mark-*.png
