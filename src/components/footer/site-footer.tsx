@@ -1,5 +1,6 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { cacheLife } from "next/cache";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { business } from "@/data/business";
@@ -27,7 +28,8 @@ async function currentYear() {
 }
 
 const head = "eyebrow text-chalk/50";
-const link = "link-line text-chalk/80 transition-colors duration-300 ease-soft hover:text-chalk";
+const link =
+  "link-line text-chalk/80 transition-colors duration-300 ease-soft hover:text-chalk";
 
 /**
  * Footer, set like the back pages of a catalogue: a closing invitation to
@@ -51,10 +53,15 @@ export async function SiteFooter() {
         <div className="grid gap-12 py-16 md:py-20 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <p className="heading-3 max-w-sm text-chalk">{business.tagline}</p>
-            <p className="body-6 mt-4 max-w-sm text-chalk/70">{business.statement}</p>
+            <p className="body-6 mt-4 max-w-sm text-chalk/70">
+              {business.statement}
+            </p>
           </div>
 
-          <nav aria-label="Footer" className="grid gap-12 sm:grid-cols-2 md:grid-cols-3 lg:col-span-8">
+          <nav
+            aria-label="Footer"
+            className="grid gap-12 sm:grid-cols-2 md:grid-cols-3 lg:col-span-8"
+          >
             <section aria-labelledby="footer-explore">
               <h2 id="footer-explore" className={head}>
                 Explore
@@ -66,7 +73,9 @@ export async function SiteFooter() {
                       href={l.href}
                       className="group/f flex min-h-10 items-baseline gap-3 text-chalk/80 transition-colors duration-300 ease-soft hover:text-chalk"
                     >
-                      <span className="caption-4 w-5 text-chalk/40 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="caption-4 w-5 text-chalk/40 tabular-nums">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
                       <span className="font-serif text-xl leading-7 transition-transform duration-500 ease-soft group-hover/f:translate-x-1">
                         {l.label}
                       </span>
@@ -83,7 +92,10 @@ export async function SiteFooter() {
               <ul className="mt-5 flex flex-col gap-3">
                 {collections.map((c) => (
                   <li key={c.id}>
-                    <Link href={`/collections?category=${c.id}`} className={`body-6 ${link}`}>
+                    <Link
+                      href={`/collections?category=${c.id}`}
+                      className={`body-6 ${link}`}
+                    >
                       {c.name}
                     </Link>
                   </li>
@@ -91,7 +103,10 @@ export async function SiteFooter() {
               </ul>
             </section>
 
-            <section aria-labelledby="footer-visit" className="sm:col-span-2 md:col-span-1">
+            <section
+              aria-labelledby="footer-visit"
+              className="sm:col-span-2 md:col-span-1"
+            >
               <h2 id="footer-visit" className={head}>
                 Visit
               </h2>
@@ -106,7 +121,10 @@ export async function SiteFooter() {
 
               <dl className="mt-5 flex flex-col gap-1">
                 {business.hours.schedule.map((h) => (
-                  <div key={h.days} className="flex flex-wrap justify-between gap-x-4">
+                  <div
+                    key={h.days}
+                    className="flex flex-wrap justify-between gap-x-4"
+                  >
                     <dt className="body-6 text-chalk/60">{h.days}</dt>
                     <dd className="body-6 text-chalk/80 tabular-nums">
                       {h.open} to {h.close}
@@ -114,16 +132,28 @@ export async function SiteFooter() {
                   </div>
                 ))}
               </dl>
-              {!business.hours.verified && <p className="caption-5 mt-2 text-chalk/50">Hours pending confirmation.</p>}
+              {!business.hours.verified && (
+                <p className="caption-5 mt-2 text-chalk/50">
+                  Hours pending confirmation.
+                </p>
+              )}
 
               <ul className="mt-6 flex flex-col gap-3 body-6">
                 <li>
-                  <a href={`tel:${business.phone.tel}`} className={`tabular-nums ${link}`}>
+                  <a
+                    href={`tel:${business.phone.tel}`}
+                    className={`tabular-nums ${link}`}
+                  >
                     {business.phone.display}
                   </a>
                 </li>
                 <li>
-                  <a href={quickWhatsappUrl()} target="_blank" rel="noopener noreferrer" className={link}>
+                  <a
+                    href={quickWhatsappUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={link}
+                  >
                     WhatsApp us
                   </a>
                 </li>
@@ -134,7 +164,9 @@ export async function SiteFooter() {
                     rel="noopener noreferrer"
                     className="group/d inline-flex items-center gap-1 text-chalk transition-colors duration-300 ease-soft hover:text-stone"
                   >
-                    <span className="link-line link-line-static">Get directions</span>
+                    <span className="link-line link-line-static">
+                      Get directions
+                    </span>
                     <ArrowUpRight
                       aria-hidden
                       className="size-4 transition-transform duration-500 ease-soft group-hover/d:translate-x-0.5 group-hover/d:-translate-y-0.5"
@@ -144,7 +176,12 @@ export async function SiteFooter() {
                 </li>
                 {business.social.instagram && (
                   <li>
-                    <a href={business.social.instagram} target="_blank" rel="noopener noreferrer" className={link}>
+                    <a
+                      href={business.social.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={link}
+                    >
                       Instagram
                     </a>
                   </li>
@@ -155,13 +192,37 @@ export async function SiteFooter() {
         </div>
 
         {/* The name, set large as the last word */}
-        <div className="flex items-end justify-between gap-6 border-t border-chalk/15 py-10 md:py-12">
-          <Link href="/" className="group/w block text-chalk" aria-label={`${business.name}, home`}>
-            <span className="block font-serif text-5xl leading-none tracking-[-0.03em] transition-colors duration-500 ease-soft group-hover/w:text-stone sm:text-7xl lg:text-9xl">
-              Sri <em className="italic">Sudhakar</em>
-            </span>
-            <span className="mt-3 block font-mono caption-3 tracking-[0.34em] text-chalk/60 sm:mt-4">
-              TILES STUDIO · {address.city.toUpperCase()}
+        <div className="relative flex items-end justify-between gap-6 border-t border-chalk/15 py-10 md:py-12">
+          {/* Oversized tonal mark, cropped by the footer edge, sitting behind the name */}
+          <Image
+            src="/logo/mark-mono-412.webp"
+            alt=""
+            aria-hidden
+            width={412}
+            height={412}
+            sizes="(min-width: 1024px) 34rem, 18rem"
+            className="pointer-events-none absolute -right-16 -bottom-40 -z-10 size-72 rotate-[8deg] opacity-[0.07] select-none sm:-bottom-48 sm:size-96 lg:-right-24 lg:-bottom-64 lg:size-[34rem]"
+          />
+          <Link
+            href="/"
+            className="group/w flex items-center gap-4 text-chalk sm:gap-6 lg:gap-8"
+            aria-label={`${business.name}, home`}
+          >
+            <Image
+              src="/logo/mark-256.png"
+              alt=""
+              width={256}
+              height={256}
+              sizes="(min-width: 1024px) 112px, 64px"
+              className="size-12 shrink-0 self-start transition-transform duration-500 ease-soft group-hover/w:rotate-[8deg] sm:size-16 lg:mt-2 lg:size-28"
+            />
+            <span>
+              <span className="block font-serif text-5xl leading-none tracking-[-0.03em] transition-colors duration-500 ease-soft group-hover/w:text-stone sm:text-7xl lg:text-9xl">
+                Sri <em className="italic">Sudhakar</em>
+              </span>
+              <span className="mt-3 block font-mono caption-3 tracking-[0.34em] text-chalk/60 sm:mt-4">
+                TILES STUDIO · {address.city.toUpperCase()}
+              </span>
             </span>
           </Link>
           <a
@@ -180,13 +241,22 @@ export async function SiteFooter() {
               © {year} {business.name}
             </span>
             <span>Photography is illustrative, from Unsplash.</span>
-            <Link href="/privacy" className="link-line inline-flex min-h-11 items-center hover:text-chalk">
+            <Link
+              href="/privacy"
+              className="link-line inline-flex min-h-11 items-center hover:text-chalk"
+            >
               Privacy
             </Link>
-            <Link href="/terms" className="link-line inline-flex min-h-11 items-center hover:text-chalk">
+            <Link
+              href="/terms"
+              className="link-line inline-flex min-h-11 items-center hover:text-chalk"
+            >
               Terms
             </Link>
-            <Link href="/admin" className="link-line inline-flex min-h-11 items-center hover:text-chalk">
+            <Link
+              href="/admin"
+              className="link-line inline-flex min-h-11 items-center hover:text-chalk"
+            >
               Staff
             </Link>
           </div>
