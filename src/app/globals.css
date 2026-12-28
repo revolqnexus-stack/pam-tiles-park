@@ -395,6 +395,11 @@
     background-color: rgb(250 249 246 / 0.7);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 1px 6px rgb(37 37 34 / 0.08);
   }
+  /* Nav links sitting inside a glass-dark bar: no second layer of glass */
+  .glass-dark-inset .glass-pill:hover,
+  .glass-dark-inset .glass-pill[aria-current="page"],
+  .glass-dark-inset .glass-pill[data-active],
+  .glass-dark-inset .glass-pill[aria-expanded="true"],
   .glass-dark .glass-pill:hover,
   .glass-dark .glass-pill[aria-current="page"],
   .glass-dark .glass-pill[data-active],

@@ -22,6 +22,7 @@ export const primaryNav = [
 
 export const toolsNav = [
   { href: "/my-space", label: "My Space visualiser", note: "Try a surface on a photo of your room" },
+  { href: "/floor-preview", label: "Floor preview", note: "Swap the floor in a furnished room" },
   { href: "/tile-calculator", label: "Tile calculator", note: "Estimate how many tiles you need" },
   { href: "/wishlist", label: "Saved surfaces", note: "Your shortlist, ready to send" },
 ];
@@ -107,6 +108,8 @@ export function SiteHeader() {
   }, [toolsOpen]);
 
   const transparent = TRANSPARENT_ROUTES.has(pathname) && !scrolled && !menuOpen;
+  // The home hero has its own category gallery, so the row waits until scroll
+  const showCategories = !(pathname === "/" && !scrolled);
   const hidden = tucked && !menuOpen && !toolsOpen;
   const toolsActive = toolsNav.some((t) => isActive(pathname, t.href));
 
@@ -121,7 +124,13 @@ export function SiteHeader() {
             : "border-line/70 bg-ivory/70 text-graphite backdrop-blur-xl backdrop-saturate-150"
         } ${hidden ? "-translate-y-full" : "translate-y-0"}`}
       >
-        <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-6 px-6 md:h-20 lg:px-12">
+        <div
+          className={`flex items-center justify-between gap-6 transition-[margin,padding,border-radius] duration-500 ease-soft ${
+            transparent
+              ? "glass-dark mx-3 mt-3 h-14 rounded-2xl px-3 md:mx-6 md:h-16 md:px-5 2xl:mx-auto 2xl:max-w-[87rem]"
+              : "mx-auto h-16 max-w-[90rem] px-6 md:h-20 lg:px-12"
+          }`}
+        >
           <Link
             href="/"
             className="shrink-0 py-2 transition-opacity duration-300 ease-soft hover:opacity-75"
@@ -131,7 +140,7 @@ export function SiteHeader() {
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className={`flex items-center gap-1 rounded-full p-1.5 transition-colors duration-500 ease-soft ${transparent ? "glass-dark" : "glass"}`}>
+            <ul className={`flex items-center gap-1 rounded-full p-1.5 transition-colors duration-500 ease-soft ${transparent ? "glass-dark-inset" : "glass"}`}>
               {primaryNav.slice(0, 2).map((item) => (
                 <li key={item.href}>
                   <Link
@@ -217,19 +226,18 @@ export function SiteHeader() {
                 </span>
               )}
             </Link>
-            <Link
-              href="/showroom"
-              aria-current={isActive(pathname, "/showroom") ? "page" : undefined}
-              // Over the homepage hero, the hero's own actions lead. This one
-              // fades in once the visitor scrolls past, so the two never compete.
-              tabIndex={transparent ? -1 : undefined}
-              aria-hidden={transparent || undefined}
-              className={`hidden min-h-11 items-center gap-2 rounded-full border border-graphite bg-graphite px-5 button-sm uppercase tracking-[0.14em] text-chalk transition-[opacity,background-color,border-color] duration-300 ease-soft hover:border-olive hover:bg-olive active:scale-[0.98] md:inline-flex ${
-                transparent ? "pointer-events-none opacity-0" : "opacity-100"
+            {/* Enquire sits beside Wishlist, in place of the old floating button */}
+            <button
+              type="button"
+              onClick={() => openEnquiry()}
+              aria-label="Enquire on WhatsApp"
+              className={`inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 button-sm uppercase tracking-[0.14em] transition-[background-color,color] duration-300 ease-soft active:scale-[0.98] sm:px-5 ${
+                transparent ? "bg-chalk text-graphite hover:bg-stone" : "bg-graphite text-chalk hover:bg-olive"
               }`}
             >
-              Visit Showroom
-            </Link>
+              <WhatsAppIcon className="size-4" />
+              <span className="hidden sm:inline">Enquire</span>
+            </button>
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
@@ -252,9 +260,11 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
-        <Suspense fallback={<CategoryRow pathname={pathname} transparent={transparent} query="" />}>
-          <CategoryRowWithQuery pathname={pathname} transparent={transparent} />
-        </Suspense>
+        {showCategories && (
+          <Suspense fallback={<CategoryRow pathname={pathname} transparent={transparent} query="" />}>
+            <CategoryRowWithQuery pathname={pathname} transparent={transparent} />
+          </Suspense>
+        )}
       </header>
 
       <AnimatePresence>
