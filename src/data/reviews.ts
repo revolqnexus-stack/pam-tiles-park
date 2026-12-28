@@ -13,8 +13,8 @@ export const rating: number | null = null;
 /** TODO: total number of Google reviews, e.g. 312 */
 export const reviewCount: number | null = null;
 
-/** The Google Maps listing, where all reviews can be read */
-export const googleUrl: string | null = "https://www.google.com/maps/place/Sri+Sudhakar+Tiles+Studio/";
+/** TODO: link to the reviews on Google (Business Profile "Read reviews" link) */
+export const googleUrl: string | null = null;
 
 export type Review = {
   id: string;
@@ -50,7 +50,7 @@ export const reviews: Review[] = [
   google(15, "mamatha", 5, "I bought all the tiles required for my house from this shop. Very satisfied, with a vast collection."),
   google(16, "Sailakshmireddy156 Yettapu", 5, "The showroom is excellent. Very satisfied with the quality and price."),
   google(17, "Anu chanti", 5, "Very friendly staff and nice management. Overall the best showroom in Kadapa district."),
-  google(18, "ItsHollywood Priyanka", 5, "Great variety and great, knowledgeable staff who give good advice."),
+  google(18, "Priyanka", 5, "Great variety and great, knowledgeable staff who give good advice."),
   google(19, "Shravan K", 5, "Many collections and brands, including imported tiles for kitchens and elevations."),
   google(20, "harika m", 5, "A one-stop destination for all types of tiles and sanitaryware."),
 ];
