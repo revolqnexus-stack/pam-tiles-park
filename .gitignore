@@ -59,3 +59,4 @@ public/saniwares/
 # Raw uploads, encoded copies live in public/video and public/brands
 public/hero video/
 public/svg/*.zip
+public/about/*.png

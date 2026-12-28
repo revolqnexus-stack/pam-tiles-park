@@ -8,6 +8,7 @@ import { PlannerSection } from "@/components/home/planner-section";
 import { QuickCalculator } from "@/components/home/quick-calculator";
 import { ReelsCarousel } from "@/components/home/reels-carousel";
 import { GoogleReviews } from "@/components/home/google-reviews";
+import { MeetGautam } from "@/components/home/meet-gautam";
 import { HeroFilm } from "@/components/home/hero-film";
 import { ShopByDesign } from "@/components/home/shop-by-design";
 import { ShopByColour } from "@/components/home/shop-by-colour";
@@ -71,6 +72,7 @@ export default async function HomePage() {
         <SectionSeam tone="dark" />
         <ShowroomSection />
         <StudioIntro />
+        <MeetGautam />
         <GoogleReviews />
         <InspirationPreview items={galleryItems} />
         <QuickCalculator />
