@@ -21,6 +21,7 @@ export const primaryNav = [
 ];
 
 export const toolsNav = [
+  { href: "/scan", label: "Scan and find", note: "Photograph a tile or fitting, see the closest matches" },
   { href: "/my-space", label: "My Space visualiser", note: "Try a surface on a photo of your room" },
   { href: "/floor-preview", label: "Floor preview", note: "Swap the floor in a furnished room" },
   { href: "/tile-calculator", label: "Tile calculator", note: "Estimate how many tiles you need" },

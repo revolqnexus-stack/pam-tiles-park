@@ -6,7 +6,7 @@ import { getFittings } from "@/lib/sanitaryware-data";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
   const [products, fittings] = await Promise.all([getProducts(), getFittings()]);
-  const pages = ["", "/collections", "/sanitaryware", "/inspiration", "/about", "/showroom", "/my-space", "/tile-calculator", "/privacy", "/terms"];
+  const pages = ["", "/collections", "/sanitaryware", "/inspiration", "/about", "/showroom", "/my-space", "/scan", "/tile-calculator", "/privacy", "/terms"];
   return [
     ...pages.map((p) => ({ url: `${base}${p}`, changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.7 })),
     ...products.map((p) => ({ url: `${base}/collections/${p.slug}`, changeFrequency: "monthly" as const, priority: 0.5 })),

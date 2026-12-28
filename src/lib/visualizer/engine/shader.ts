@@ -7,10 +7,10 @@
  *   one period = joint centred on 0, then the tile face
  *   colour = tile texture (or grout inside the joint), in linear light
  *   lit = colour * shading * brightness + highlights * gloss
- *   out = mix(photo, lit, mask)
  *
- * Photo and tile are uploaded as sRGB textures, so sampling returns linear
- * values; the result is converted back to sRGB for the default framebuffer.
+ * Drawn in passes: pass 0 draws the photo, then one pass per surface blends
+ * its tiles over the photo with the surface mask as alpha. Photo and tile
+ * textures are sRGB, so sampling returns linear values; output is sRGB.
  */
 export const VERT = /* glsl */ `#version 300 es
 in vec2 aPos;
@@ -31,6 +31,7 @@ uniform sampler2D uMask;
 uniform sampler2D uShade;
 uniform sampler2D uHigh;
 uniform sampler2D uTile;
+uniform int uPass;          // 0 photo, 1 surface
 uniform mat3 uH;
 uniform vec2 uSize;
 uniform vec2 uTileM;
@@ -42,8 +43,8 @@ uniform float uScale;
 uniform float uGloss;
 uniform float uBright;
 uniform float uHasTile;
-uniform float uShowMask;
-uniform float uSplit;
+uniform float uTint;        // 0..1 bronze wash marking this surface
+uniform float uSplit;       // pixels left of this x show the original photo
 out vec4 outColor;
 
 float jointCover(float l, float period, float foot) {
@@ -58,12 +59,18 @@ vec3 toSrgb(vec3 c) {
 
 void main() {
   vec2 uv = vPx / uSize;
-  vec3 photo = texture(uPhoto, uv).rgb;
+  if (uPass == 0) {
+    outColor = vec4(toSrgb(texture(uPhoto, uv).rgb), 1.0);
+    return;
+  }
+  if (uSplit >= 0.0 && vPx.x < uSplit) discard;
   float a = texture(uMask, uv).r;
-  vec3 result = photo;
+  if (a <= 0.0) discard;
 
+  vec3 photo = texture(uPhoto, uv).rgb;
+  vec3 result = photo;
   vec3 q = uH * vec3(vPx, 1.0);
-  if (uHasTile > 0.5 && q.z > 1e-9 && a > 0.0) {
+  if (uHasTile > 0.5 && q.z > 1e-9) {
     vec2 p = q.xy / q.z * uScale;
     float c = cos(uRot), s = sin(uRot);
     p = vec2(c * p.x - s * p.y, s * p.x + c * p.y) + uOffset;
@@ -84,14 +91,9 @@ void main() {
     sh = sh * sh * 3.0;
     float hl = texture(uHigh, uv).r;
     hl = hl * hl;
-    vec3 lit = col * sh * uBright + hl * uGloss;
-    result = mix(photo, lit, a);
+    result = col * sh * uBright + hl * uGloss;
   }
-
-  if (uShowMask > 0.5) {
-    // Bronze wash over the detected surface
-    result = mix(result, vec3(0.62, 0.42, 0.24), a * 0.45);
-  }
-  if (uSplit >= 0.0 && vPx.x < uSplit) result = photo;
-  outColor = vec4(toSrgb(result), 1.0);
+  result = mix(result, vec3(0.62, 0.42, 0.24), uTint * 0.45);
+  bool visible = uHasTile > 0.5 || uTint > 0.0;
+  outColor = vec4(toSrgb(result), visible ? a : 0.0);
 }`;

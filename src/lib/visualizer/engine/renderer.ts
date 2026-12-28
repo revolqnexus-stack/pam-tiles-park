@@ -29,12 +29,19 @@ export const defaultParams: TileParams = {
   brightness: 1,
 };
 
+/** What to draw on one surface; `tile` null leaves the photo as it is */
+export type SurfaceLayer = {
+  tileKey: string | null;
+  params: TileParams;
+  tint: boolean;
+};
+
 const srgbToLinear = (c: number) => {
   const x = c / 255;
   return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
 };
 
-async function decode(dataUrl: string): Promise<ImageBitmap> {
+export async function decodeDataUrl(dataUrl: string): Promise<ImageBitmap> {
   const blob = await (await fetch(dataUrl)).blob();
   return createImageBitmap(blob, {
     premultiplyAlpha: "none",
@@ -42,21 +49,22 @@ async function decode(dataUrl: string): Promise<ImageBitmap> {
   });
 }
 
+type Surf = { H: Float32Array; mask: WebGLTexture };
+
 /**
- * WebGL2 renderer. The room is uploaded once; changing the tile or any
- * parameter only re-runs one full screen draw (a few milliseconds).
+ * WebGL2 renderer. The room is uploaded once; changing a tile, a parameter
+ * or a mask only re-runs a few full screen draws (milliseconds).
  */
 export class TileRenderer {
   readonly gl: WebGL2RenderingContext;
   private prog: WebGLProgram;
-  private tex: Record<
-    "photo" | "mask" | "shade" | "high" | "tile",
-    WebGLTexture
-  >;
+  private photo: WebGLTexture;
+  private shade: WebGLTexture;
+  private high: WebGLTexture;
+  private surfaces: Surf[] = [];
+  private tiles = new Map<string, WebGLTexture>();
   private loc = new Map<string, WebGLUniformLocation | null>();
-  private room: { width: number; height: number; H: Float32Array } | null =
-    null;
-  private hasTile = false;
+  private size: [number, number] = [1, 1];
   private aniso: EXT_texture_filter_anisotropic | null;
 
   constructor(readonly canvas: HTMLCanvasElement) {
@@ -69,8 +77,9 @@ export class TileRenderer {
     this.gl = gl;
     this.aniso = gl.getExtension("EXT_texture_filter_anisotropic");
     this.prog = this.link();
-    const mk = () => gl.createTexture()!;
-    this.tex = { photo: mk(), mask: mk(), shade: mk(), high: mk(), tile: mk() };
+    this.photo = gl.createTexture()!;
+    this.shade = gl.createTexture()!;
+    this.high = gl.createTexture()!;
     const buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     // One triangle covering the screen
@@ -118,14 +127,15 @@ export class TileRenderer {
     gl.bindTexture(gl.TEXTURE_2D, t);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
-    const fmt = kind === "data" ? gl.R8 : gl.SRGB8_ALPHA8;
-    const src = kind === "data" ? gl.RED : gl.RGBA;
-    // Data maps are greyscale PNGs; upload via RGBA then keep the red channel
-    if (kind === "data") {
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    } else {
-      gl.texImage2D(gl.TEXTURE_2D, 0, fmt, src, gl.UNSIGNED_BYTE, img);
-    }
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      kind === "data" ? gl.RGBA8 : gl.SRGB8_ALPHA8,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      img,
+    );
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -151,86 +161,123 @@ export class TileRenderer {
     }
   }
 
-  /** Upload the photo and analysis maps for one surface. */
-  async setRoom(photo: ImageBitmap, analysis: RoomAnalysis, surfaceIndex = 0) {
-    const s = analysis.surfaces[surfaceIndex];
-    const [mask, shade, high] = await Promise.all([
-      decode(s.mask),
-      decode(analysis.lighting.shading),
-      decode(analysis.lighting.highlights),
+  /** Upload the photo, lighting maps and every surface's mask. */
+  async setRoom(photo: ImageBitmap, analysis: RoomAnalysis) {
+    const [shade, high, ...masks] = await Promise.all([
+      decodeDataUrl(analysis.lighting.shading),
+      decodeDataUrl(analysis.lighting.highlights),
+      ...analysis.surfaces.map((s) => decodeDataUrl(s.mask)),
     ]);
     // The photo is drawn at the analysis resolution so pixels line up with H
     const c = new OffscreenCanvas(analysis.width, analysis.height);
     c.getContext("2d")!.drawImage(photo, 0, 0, analysis.width, analysis.height);
-    this.upload(this.tex.photo, c, "srgb");
-    this.upload(this.tex.mask, mask, "data");
-    this.upload(this.tex.shade, shade, "data");
-    this.upload(this.tex.high, high, "data");
-    for (const b of [mask, shade, high]) b.close();
+    this.upload(this.photo, c, "srgb");
+    this.upload(this.shade, shade, "data");
+    this.upload(this.high, high, "data");
+    for (const s of this.surfaces) this.gl.deleteTexture(s.mask);
+    this.surfaces = analysis.surfaces.map((s, i) => {
+      const t = this.gl.createTexture()!;
+      this.upload(t, masks[i], "data");
+      const h = s.homography;
+      // GLSL matrices are column major: transpose the row major homography
+      return {
+        mask: t,
+        H: new Float32Array([
+          h[0],
+          h[3],
+          h[6],
+          h[1],
+          h[4],
+          h[7],
+          h[2],
+          h[5],
+          h[8],
+        ]),
+      };
+    });
+    for (const b of [shade, high, ...masks]) b.close();
     this.canvas.width = analysis.width;
     this.canvas.height = analysis.height;
+    this.size = [analysis.width, analysis.height];
     this.gl.viewport(0, 0, analysis.width, analysis.height);
-    // GLSL matrices are column major: transpose the row major homography
-    const h = s.homography;
-    this.room = {
-      width: analysis.width,
-      height: analysis.height,
-      H: new Float32Array([
-        h[0],
-        h[3],
-        h[6],
-        h[1],
-        h[4],
-        h[7],
-        h[2],
-        h[5],
-        h[8],
-      ]),
-    };
   }
 
-  /** Replace the surface mask, for example after a brush correction. */
-  setMask(mask: TexImageSource) {
-    this.upload(this.tex.mask, mask, "data");
+  /** Replace one surface's mask, for example after a brush stroke. */
+  setMask(index: number, mask: TexImageSource) {
+    const s = this.surfaces[index];
+    if (s) this.upload(s.mask, mask, "data");
   }
 
-  setTile(img: TexImageSource | null) {
-    this.hasTile = img !== null;
-    if (img) this.upload(this.tex.tile, img, "tile");
+  /** Upload a tile face once; later surfaces reuse it by key. */
+  setTile(key: string, img: TexImageSource) {
+    let t = this.tiles.get(key);
+    if (!t) {
+      t = this.gl.createTexture()!;
+      this.tiles.set(key, t);
+    }
+    this.upload(t, img, "tile");
   }
 
-  render(p: TileParams, view: { showMask?: boolean; splitPx?: number } = {}) {
-    if (!this.room) return;
+  hasTile(key: string) {
+    return this.tiles.has(key);
+  }
+
+  render(layers: SurfaceLayer[], view: { splitPx?: number } = {}) {
     const gl = this.gl;
     gl.useProgram(this.prog);
-    const units = ["photo", "mask", "shade", "high", "tile"] as const;
-    units.forEach((k, i) => {
-      gl.activeTexture(gl.TEXTURE0 + i);
-      gl.bindTexture(gl.TEXTURE_2D, this.tex[k]);
-      gl.uniform1i(
-        this.u(
-          `u${k === "shade" ? "Shade" : k === "high" ? "High" : k[0].toUpperCase() + k.slice(1)}`,
-        ),
-        i,
-      );
-    });
-    gl.uniformMatrix3fv(this.u("uH"), false, this.room.H);
-    gl.uniform2f(this.u("uSize"), this.room.width, this.room.height);
-    gl.uniform2f(this.u("uTileM"), p.widthMm / 1000, p.heightMm / 1000);
-    gl.uniform1f(this.u("uJoint"), p.jointMm / 1000);
-    gl.uniform3f(
-      this.u("uGrout"),
-      ...(p.grout.map(srgbToLinear) as [number, number, number]),
-    );
-    gl.uniform1f(this.u("uRot"), (p.rotationDeg * Math.PI) / 180);
-    gl.uniform2f(this.u("uOffset"), p.offsetMm[0] / 1000, p.offsetMm[1] / 1000);
-    gl.uniform1f(this.u("uScale"), p.scale);
-    gl.uniform1f(this.u("uGloss"), p.gloss);
-    gl.uniform1f(this.u("uBright"), p.brightness);
-    gl.uniform1f(this.u("uHasTile"), this.hasTile ? 1 : 0);
-    gl.uniform1f(this.u("uShowMask"), view.showMask ? 1 : 0);
-    gl.uniform1f(this.u("uSplit"), view.splitPx ?? -1);
+    const bind = (unit: number, name: string, t: WebGLTexture | undefined) => {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, t ?? null);
+      gl.uniform1i(this.u(name), unit);
+    };
+    bind(0, "uPhoto", this.photo);
+    bind(2, "uShade", this.shade);
+    bind(3, "uHigh", this.high);
+    gl.uniform2f(this.u("uSize"), ...this.size);
+
+    gl.disable(gl.BLEND);
+    gl.uniform1i(this.u("uPass"), 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    gl.enable(gl.BLEND);
+    gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
+    gl.uniform1i(this.u("uPass"), 1);
+    gl.uniform1f(this.u("uSplit"), view.splitPx ?? -1);
+    // Walls first, floor last: the floor mask wins where they touch
+    const order = layers
+      .map((l, i) => i)
+      .sort((a, b) => Number(a === 0) - Number(b === 0));
+    for (const i of order) {
+      const l = layers[i];
+      const s = this.surfaces[i];
+      if (!s || (!l.tileKey && !l.tint)) continue;
+      const p = l.params;
+      bind(1, "uMask", s.mask);
+      bind(4, "uTile", l.tileKey ? this.tiles.get(l.tileKey) : undefined);
+      gl.uniformMatrix3fv(this.u("uH"), false, s.H);
+      gl.uniform2f(this.u("uTileM"), p.widthMm / 1000, p.heightMm / 1000);
+      gl.uniform1f(this.u("uJoint"), p.jointMm / 1000);
+      gl.uniform3f(
+        this.u("uGrout"),
+        ...(p.grout.map(srgbToLinear) as [number, number, number]),
+      );
+      gl.uniform1f(this.u("uRot"), (p.rotationDeg * Math.PI) / 180);
+      gl.uniform2f(
+        this.u("uOffset"),
+        p.offsetMm[0] / 1000,
+        p.offsetMm[1] / 1000,
+      );
+      gl.uniform1f(this.u("uScale"), p.scale);
+      gl.uniform1f(this.u("uGloss"), p.gloss);
+      gl.uniform1f(this.u("uBright"), p.brightness);
+      gl.uniform1f(
+        this.u("uHasTile"),
+        l.tileKey && this.tiles.has(l.tileKey) ? 1 : 0,
+      );
+      gl.uniform1f(this.u("uTint"), l.tint ? 1 : 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    gl.disable(gl.BLEND);
   }
 
   toBlob(): Promise<Blob | null> {
@@ -239,7 +286,14 @@ export class TileRenderer {
 
   dispose() {
     const gl = this.gl;
-    Object.values(this.tex).forEach((t) => gl.deleteTexture(t));
+    for (const t of [
+      this.photo,
+      this.shade,
+      this.high,
+      ...this.surfaces.map((s) => s.mask),
+      ...this.tiles.values(),
+    ])
+      gl.deleteTexture(t);
     gl.deleteProgram(this.prog);
   }
 }
