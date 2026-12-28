@@ -31,18 +31,39 @@ function lerpTable(table: number[], t: number) {
   return i >= table.length - 1 ? table[table.length - 1] : table[i] + (table[i + 1] - table[i]) * f;
 }
 
-type Geometry = { W: number; H: number; gap: number; xs: Float32Array; unit: number };
+/*
+ * Phones: one large centre card with a neighbour cropped on each side. The
+ * curve is gentler in height and steeper in turn, so the neighbours read as
+ * panels curving away rather than as small cards. Desktop tables above are
+ * untouched.
+ */
+const SCALE_M = [1, 1.1, 1.24, 1.36, 1.46, 1.54];
+const TURN_M = [0, 24, 38, 46, 50, 52];
 
-function measure(width: number): Geometry {
-  const W = width < 768 ? Math.min(160, Math.max(100, width * 0.31)) : Math.min(210, Math.max(120, width * 0.125));
-  const H = W * 1.25;
-  const gap = Math.round(W * 0.09);
+type Geometry = { W: number; H: number; gap: number; xs: Float32Array; unit: number; scale: number[]; turn: number[] };
+
+function measure(width: number, height: number): Geometry {
+  const mobile = width < 768;
+  const scale = mobile ? SCALE_M : SCALE;
+  const turn = mobile ? TURN_M : TURN;
+  let W: number;
+  let H: number;
+  if (mobile) {
+    // As large as the stage allows: the first neighbour (scale 1.1) must fit
+    // its height, and the centre card stays under half the screen width.
+    H = Math.min((height * 0.9) / scale[1], width * 0.5 * 1.3);
+    W = H / 1.3;
+  } else {
+    W = Math.min(210, Math.max(120, width * 0.125));
+    H = W * 1.25;
+  }
+  const gap = Math.round(W * (mobile ? 0.07 : 0.09));
   // Cumulative x, sampled every STEP, by trapezoid integration
   const n = Math.ceil(MAX_T / STEP) + 1;
   const xs = new Float32Array(n);
-  const visible = (t: number) => W * lerpTable(SCALE, t) * Math.cos((lerpTable(TURN, t) * Math.PI) / 180) + gap;
+  const visible = (t: number) => W * lerpTable(scale, t) * Math.cos((lerpTable(turn, t) * Math.PI) / 180) + gap;
   for (let k = 1; k < n; k++) xs[k] = xs[k - 1] + ((visible((k - 1) * STEP) + visible(k * STEP)) / 2) * STEP;
-  return { W, H, gap, xs, unit: xs[Math.round(1 / STEP)] };
+  return { W, H, gap, xs, unit: xs[Math.round(1 / STEP)], scale, turn };
 }
 
 function xAt(g: Geometry, d: number) {
@@ -94,8 +115,8 @@ export function ArcGallery({ items, label = "Categories" }: { items: ArcItem[]; 
         return;
       }
       el.style.visibility = "visible";
-      const s = lerpTable(SCALE, t);
-      const r = -Math.sign(d) * lerpTable(TURN, t);
+      const s = lerpTable(g.scale, t);
+      const r = -Math.sign(d) * lerpTable(g.turn, t);
       el.style.transform = `translate3d(${xAt(g, d).toFixed(1)}px,0,0) perspective(${(g.W * 7).toFixed(0)}px) rotateY(${r.toFixed(2)}deg) scale(${s.toFixed(4)})`;
       el.style.opacity = String(t < 3.6 ? 1 : Math.max(0, 1 - (t - 3.6)));
       el.style.zIndex = String(100 - Math.round(t * 10));
@@ -134,7 +155,7 @@ export function ArcGallery({ items, label = "Categories" }: { items: ArcItem[]; 
     const el = stage.current;
     if (!el) return;
     const ro = new ResizeObserver(() => {
-      geo.current = measure(el.clientWidth);
+      geo.current = measure(el.clientWidth, el.clientHeight);
       const { W, H } = geo.current;
       cards.current.forEach((c) => {
         if (!c) return;
@@ -228,7 +249,7 @@ export function ArcGallery({ items, label = "Categories" }: { items: ArcItem[]; 
   const current = items[active];
 
   return (
-    <div className="relative flex h-full flex-col">
+    <div className="relative flex flex-col max-md:min-h-0 max-md:flex-1 max-md:max-h-[calc(71.5vw+5rem)] md:h-full">
       {/* Active category, set clearly above the centre card */}
       <div className="pointer-events-none relative z-[200] flex justify-center">
         <Link
@@ -255,7 +276,7 @@ export function ArcGallery({ items, label = "Categories" }: { items: ArcItem[]; 
         onPointerDown={onPointerDown}
         onKeyDown={onKeyDown}
         onWheel={onWheel}
-        className={`relative flex-1 cursor-grab touch-pan-y select-none outline-none transition-opacity duration-700 ease-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-chalk/60 active:cursor-grabbing ${ready ? "opacity-100" : "opacity-0"}`}
+        className={`relative cursor-grab touch-pan-y max-md:mt-2 max-md:min-h-48 max-md:max-h-[calc(71.5vw+1.5rem)] flex-1 select-none outline-none transition-opacity duration-700 ease-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-chalk/60 active:cursor-grabbing ${ready ? "opacity-100" : "opacity-0"}`}
       >
         {items.map((it, i) => {
           const isActive = i === active;
