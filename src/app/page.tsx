@@ -48,6 +48,16 @@ export default async function HomePage() {
     },
     geo: { "@type": "GeoCoordinates", latitude: business.location.lat, longitude: business.location.lng },
     hasMap: business.location.mapsUrl,
+    // Owner confirmed: Monday to Saturday 9 AM to 7:30 PM, Sunday 9 AM to 12:30 PM
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "09:00",
+        closes: "19:30",
+      },
+      { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "09:00", closes: "12:30" },
+    ],
   };
 
   return (
