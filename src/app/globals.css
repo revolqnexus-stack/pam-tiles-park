@@ -649,3 +649,8 @@
     transform: translate3d(var(--x, -100px), var(--y, -100px), 0) translate(-50%, -50%) scale(1);
   }
 }
+
+@keyframes slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}

@@ -7,6 +7,9 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    // Python analysis engine and its upstream checkout live in their own private repos
+    "visualiser-engine/**",
+    "upstream-vtvs/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
