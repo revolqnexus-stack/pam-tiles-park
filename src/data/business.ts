@@ -1,8 +1,9 @@
 /**
  * Business information for Sri Sudhakar Tiles Studio.
  *
- * Contact details come from the studio's WhatsApp Business profile. Address,
- * hours and location still come from public listings. Each field carries a
+ * Contact details come from the studio's WhatsApp Business profile and hours
+ * were confirmed by the owner. Address and location still come from public
+ * listings. Each field carries a
  * `verified` flag; set it to true only after the owner confirms the value. The
  * UI shows a "pending confirmation" note for unverified hours.
  */
@@ -41,9 +42,16 @@ export const business = {
     tel: "+916262969637",
   },
 
+  /** Second shop number, kept alongside the main one at the owner's request */
+  phoneAlt: {
+    display: "+91 95736 37212",
+    tel: "+919573637212",
+  },
+
   hours: {
-    verified: false,
-    note: "Hours from the public listing, pending owner confirmation.",
+    /** Confirmed by the owner */
+    verified: true,
+    note: "",
     schedule: [
       { days: "Monday to Saturday", open: "9:00 AM", close: "7:30 PM" },
       { days: "Sunday", open: "9:00 AM", close: "12:30 PM" },

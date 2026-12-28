@@ -149,6 +149,14 @@ export async function SiteFooter() {
                 </li>
                 <li>
                   <a
+                    href={`tel:${business.phoneAlt.tel}`}
+                    className={`tabular-nums ${link}`}
+                  >
+                    {business.phoneAlt.display}
+                  </a>
+                </li>
+                <li>
+                  <a
                     href={`tel:${business.landline.tel}`}
                     className={`tabular-nums ${link}`}
                   >

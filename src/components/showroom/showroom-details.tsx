@@ -50,6 +50,9 @@ export function ShowroomDetails({ tone = "light" }: { tone?: "light" | "dark" })
           <a href={`tel:${business.phone.tel}`} className="link-line title-1 mt-3 tabular-nums">
             {business.phone.display}
           </a>
+          <a href={`tel:${business.phoneAlt.tel}`} className="link-line title-3 mt-2 block w-fit tabular-nums">
+            {business.phoneAlt.display}
+          </a>
           <p className={`caption-5 mt-1 ${muted}`}>
             Landline{" "}
             <a href={`tel:${business.landline.tel}`} className="link-line tabular-nums">
