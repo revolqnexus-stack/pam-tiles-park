@@ -37,6 +37,8 @@ export default async function HomePage() {
     name: business.name,
     url: siteUrl(),
     telephone: business.phone.tel,
+    email: business.email,
+    legalName: business.name,
     address: {
       "@type": "PostalAddress",
       streetAddress: business.address.line1,

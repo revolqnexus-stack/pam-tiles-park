@@ -39,7 +39,7 @@ await step("product enquiry builds an encoded WhatsApp link", async () => {
   await dialog.getByRole("button", { name: "Review message" }).click();
   const href = await dialog.getByRole("link", { name: /Open WhatsApp/ }).getAttribute("href");
   const text = new URL(href).searchParams.get("text");
-  assert.ok(href.startsWith("https://wa.me/919573637212?text="), href);
+  assert.ok(href.startsWith("https://wa.me/919858089089?text="), href);
   assert.match(text, /Product: Calacatta Oro/);
   assert.match(text, /Category: Marble look/);
   assert.match(text, /Finish: Glossy/);

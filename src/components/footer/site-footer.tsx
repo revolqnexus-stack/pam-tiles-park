@@ -149,6 +149,20 @@ export async function SiteFooter() {
                 </li>
                 <li>
                   <a
+                    href={`tel:${business.landline.tel}`}
+                    className={`tabular-nums ${link}`}
+                  >
+                    {business.landline.display}{" "}
+                    <span className="text-chalk/50">landline</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${business.email}`} className={`break-all ${link}`}>
+                    {business.email}
+                  </a>
+                </li>
+                <li>
+                  <a
                     href={quickWhatsappUrl()}
                     target="_blank"
                     rel="noopener noreferrer"

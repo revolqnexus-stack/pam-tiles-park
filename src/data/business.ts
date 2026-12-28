@@ -1,13 +1,17 @@
 /**
  * Business information for Sri Sudhakar Tiles Studio.
  *
- * Everything here comes from public listings and has NOT yet been confirmed
- * by the owner. Each field carries a `verified` flag. Set it to true only after
- * the owner confirms the value; the UI shows a "pending confirmation" note for
- * unverified hours.
+ * Contact details come from the studio's WhatsApp Business profile. Address,
+ * hours and location still come from public listings. Each field carries a
+ * `verified` flag; set it to true only after the owner confirms the value. The
+ * UI shows a "pending confirmation" note for unverified hours.
  */
 export const business = {
   name: "Sri Sudhakar Tiles Studio",
+  /** From the WhatsApp Business profile */
+  legalForm: "Partnership (Registered)",
+  contactPerson: "Gautam Reddy",
+  email: "sudhakartilesstudio@gmail.com",
   shortName: "Sri Sudhakar",
   descriptor: "Tiles Studio · Proddatur",
   tagline: "Surfaces that shape the way you live.",
@@ -23,12 +27,18 @@ export const business = {
   },
 
   phone: {
-    display: "+91 95736 37212",
-    tel: "+919573637212",
+    display: "+91 98580 89089",
+    tel: "+919858089089",
     /** International format without "+" for wa.me links */
-    whatsapp: "919573637212",
-    /** The listed number has not been confirmed as a WhatsApp number yet */
-    verified: false,
+    whatsapp: "919858089089",
+    /** Mobile and WhatsApp number on the studio's WhatsApp Business profile */
+    verified: true,
+  },
+
+  /** Listed as the landline on the WhatsApp Business profile */
+  landline: {
+    display: "+91 62629 69637",
+    tel: "+916262969637",
   },
 
   hours: {
