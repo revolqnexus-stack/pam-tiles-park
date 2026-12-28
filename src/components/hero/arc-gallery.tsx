@@ -3,7 +3,17 @@
 import { useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent as RPointerEvent, type WheelEvent } from "react";
+import { Pause, Play } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent as RPointerEvent,
+  type WheelEvent,
+} from "react";
 import { Photo } from "@/components/ui/photo";
 
 export type ArcItem = { href: string; name: string; image: string };
@@ -22,13 +32,19 @@ export type ArcItem = { href: string; name: string; image: string };
 const SCALE = [1, 1.15, 1.55, 1.9, 2.2, 2.4];
 const TURN = [0, 12, 26, 38, 46, 50];
 const STEP = 0.02;
+/** Autoplay speed in cards per second, the hold after an interaction, and the ease in */
+const SPEED = 0.22;
+const RESUME_MS = 3000;
+const RAMP_MS = 1200;
 const MAX_T = 6;
 
 function lerpTable(table: number[], t: number) {
   const c = Math.min(Math.max(t, 0), table.length - 1);
   const i = Math.floor(c);
   const f = c - i;
-  return i >= table.length - 1 ? table[table.length - 1] : table[i] + (table[i + 1] - table[i]) * f;
+  return i >= table.length - 1
+    ? table[table.length - 1]
+    : table[i] + (table[i + 1] - table[i]) * f;
 }
 
 /*
@@ -40,7 +56,15 @@ function lerpTable(table: number[], t: number) {
 const SCALE_M = [1, 1.1, 1.24, 1.36, 1.46, 1.54];
 const TURN_M = [0, 24, 38, 46, 50, 52];
 
-type Geometry = { W: number; H: number; gap: number; xs: Float32Array; unit: number; scale: number[]; turn: number[] };
+type Geometry = {
+  W: number;
+  H: number;
+  gap: number;
+  xs: Float32Array;
+  unit: number;
+  scale: number[];
+  turn: number[];
+};
 
 function measure(width: number, height: number): Geometry {
   const mobile = width < 768;
@@ -61,8 +85,12 @@ function measure(width: number, height: number): Geometry {
   // Cumulative x, sampled every STEP, by trapezoid integration
   const n = Math.ceil(MAX_T / STEP) + 1;
   const xs = new Float32Array(n);
-  const visible = (t: number) => W * lerpTable(scale, t) * Math.cos((lerpTable(turn, t) * Math.PI) / 180) + gap;
-  for (let k = 1; k < n; k++) xs[k] = xs[k - 1] + ((visible((k - 1) * STEP) + visible(k * STEP)) / 2) * STEP;
+  const visible = (t: number) =>
+    W * lerpTable(scale, t) * Math.cos((lerpTable(turn, t) * Math.PI) / 180) +
+    gap;
+  for (let k = 1; k < n; k++)
+    xs[k] =
+      xs[k - 1] + ((visible((k - 1) * STEP) + visible(k * STEP)) / 2) * STEP;
   return { W, H, gap, xs, unit: xs[Math.round(1 / STEP)], scale, turn };
 }
 
@@ -70,13 +98,16 @@ function xAt(g: Geometry, d: number) {
   const t = Math.min(Math.abs(d), MAX_T) / STEP;
   const i = Math.floor(t);
   const f = t - i;
-  const v = i + 1 < g.xs.length ? g.xs[i] + (g.xs[i + 1] - g.xs[i]) * f : g.xs[g.xs.length - 1];
+  const v =
+    i + 1 < g.xs.length
+      ? g.xs[i] + (g.xs[i + 1] - g.xs[i]) * f
+      : g.xs[g.xs.length - 1];
   return Math.sign(d) * v;
 }
 
 /** Signed distance from the centre on a loop of n cards, in (−n/2, n/2] */
 function wrap(d: number, n: number) {
-  const m = (((d % n) + n) % n);
+  const m = ((d % n) + n) % n;
   return m > n / 2 ? m - n : m;
 }
 
@@ -87,7 +118,13 @@ function wrap(d: number, n: number) {
  * frame writes transforms straight to the cards, so nothing re-renders
  * while it moves.
  */
-export function ArcGallery({ items, label = "Categories" }: { items: ArcItem[]; label?: string }) {
+export function ArcGallery({
+  items,
+  label = "Categories",
+}: {
+  items: ArcItem[];
+  label?: string;
+}) {
   const n = items.length;
   const reduce = useReducedMotion();
   const router = useRouter();
@@ -98,10 +135,26 @@ export function ArcGallery({ items, label = "Categories" }: { items: ArcItem[]; 
   const target = useRef(0);
   const frame = useRef(0);
   const last = useRef(0);
-  const drag = useRef<{ x: number; pos: number; t: number; v: number; moved: boolean } | null>(null);
+  const drag = useRef<{
+    x: number;
+    pos: number;
+    t: number;
+    v: number;
+    moved: boolean;
+  } | null>(null);
   const wheel = useRef(0);
   const [active, setActive] = useState(0);
   const [ready, setReady] = useState(false);
+  // Autoplay: a slow continuous glide around the arc
+  const [playing, setPlaying] = useState(true);
+  const auto = useRef({
+    on: true,
+    hover: false,
+    focus: false,
+    visible: false,
+    resumeAt: 0,
+    ramp: 0,
+  });
 
   const paint = useCallback(() => {
     const g = geo.current;
@@ -125,31 +178,94 @@ export function ArcGallery({ items, label = "Categories" }: { items: ArcItem[]; 
     setActive((prev) => (prev === a ? prev : a));
   }, [n]);
 
-  // One animation loop: eases toward the snap target, stops once settled
+  /*
+   * One animation loop. While autoplay may run, the arc glides at SPEED
+   * cards a second, easing in from rest. Otherwise it eases toward the snap
+   * target and stops once settled. Any interaction holds the glide for
+   * RESUME_MS, hovering or focusing holds it until the pointer or focus leaves.
+   */
   const kick = useCallback(() => {
     if (frame.current) return;
     last.current = 0;
     const tick = (now: number) => {
       const dt = Math.min(64, now - (last.current || now));
       last.current = now;
-      if (!drag.current) {
-        const k = reduce ? 1 : 1 - Math.exp(-dt / 120);
-        pos.current += (target.current - pos.current) * k;
-        if (Math.abs(target.current - pos.current) < 0.0005) pos.current = target.current;
+      const a = auto.current;
+      const mayGlide = a.on && a.visible && !reduce && !document.hidden;
+      const gliding =
+        mayGlide &&
+        !a.hover &&
+        !a.focus &&
+        !drag.current &&
+        performance.now() >= a.resumeAt;
+      if (gliding) {
+        a.ramp = Math.min(1, a.ramp + dt / RAMP_MS);
+        const ease = a.ramp * a.ramp * (3 - 2 * a.ramp);
+        // Ease the last snap out first, then glide
+        pos.current +=
+          (target.current - pos.current) * (1 - Math.exp(-dt / 120));
+        pos.current += (SPEED * ease * dt) / 1000;
+        target.current = pos.current;
+      } else {
+        a.ramp = 0;
+        if (!drag.current) {
+          const k = reduce ? 1 : 1 - Math.exp(-dt / 120);
+          pos.current += (target.current - pos.current) * k;
+          if (Math.abs(target.current - pos.current) < 0.0005)
+            pos.current = target.current;
+        }
       }
       paint();
-      frame.current = drag.current || pos.current !== target.current ? requestAnimationFrame(tick) : 0;
+      const busy = drag.current || pos.current !== target.current || mayGlide;
+      frame.current = busy ? requestAnimationFrame(tick) : 0;
     };
     frame.current = requestAnimationFrame(tick);
   }, [paint, reduce]);
 
+  /** Stop gliding on the nearest card and wait before gliding again */
+  const hold = useCallback(
+    (ms = RESUME_MS) => {
+      auto.current.resumeAt = performance.now() + ms;
+      target.current = Math.round(pos.current);
+      kick();
+    },
+    [kick],
+  );
+
   const goTo = useCallback(
     (next: number) => {
+      auto.current.resumeAt = performance.now() + RESUME_MS;
       target.current = next;
       kick();
     },
     [kick],
   );
+
+  // Only glide while the hero is on screen and the tab is visible
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      auto.current.visible = e.isIntersecting;
+      if (e.isIntersecting) kick();
+    });
+    io.observe(el);
+    const onVis = () => !document.hidden && kick();
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [kick]);
+
+  const togglePlay = () => {
+    const next = !playing;
+    setPlaying(next);
+    auto.current.on = next;
+    if (next) auto.current.resumeAt = 0;
+    else target.current = Math.round(pos.current);
+    kick();
+  };
 
   useEffect(() => {
     const el = stage.current;
@@ -178,7 +294,13 @@ export function ArcGallery({ items, label = "Categories" }: { items: ArcItem[]; 
   // Dragging: window listeners, so clicks on the cards still reach the links
   const onPointerDown = (e: RPointerEvent) => {
     if (e.button !== 0) return;
-    drag.current = { x: e.clientX, pos: pos.current, t: performance.now(), v: 0, moved: false };
+    drag.current = {
+      x: e.clientX,
+      pos: pos.current,
+      t: performance.now(),
+      v: 0,
+      moved: false,
+    };
     kick();
     const move = (ev: PointerEvent) => {
       const d = drag.current;
@@ -201,6 +323,7 @@ export function ArcGallery({ items, label = "Categories" }: { items: ArcItem[]; 
       // Throw: project the release speed a little way, then snap
       const throwBy = Math.max(-3, Math.min(3, d.v * 220));
       target.current = Math.round(pos.current + throwBy);
+      auto.current.resumeAt = performance.now() + RESUME_MS;
       // Keep `moved` readable by the click that follows this pointerup
       setTimeout(() => {
         drag.current = null;
@@ -249,22 +372,70 @@ export function ArcGallery({ items, label = "Categories" }: { items: ArcItem[]; 
   const current = items[active];
 
   return (
-    <div className="relative flex flex-col max-md:min-h-0 max-md:flex-1 max-md:max-h-[calc(71.5vw+5rem)] md:h-full">
+    <div
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "mouse") return;
+        auto.current.hover = true;
+        hold(0);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== "mouse") return;
+        auto.current.hover = false;
+        auto.current.resumeAt = performance.now() + 600;
+        kick();
+      }}
+      onFocusCapture={() => {
+        auto.current.focus = true;
+        hold(0);
+      }}
+      onBlurCapture={(e) => {
+        if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+        auto.current.focus = false;
+        kick();
+      }}
+      className="relative flex flex-col max-md:min-h-0 max-md:flex-1 max-md:max-h-[calc(71.5vw+5rem)] md:h-full"
+    >
       {/* Active category, set clearly above the centre card */}
       <div className="pointer-events-none relative z-[200] flex justify-center">
-        <Link
-          href={current.href}
-          aria-live="polite"
-          className="glass-dark pointer-events-auto group/a inline-flex min-h-11 items-center gap-3 rounded-full py-2 pr-5 pl-4 text-chalk transition-transform duration-300 ease-soft hover:-translate-y-0.5 active:scale-[0.98]"
-        >
-          <span className="caption-4 font-mono text-chalk/60 tabular-nums">
-            {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
-          </span>
-          <span className="title-3">{current.name}</span>
-          <span aria-hidden className="transition-transform duration-500 ease-soft group-hover/a:translate-x-1">
-            →
-          </span>
-        </Link>
+        <div className="md:relative">
+          <Link
+            href={current.href}
+            // Announce changes only when the visitor moves it, not on every autoplay step
+            aria-live={playing ? "off" : "polite"}
+            className="glass-dark pointer-events-auto group/a inline-flex min-h-11 items-center gap-3 rounded-full py-2 pr-5 pl-4 text-chalk transition-transform duration-300 ease-soft hover:-translate-y-0.5 active:scale-[0.98]"
+          >
+            <span className="caption-4 font-mono text-chalk/60 tabular-nums">
+              {String(active + 1).padStart(2, "0")} /{" "}
+              {String(n).padStart(2, "0")}
+            </span>
+            <span className="title-3">{current.name}</span>
+            <span
+              aria-hidden
+              className="transition-transform duration-500 ease-soft group-hover/a:translate-x-1"
+            >
+              →
+            </span>
+          </Link>
+          {!reduce && (
+            <button
+              type="button"
+              onClick={togglePlay}
+              aria-label={playing ? "Pause the gallery" : "Play the gallery"}
+              aria-pressed={!playing}
+              className="glass-dark pointer-events-auto absolute top-0 right-5 grid size-11 place-items-center rounded-full text-chalk transition-transform duration-300 ease-soft hover:scale-105 active:scale-95 md:right-auto md:left-full md:ml-3"
+            >
+              {playing ? (
+                <Pause aria-hidden className="size-4" strokeWidth={1.5} />
+              ) : (
+                <Play
+                  aria-hidden
+                  className="size-4 translate-x-px"
+                  strokeWidth={1.5}
+                />
+              )}
+            </button>
+          )}
+        </div>
       </div>
 
       <div
@@ -298,9 +469,18 @@ export function ArcGallery({ items, label = "Categories" }: { items: ArcItem[]; 
               style={{ visibility: "hidden" }}
               className="absolute top-1/2 left-1/2 block overflow-hidden rounded-xl bg-ink-soft shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] ring-1 ring-chalk/25 will-change-transform focus-visible:ring-2 focus-visible:ring-chalk"
             >
-              <Photo name={it.image} alt="" draggable={false} sizes="(max-width: 767px) 280px, 440px" className="pointer-events-none" />
+              <Photo
+                name={it.image}
+                alt=""
+                draggable={false}
+                sizes="(max-width: 767px) 280px, 440px"
+                className="pointer-events-none"
+              />
               {/* Thin light edge along the top, like the lip of a glass panel */}
-              <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-chalk/45" />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-chalk/45"
+              />
             </Link>
           );
         })}
