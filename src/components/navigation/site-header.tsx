@@ -108,8 +108,6 @@ export function SiteHeader() {
   }, [toolsOpen]);
 
   const transparent = TRANSPARENT_ROUTES.has(pathname) && !scrolled && !menuOpen;
-  // The home hero has its own category gallery, so the row waits until scroll
-  const showCategories = !(pathname === "/" && !scrolled);
   const hidden = tucked && !menuOpen && !toolsOpen;
   const toolsActive = toolsNav.some((t) => isActive(pathname, t.href));
 
@@ -260,11 +258,9 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
-        {showCategories && (
-          <Suspense fallback={<CategoryRow pathname={pathname} transparent={transparent} query="" />}>
-            <CategoryRowWithQuery pathname={pathname} transparent={transparent} />
-          </Suspense>
-        )}
+        <Suspense fallback={<CategoryRow pathname={pathname} transparent={transparent} query="" />}>
+          <CategoryRowWithQuery pathname={pathname} transparent={transparent} />
+        </Suspense>
       </header>
 
       <AnimatePresence>
@@ -386,7 +382,7 @@ function CategoryRowWithQuery(props: { pathname: string; transparent: boolean })
 function CategoryRow({ pathname, transparent, query }: { pathname: string; transparent: boolean; query: string }) {
   const here = query ? `${pathname}?${query}` : pathname;
   return (
-    <nav aria-label="Shop by category" className="mx-auto flex h-14 max-w-[90rem] items-start justify-center px-3 lg:px-12">
+    <nav aria-label="Shop by category" className={`mx-auto flex max-w-[90rem] items-start justify-center px-3 lg:px-12 ${transparent ? "h-16 pt-2" : "h-14"}`}>
       {/* One floating glass pill, same material as the primary nav. Scrolls sideways when it runs out of room. */}
       <ul
         className={`flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full p-1 scrollbar-none transition-colors duration-500 ease-soft ${

@@ -49,7 +49,7 @@ export function Hero() {
       <div aria-hidden className="absolute inset-0 -z-10 bg-graphite/70" />
       <TileIntro />
 
-      <div className="flex flex-col items-center px-5 text-center max-md:pt-[clamp(5.75rem,14svh,8rem)] md:flex-1 md:justify-center md:px-6 md:pt-28">
+      <div className="flex flex-col items-center px-5 text-center max-md:pt-[clamp(8.75rem,18svh,10rem)] md:flex-1 md:justify-center md:px-6 md:pt-36">
         <motion.p {...rise(0.15)} className="eyebrow text-chalk/75">
           {business.name}
         </motion.p>
@@ -87,7 +87,7 @@ export function Hero() {
         initial={{ opacity: 0, y: reduce ? 0 : 48 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, ease: EASE, delay: 0.5 }}
-        className="max-md:flex max-md:min-h-0 max-md:flex-1 max-md:flex-col max-md:justify-center max-md:pb-6 md:h-[44svh] md:min-h-64 md:shrink-0 md:pb-4"
+        className="max-md:flex max-md:min-h-0 max-md:flex-1 max-md:flex-col max-md:justify-center max-md:pt-4 max-md:pb-6 md:h-[44svh] md:min-h-64 md:shrink-0 md:pb-4"
       >
         <ArcGallery items={galleryItems} label="Shop by category" />
       </motion.div>
