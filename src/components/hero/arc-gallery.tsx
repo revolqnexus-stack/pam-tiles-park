@@ -16,7 +16,14 @@ import {
 } from "react";
 import { Photo } from "@/components/ui/photo";
 
-export type ArcItem = { href: string; name: string; image: string };
+/** `swatch` shows the surface itself beside the name; `tag` names the brand instead. */
+export type ArcItem = {
+  href: string;
+  name: string;
+  image: string;
+  swatch?: string;
+  tag?: string;
+};
 
 /*
  * Geometry. We look at the inside of a cylinder: the centre card is the
@@ -476,6 +483,21 @@ export function ArcGallery({
                 sizes="(max-width: 767px) 280px, 440px"
                 className="pointer-events-none"
               />
+              {/* What this card sells, readable as it glides past */}
+              <span className="pointer-events-none absolute inset-x-2 bottom-2 flex items-center gap-2 rounded-lg bg-graphite/55 py-1.5 pr-2.5 pl-1.5 text-chalk backdrop-blur-md">
+                {it.swatch ? (
+                  <span className="relative size-6 shrink-0 overflow-hidden rounded-md ring-1 ring-chalk/40">
+                    <Photo name={it.swatch} alt="" sizes="48px" />
+                  </span>
+                ) : (
+                  <span className="grid h-6 shrink-0 place-items-center rounded-md bg-chalk px-1.5 font-mono text-[9px] leading-none font-semibold tracking-[0.12em] text-graphite uppercase">
+                    {it.tag}
+                  </span>
+                )}
+                <span className="truncate font-serif text-sm leading-tight">
+                  {it.name}
+                </span>
+              </span>
               {/* Thin light edge along the top, like the lip of a glass panel */}
               <span
                 aria-hidden

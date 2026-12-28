@@ -196,6 +196,80 @@ const registry = {
     alt: "Whitewashed flat roof terrace and parapet under a clear blue sky",
   },
 
+  // Tile first photography for the hero arc (Tile Merchant Ireland, Unsplash)
+  arcMarbleFloor: {
+    id: "1706629503571-c165023a7792",
+    width: 4098,
+    height: 6144,
+    alt: "Polished white marble look floor tiles with gold and grey veining",
+  },
+  arcWoodFloor: {
+    id: "1633330977020-2bdfb8530cc2",
+    width: 5760,
+    height: 3840,
+    alt: "Living room with a warm oak look plank floor",
+  },
+  arcChevronBath: {
+    id: "1782805180032-8d11f057a8dd",
+    width: 5113,
+    height: 7666,
+    alt: "Shower with blue chevron wall tiles and a geometric patterned floor",
+  },
+  arcTubSuite: {
+    id: "1782805180055-36a73619c874",
+    width: 5464,
+    height: 8192,
+    alt: "Freestanding white bath on a marble look plinth with a stone feature wall",
+  },
+  arcPaving: {
+    id: "1616513286369-1fce416aa804",
+    width: 4640,
+    height: 3472,
+    alt: "Pale porcelain outdoor paving laid in a curving path through a lawn",
+  },
+  arcDarkSlab: {
+    id: "1782805153147-ae88914fb45d",
+    width: 4904,
+    height: 7945,
+    alt: "Bathroom lined in large format dark marble look slabs",
+  },
+  arcKitchen: {
+    id: "1701421047855-d7bafd8d6f69",
+    width: 6144,
+    height: 6144,
+    alt: "Kitchen with a dark island and pale wall and floor tiles",
+  },
+  arcStoneCladding: {
+    id: "1616512499079-556c853565e7",
+    width: 3000,
+    height: 2250,
+    alt: "Split face stone cladding on a fireplace wall",
+  },
+  arcMarbleWall: {
+    id: "1782805134528-9b4e58e20069",
+    width: 5464,
+    height: 8192,
+    alt: "White marble look wall slabs framed by navy herringbone tiles",
+  },
+  arcSalon: {
+    id: "1706629503577-0f7da8b30aca",
+    width: 4098,
+    height: 6144,
+    alt: "Salon floor laid in large white marble look tiles",
+  },
+  arcPatternFloor: {
+    id: "1719321063859-c0da8f605031",
+    width: 4098,
+    height: 6144,
+    alt: "Black and white patterned encaustic look floor tiles",
+  },
+  arcFaucet: {
+    id: "1644916925497-109cbd92087d",
+    width: 3619,
+    height: 5428,
+    alt: "Brushed gold basin mixer over a round white basin",
+  },
+
   // Material close ups (cropped from the photographs above)
   texMarbleGrey: {
     id: "1566305977571-5666677c6e98",
@@ -342,7 +416,12 @@ export function getImage(name: string, fallbackAlt = ""): ResolvedImage {
   }
   const base = `https://images.unsplash.com/photo-${entry.id}`;
   if (!entry.crop) {
-    return { src: base, alt: entry.alt, width: entry.width, height: entry.height };
+    return {
+      src: base,
+      alt: entry.alt,
+      width: entry.width,
+      height: entry.height,
+    };
   }
   const [x, y, w, h] = entry.crop;
   const px = [
