@@ -91,14 +91,6 @@ export type LocalNeed = {
 
 export const localNeeds: LocalNeed[] = [
   {
-    id: "pooja",
-    name: "Pooja room",
-    description: "Clean whites and marble looks for the floor, shelf and backdrop of the prayer space.",
-    image: "localPooja",
-    ask: "Do you have tiles for a pooja room? Please share the options.",
-    verified: false,
-  },
-  {
     id: "staircase",
     name: "Staircase",
     description: "Matching step and riser pieces, ideally with a grip edge on every tread.",

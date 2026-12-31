@@ -168,13 +168,6 @@ const registry = {
   },
 
   // Local needs (Explore by space)
-  localPooja: {
-    id: "1678595004926-76a2a7fcd7ec",
-    width: 3600,
-    height: 5400,
-    crop: [0, 0.4, 1, 0.56],
-    alt: "Small shrine with a carved arch, brass idols and a white marble base",
-  },
   localStaircase: {
     id: "1771904488645-fa6ebf7a2d06",
     width: 4637,

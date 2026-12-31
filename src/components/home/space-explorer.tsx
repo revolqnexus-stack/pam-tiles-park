@@ -57,11 +57,11 @@ export function SpaceExplorer() {
           <p id="local-title" className="eyebrow text-ink-soft">
             For homes in Kerala
           </p>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-4">
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
             {localNeeds.map((need, i) => (
               <Reveal as="li" key={need.id} delay={i * 0.06} className="flex flex-col overflow-hidden rounded-2xl bg-ivory ring-1 ring-line/70">
                 <div className="relative aspect-[16/9] overflow-hidden bg-stone">
-                  <Photo name={need.image} alt="" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw" />
+                  <Photo name={need.image} alt="" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="heading-5">{need.name}</h3>
