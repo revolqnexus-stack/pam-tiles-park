@@ -10,6 +10,7 @@ import { ReelsCarousel } from "@/components/home/reels-carousel";
 import { GoogleReviews } from "@/components/home/google-reviews";
 import { MeetGautam } from "@/components/home/meet-gautam";
 import { HeroFilm } from "@/components/home/hero-film";
+import { KeralaChapters } from "@/components/home/kerala-chapters";
 import { VisualiserTeaser } from "@/components/home/visualiser-teaser";
 import { ShopByDesign } from "@/components/home/shop-by-design";
 import { ShopByColour } from "@/components/home/shop-by-colour";
@@ -71,6 +72,7 @@ export default async function HomePage() {
         {/* Order agreed with the client. Seams mark only the big tonal shifts. */}
         <SectionSeam tone="dark" />
         <ExploreCategories />
+        <KeralaChapters />
         <SpaceExplorer />
         <ShopByDesign />
         <ShopByColour />

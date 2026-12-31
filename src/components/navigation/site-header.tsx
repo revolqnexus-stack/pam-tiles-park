@@ -16,6 +16,7 @@ import { Wordmark } from "./wordmark";
 export const primaryNav = [
   { href: "/collections", label: "Collections" },
   { href: "/inspiration", label: "Inspiration" },
+  { href: "/kerala", label: "Kerala Homes" },
   { href: "/about", label: "About" },
   { href: "/showroom", label: "Visit Showroom" },
 ];
@@ -201,6 +202,12 @@ export function SiteHeader() {
                     </motion.div>
                   )}
                 </AnimatePresence>
+              </li>
+
+              <li>
+                <Link href="/kerala" aria-current={isActive(pathname, "/kerala") ? "page" : undefined} className="glass-pill title-4 inline-flex px-4 py-2">
+                  Kerala
+                </Link>
               </li>
 
               <li>

@@ -525,6 +525,20 @@ const registry = {
     alt: "Patterned floor tiles with a terracotta and grey floral motif",
   },
 
+  // Tropical bathrooms
+  bathTropicalGarden: {
+    id: "1752769041878-f24e37fd6aea",
+    width: 3375,
+    height: 4219,
+    alt: "Open air bathroom with a timber vanity, a stone basin and tropical plants",
+  },
+  bathTropicalSkylight: {
+    id: "1727186434861-23e182dd4722",
+    width: 2250,
+    height: 3999,
+    alt: "Sunlit bathroom under a skylight with hanging plants, a tiled floor and earthy tones",
+  },
+
   // Kerala and Chettinad heritage homes (Wikimedia Commons, see /credits)
   heritageVeranda: local("varanda-nalukettu", 1600, 1066, "Upper veranda of a Kerala nalukettu with turned teak pillars, a carved railing and a sloping timber roof"),
   heritageNadumuttam: local("chazhur-nadumuttam", 1600, 1066, "Sunken nadumuttam courtyard ringed by dark wooden pillars at Chazhur Kovilakam, Thrissur"),

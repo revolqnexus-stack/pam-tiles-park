@@ -14,6 +14,7 @@ import { MadeByRevolq } from "./made-by-revolq";
 const explore = [
   { href: "/collections", label: "Collections" },
   { href: "/inspiration", label: "Inspiration" },
+  { href: "/kerala", label: "Kerala Homes" },
   { href: "/about", label: "About PAM" },
   { href: "/showroom", label: "Visit the showroom" },
   { href: "/my-space", label: "My Space" },
