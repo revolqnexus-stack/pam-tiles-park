@@ -5,9 +5,9 @@ import { useId } from "react";
 
 const TONES = {
   /** Between ivory and chalk sections: a white highlight over a stone shadow */
-  light: { line: "text-stone", stops: [["#ffffff", 0.8], ["#d6d0c5", 0.55], ["#a69b8d", 0.18]] },
+  light: { line: "text-stone", stops: [["#ffffff", 0.8], ["#dccdb9", 0.55], ["#a8927b", 0.18]] },
   /** Into or out of graphite: a faint chalk sheen */
-  dark: { line: "text-graphite", stops: [["#faf9f6", 0.16], ["#a38b68", 0.14], ["#252522", 0.3]] },
+  dark: { line: "text-graphite", stops: [["#faf6ef", 0.16], ["#c47e55", 0.14], ["#2b221c", 0.3]] },
 } as const;
 
 /**

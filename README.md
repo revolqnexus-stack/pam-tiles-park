@@ -30,7 +30,7 @@ No environment variables are needed for the demo. Copy `.env.example` to `.env.l
 | Sanitaryware catalogue | Bundled Jaquar customer-guide data, labelled as a reference catalogue | `src/data/sanitaryware.json` or the admin |
 | Featured person (homepage portrait) | Hidden; no PAM person confirmed | `src/data/business.ts` → `featuredPerson` |
 | Products | **17 illustrative samples**, `isDemo: true`, labelled "Sample". No brands, codes, prices or specs | `src/data/demo-products.ts`, or the admin once Supabase is on |
-| Photography | Unsplash (free commercial licence), illustrative, labelled as such | `src/data/images.ts` |
+| Photography | Unsplash (free commercial licence) and Kerala/Chettinad heritage photos from Wikimedia Commons (CC BY-SA, self hosted in `public/kerala`, credited on `/credits`). Illustrative, not PAM projects | `src/data/images.ts`, `src/data/credits.ts` |
 | Showroom photos | None yet. Sections say "Showroom photography to follow" | `src/data/business.ts` → `showroomPhotos` |
 | Customer reviews | None. The homepage section is hidden until reviews are added | `src/data/reviews.ts` (verified reviews with consent only) |
 | Instagram | Hidden until a real handle is given | `src/data/business.ts` → `social.instagram` |

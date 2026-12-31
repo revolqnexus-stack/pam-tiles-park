@@ -34,21 +34,21 @@ export function StudioIntro() {
 
         <div className="mt-16 grid grid-cols-12 items-end gap-4 md:mt-20 md:gap-6">
           <ImageReveal className="relative col-span-12 aspect-[4/3] md:col-span-8 md:aspect-[16/10]">
-            <Photo name="bathMarble" sizes="(min-width: 768px) 62vw, 100vw" />
+            <Photo name="heritageNadumuttam" sizes="(min-width: 768px) 62vw, 100vw" />
             <span className="glass absolute bottom-4 left-4 rounded-full px-3 py-1.5 caption-4 uppercase tracking-[0.14em] text-graphite md:bottom-6 md:left-6">
               Room
             </span>
           </ImageReveal>
           <div className="col-span-12 grid grid-cols-2 gap-4 md:col-span-4 md:grid-cols-1 md:gap-6">
             <ImageReveal delay={0.15} className="relative aspect-square md:aspect-[4/5]">
-              <Photo name="texGraphiteStone" sizes="(min-width: 768px) 30vw, 46vw" />
+              <Photo name="texAthangudi" sizes="(min-width: 768px) 30vw, 46vw" />
               <span className="glass absolute bottom-4 left-4 rounded-full px-3 py-1.5 caption-4 uppercase tracking-[0.14em] text-graphite">
                 Surface
               </span>
             </ImageReveal>
             <Reveal delay={0.2} className="flex flex-col justify-end gap-2 border-t border-line pt-4">
-              <p className="title-4 text-graphite">Marble look walls, stone look floors.</p>
-              <p className="caption-5 text-ink-soft">Every room starts as a single tile in your hand. Illustrative photography.</p>
+              <p className="title-4 text-graphite">Red floors, Athangudi patterns, teak and laterite.</p>
+              <p className="caption-5 text-ink-soft">Every room starts as a single tile in your hand. Illustrative photography of heritage homes.</p>
             </Reveal>
           </div>
         </div>

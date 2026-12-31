@@ -1,9 +1,14 @@
+import { pickVariant } from "@/lib/storage/variants";
+
 /**
  * Central image registry.
  *
- * All photographs are from Unsplash and used under the Unsplash License
- * (free for commercial use, no permission needed). They are ILLUSTRATIVE:
- * none of them show a PAM Tiles Park or PAM Elegante showroom or their actual products.
+ * Most photographs are from Unsplash and used under the Unsplash License
+ * (free for commercial use, no permission needed). Kerala heritage photos
+ * are from Wikimedia Commons under Creative Commons licences, self hosted in
+ * public/kerala and credited on /credits (see src/data/credits.ts). All are
+ * ILLUSTRATIVE: none of them show a PAM Tiles Park or PAM Elegante showroom,
+ * a PAM project or PAM products.
  * Replace with the showroom's own photography as it becomes available.
  *
  * `crop` is a fractional rectangle (x, y, width, height) applied by the
@@ -19,6 +24,19 @@ type ImageEntry = {
   alt: string;
   crop?: Crop;
 };
+
+/**
+ * Self hosted photo. `src` is the largest variant ("-1600.webp"); the image
+ * loader picks the -480 or -960 sibling for smaller screens.
+ */
+type LocalEntry = { src: string; width: number; height: number; alt: string };
+
+const local = (key: string, width: number, height: number, alt: string): LocalEntry => ({
+  src: `/kerala/${key}-1600.webp`,
+  width,
+  height,
+  alt,
+});
 
 const registry = {
   // Rooms
@@ -506,7 +524,22 @@ const registry = {
     crop: [0, 0.55, 1, 0.354],
     alt: "Patterned floor tiles with a terracotta and grey floral motif",
   },
-} satisfies Record<string, ImageEntry>;
+
+  // Kerala and Chettinad heritage homes (Wikimedia Commons, see /credits)
+  heritageVeranda: local("varanda-nalukettu", 1600, 1066, "Upper veranda of a Kerala nalukettu with turned teak pillars, a carved railing and a sloping timber roof"),
+  heritageNadumuttam: local("chazhur-nadumuttam", 1600, 1066, "Sunken nadumuttam courtyard ringed by dark wooden pillars at Chazhur Kovilakam, Thrissur"),
+  heritageManaCourtyard: local("varikkasseri-courtyard", 1600, 898, "Inner courtyard of Varikkasseri Mana, Palakkad, with laterite walls and a Mangalore tiled roof"),
+  heritageMana: local("varikkasseri-mana", 1600, 1200, "Varikkasseri Mana, a laterite and timber manor house among palms in Palakkad"),
+  heritageRoofs: local("kalyana-bhavanam-roofs", 1600, 900, "Layered Mangalore tiled roofs of Kalyana Bhavanam, a nalukettu in Kerala hill country"),
+  heritageCourtyardTall: local("kalyana-bhavanam-courtyard", 1600, 2844, "Looking down into the nadumuttam of Kalyana Bhavanam, a red floored open courtyard framed by timber"),
+  heritageHouse: local("nalukettu-house", 1600, 1200, "Two storey Kerala nalukettu with gabled tiled roofs and palms"),
+  heritageSkylightCourt: local("chettinad-skylight-court", 1600, 2400, "Covered courtyard of the Athangudi palace in Chettinad, with timber galleries and a skylight"),
+  heritageAthangudiHall: local("athangudi-hall", 1600, 2400, "Hall of the Athangudi palace, Chettinad, floored in handmade Athangudi tiles"),
+  heritageAthangudiEntrance: local("athangudi-entrance", 1600, 2400, "Entrance hall in Chettinad with a carved teak ceiling, wooden doors and patterned tile dado"),
+  heritagePillars: local("chettinad-pillars", 1600, 1066, "Chettinad house courtyard with lacquered wooden pillars on a polished floor"),
+  heritageCheckerHall: local("chettinad-checker-hall", 1600, 1200, "Pillared gallery with a black and white chequered floor and coloured fanlights, Chettinad"),
+  texAthangudi: local("athangudi-floor", 1600, 1096, "Close up of a handmade Athangudi tile floor in terracotta, teal and cream"),
+} satisfies Record<string, ImageEntry | LocalEntry>;
 
 export type ImageName = keyof typeof registry;
 
@@ -526,10 +559,14 @@ export function getImage(name: string, fallbackAlt = ""): ResolvedImage {
   if (name.startsWith("http") || name.startsWith("/")) {
     return { src: name, alt: fallbackAlt, width: 1600, height: 1200 };
   }
-  const entry = (registry as Record<string, ImageEntry>)[name];
-  if (!entry) {
+  const found = (registry as Record<string, ImageEntry | LocalEntry>)[name];
+  if (!found) {
     throw new Error(`Unknown image "${name}". Add it to src/data/images.ts.`);
   }
+  if ("src" in found) {
+    return { src: found.src, alt: found.alt, width: found.width, height: found.height };
+  }
+  const entry = found;
   const base = `https://images.unsplash.com/photo-${entry.id}`;
   if (!entry.crop) {
     return {
@@ -557,6 +594,7 @@ export function getImage(name: string, fallbackAlt = ""): ResolvedImage {
 /** Fixed size URL, for places that cannot use next/image (CSS backgrounds, canvas). */
 export function imageUrl(name: string, width: number): string {
   const { src } = getImage(name);
+  if (src.startsWith("/")) return pickVariant(src, width);
   const url = new URL(src);
   url.searchParams.set("w", String(width));
   url.searchParams.set("q", "72");

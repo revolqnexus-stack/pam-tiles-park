@@ -32,7 +32,7 @@ export function MeetGautam() {
       <motion.p
         aria-hidden
         style={reduce ? undefined : { x: nameX }}
-        className="pointer-events-none absolute top-10 left-0 whitespace-nowrap font-serif text-[clamp(6rem,17vw,16rem)] leading-none text-transparent select-none [-webkit-text-stroke:1px_rgb(244_240_232/0.09)] md:top-16"
+        className="pointer-events-none absolute top-10 left-0 whitespace-nowrap font-serif text-[clamp(6rem,17vw,16rem)] leading-none text-transparent select-none [-webkit-text-stroke:1px_rgb(243_236_224/0.09)] md:top-16"
       >
         {person.name} · {person.name}
       </motion.p>

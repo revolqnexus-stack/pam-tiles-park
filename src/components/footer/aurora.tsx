@@ -57,7 +57,7 @@ void main() {
 }`;
 
 /** Palette stops: bronze, stone, olive */
-const STOPS = ["#a38b68", "#d6d0c5", "#555c4a"];
+const STOPS = ["#c47e55", "#dccdb9", "#4e5a43"];
 
 /**
  * Slow aurora behind the footer, in the brand palette. Renders only while

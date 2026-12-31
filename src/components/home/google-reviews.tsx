@@ -231,7 +231,7 @@ export function GoogleReviews() {
 
 function ReviewCard({ review }: { review: Review }) {
   return (
-    <article className="flex h-full min-h-72 flex-col gap-5 rounded-2xl bg-ivory p-6 shadow-[0_18px_40px_-28px_rgb(37_37_34/0.35)] ring-1 ring-line/80 md:p-7">
+    <article className="flex h-full min-h-72 flex-col gap-5 rounded-2xl bg-ivory p-6 shadow-[0_18px_40px_-28px_rgb(43_34_28/0.35)] ring-1 ring-line/80 md:p-7">
       <header className="flex items-center gap-3">
         <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-olive font-serif text-xl text-chalk uppercase">
           {review.author.trim().charAt(0)}

@@ -326,7 +326,7 @@ export const demoProducts: Product[] = [
     description:
       "The warm red floor of the old tharavadu, in a tile that stays cool underfoot and does not need polishing. Suits sit-outs, verandahs and nadumuttam borders.",
     image: "texTerracotta",
-    roomImage: "villaColonialFusion",
+    roomImage: "heritageCourtyardTall",
     featured: true,
     trending: true,
   }),
@@ -344,7 +344,7 @@ export const demoProducts: Product[] = [
     description:
       "The look of Kerala's vettukallu, the red laterite block, without the dust and upkeep. A strong choice for a compound wall, a porch pillar or the face of a box-type elevation.",
     image: "texLaterite",
-    roomImage: "villaElevationStone",
+    roomImage: "heritageManaCourtyard",
     featured: true,
     trending: true,
   }),
@@ -361,8 +361,8 @@ export const demoProducts: Product[] = [
     usage: "Floors, borders and rugs of tile",
     description:
       "A heritage floral motif in the spirit of Athangudi floors. Lay it as a rug in the living room, a border around the courtyard or the whole sit-out.",
-    image: "texHeritagePattern",
-    roomImage: "courtyardNadumuttam",
+    image: "texAthangudi",
+    roomImage: "heritageAthangudiHall",
     featured: false,
     trending: true,
   }),

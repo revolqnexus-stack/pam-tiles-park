@@ -16,7 +16,7 @@ export function FittingCard({ fitting, priority, siteUrl }: Props) {
   const category = fittingCategoryName(fitting.category);
   const size = fitting.specs.find((s) => s.label === "Size")?.value;
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-chalk ring-1 ring-line/70 transition-shadow duration-500 ease-soft hover:shadow-[0_24px_48px_-32px_rgb(37_37_34/0.45)]">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-chalk ring-1 ring-line/70 transition-shadow duration-500 ease-soft hover:shadow-[0_24px_48px_-32px_rgb(43_34_28/0.45)]">
       <div className={`relative aspect-square overflow-hidden ${img.kind === "photo" ? "bg-stone" : "bg-white"}`}>
         <Image
           src={img.src}

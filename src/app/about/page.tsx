@@ -42,10 +42,10 @@ export default function AboutPage() {
       <section className="mx-auto max-w-[90rem] px-6 py-24 lg:px-12">
         <div className="grid grid-cols-12 gap-4 md:gap-6">
           <ImageReveal className="relative col-span-12 aspect-[4/3] md:col-span-8 md:aspect-[16/10]">
-            <Photo name="livingOak" priority sizes="(min-width: 768px) 66vw, 100vw" />
+            <Photo name="heritageVeranda" priority sizes="(min-width: 768px) 66vw, 100vw" />
           </ImageReveal>
           <ImageReveal delay={0.1} className="relative col-span-6 col-start-7 aspect-[3/4] md:col-span-4 md:mt-24">
-            <Photo name="texOakHerringbone" sizes="(min-width: 768px) 33vw, 50vw" />
+            <Photo name="texAthangudi" sizes="(min-width: 768px) 33vw, 50vw" />
           </ImageReveal>
         </div>
         <div className="mt-24 grid gap-12 lg:grid-cols-12">

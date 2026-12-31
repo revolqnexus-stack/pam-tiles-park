@@ -284,7 +284,13 @@ export async function SiteFooter() {
             <span>
               © {year} {business.name}
             </span>
-            <span>Photography is illustrative, from Unsplash.</span>
+            <span>Photography is illustrative, from Unsplash and Wikimedia Commons.</span>
+            <Link
+              href="/credits"
+              className="link-line inline-flex min-h-11 items-center hover:text-chalk"
+            >
+              Photo credits
+            </Link>
             <Link
               href="/privacy"
               className="link-line inline-flex min-h-11 items-center hover:text-chalk"

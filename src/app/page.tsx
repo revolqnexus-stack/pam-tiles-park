@@ -27,7 +27,7 @@ import { getProducts } from "@/lib/catalogue";
 import { getGalleryItems } from "@/lib/inspiration";
 import { siteUrl } from "@/lib/format";
 
-const HOME_GALLERY = ["k01", "k03", "k04", "k02", "k06", "k05"];
+const HOME_GALLERY = ["h01", "h02", "h03", "h04", "h05", "h06"];
 
 export default async function HomePage() {
   const [products, gallery] = await Promise.all([getProducts(), getGalleryItems()]);

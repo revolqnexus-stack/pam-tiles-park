@@ -13,11 +13,121 @@ export type InspirationItem = {
 };
 
 /**
- * Inspiration images are illustrative Unsplash photographs, not projects
+ * Inspiration images are illustrative photographs (Unsplash and Wikimedia
+ * Commons, see /credits), not projects
  * completed by the showroom. Replace with real customer projects (with their
  * permission) when available.
  */
 export const inspiration: InspirationItem[] = [
+  // Kerala and Chettinad heritage homes (Wikimedia Commons, see /credits)
+  {
+    id: "h01",
+    title: "Nalukettu veranda",
+    space: "outdoor",
+    image: "heritageVeranda",
+    note: "Turned teak pillars, a carved railing and a deep sloping roof: the veranda as an outdoor room.",
+    relatedProducts: ["teak-deck",  "terracotta-rossa"],
+    shape: "wide",
+  },
+  {
+    id: "h02",
+    title: "The nadumuttam",
+    space: "living",
+    image: "heritageCourtyardTall",
+    note: "An open-to-sky courtyard at the centre of the house, with red floors that take the rain.",
+    relatedProducts: ["terracotta-rossa",  "chettinad-pattern"],
+    shape: "tall",
+  },
+  {
+    id: "h03",
+    title: "A sunken courtyard",
+    space: "living",
+    image: "heritageNadumuttam",
+    note: "Dark wooden pillars ring a sunken courtyard at Chazhur Kovilakam, Thrissur.",
+    relatedProducts: ["terracotta-rossa",  "rovere-spina"],
+    shape: "square",
+  },
+  {
+    id: "h04",
+    title: "Laterite and tile",
+    space: "outdoor",
+    image: "heritageManaCourtyard",
+    note: "Laterite walls and a Mangalore tiled roof around the inner court of Varikkasseri Mana.",
+    relatedProducts: ["laterite-cladding",  "terracotta-rossa"],
+    shape: "wide",
+  },
+  {
+    id: "h05",
+    title: "Athangudi floors",
+    space: "living",
+    image: "heritageAthangudiHall",
+    note: "Handmade Athangudi tiles laid like a carpet through a Chettinad hall.",
+    relatedProducts: ["chettinad-pattern"],
+    shape: "tall",
+  },
+  {
+    id: "h06",
+    title: "Mangalore tiled roofs",
+    space: "outdoor",
+    image: "heritageRoofs",
+    note: "Roof over roof, each one shedding the monsoon into the courtyard below.",
+    relatedProducts: ["laterite-cladding",  "teak-deck"],
+    shape: "wide",
+  },
+  {
+    id: "h07",
+    title: "Chettinad courtyard",
+    space: "living",
+    image: "heritageSkylightCourt",
+    note: "Timber galleries around a covered courtyard, lit from a skylight.",
+    relatedProducts: ["chettinad-pattern",  "rovere-spina"],
+    shape: "tall",
+  },
+  {
+    id: "h08",
+    title: "Lacquered pillars",
+    space: "living",
+    image: "heritagePillars",
+    note: "Polished floors and lacquered wooden columns in a Chettinad house.",
+    relatedProducts: ["statuario-bianco",  "rovere-spina"],
+    shape: "wide",
+  },
+  {
+    id: "h09",
+    title: "Chequered gallery",
+    space: "living",
+    image: "heritageCheckerHall",
+    note: "A black and white chequered floor under coloured fanlights.",
+    relatedProducts: ["basalto-nero",  "statuario-bianco"],
+    shape: "wide",
+  },
+  {
+    id: "h10",
+    title: "Carved teak entrance",
+    space: "living",
+    image: "heritageAthangudiEntrance",
+    note: "A carved teak ceiling, heavy doors and a patterned tile dado at the threshold.",
+    relatedProducts: ["chettinad-pattern",  "cedro-wall"],
+    shape: "tall",
+  },
+  {
+    id: "h11",
+    title: "Mana among the palms",
+    space: "outdoor",
+    image: "heritageMana",
+    note: "Laterite, timber and tile: the materials of a Palakkad manor house.",
+    relatedProducts: ["laterite-cladding",  "terracotta-rossa"],
+    shape: "wide",
+  },
+  {
+    id: "h12",
+    title: "Gabled nalukettu",
+    space: "outdoor",
+    image: "heritageHouse",
+    note: "Two storeys of gabled tiled roofs above a lime-washed nalukettu.",
+    relatedProducts: ["terracotta-rossa",  "laterite-cladding"],
+    shape: "square",
+  },
   // New Kerala style homes
   {
     id: "k01",

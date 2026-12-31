@@ -274,9 +274,9 @@ export function SurfaceStage({
       const ctx = out.getContext("2d")!;
       ctx.drawImage(photoImg, 0, 0, w, h);
       ctx.drawImage(renderLayer({ photo: photoImg, mips: mips.mips, tile }, calibration, nearWidthM, grout, w, h), 0, 0);
-      ctx.fillStyle = "#252522";
+      ctx.fillStyle = "#2b221c";
       ctx.fillRect(0, h, w, band);
-      ctx.fillStyle = "#faf9f6";
+      ctx.fillStyle = "#faf6ef";
       ctx.font = `500 ${Math.round(band * 0.36)}px Inter, system-ui, sans-serif`;
       ctx.textBaseline = "middle";
       ctx.fillText(caption, Math.round(band * 0.5), h + band / 2);
@@ -375,7 +375,7 @@ export function SurfaceStage({
               <polygon
                 points={mask.map((p) => `${p.x * 100},${p.y * 100}`).join(" ")}
                 fill="rgba(250,249,246,0.08)"
-                stroke={valid ? "#faf9f6" : "#e0a27a"}
+                stroke={valid ? "#faf6ef" : "#e0a27a"}
                 strokeWidth={1.5}
                 strokeDasharray="6 4"
                 vectorEffect="non-scaling-stroke"

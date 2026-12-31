@@ -81,7 +81,7 @@ const galleryItems: ArcItem[] = [
   {
     name: "Floor tiles",
     href: "/collections?surface=floor",
-    image: "arcPatternFloor",
+    image: "heritageCheckerHall",
     swatch: "texBasalt",
   },
 ];
@@ -107,7 +107,7 @@ export function Hero() {
     >
       <div className="absolute inset-0 -z-10">
         <Photo
-          name="texGraphiteStone"
+          name="heritageVeranda"
           priority
           sizes="100vw"
           className="scale-110 blur-[2px]"

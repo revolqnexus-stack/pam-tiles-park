@@ -40,7 +40,7 @@ export function ExploreCategories() {
         return (
           <Link key={c.href} href={c.href} className="group flex flex-col">
             <div
-              className={`relative aspect-square overflow-hidden rounded-2xl ring-1 ring-line/70 transition-shadow duration-500 ease-soft group-hover:shadow-[0_22px_40px_-24px_rgb(37_37_34/0.45)] ${
+              className={`relative aspect-square overflow-hidden rounded-2xl ring-1 ring-line/70 transition-shadow duration-500 ease-soft group-hover:shadow-[0_22px_40px_-24px_rgb(43_34_28/0.45)] ${
                 img ? "bg-white" : "bg-stone"
               }`}
             >

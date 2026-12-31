@@ -69,7 +69,7 @@ function textureStyle(p: Product, s: number, layout: WallLayout, tileHeightM?: n
     backgroundRepeat: "repeat, repeat",
     // Joints start from the floor line, as a tiler would set out the wall
     backgroundPosition: tileHeightM !== undefined ? `0 ${(tileHeightM * s) % g.height}px, 0 0` : "0 0, 0 0",
-    backgroundColor: "#d6d0c5",
+    backgroundColor: "#dccdb9",
   };
 }
 
@@ -223,7 +223,7 @@ export function BathroomPlanner({ products, compact = false }: { products: Produ
                     transform: `translateZ(${-D + 2}px)`,
                     borderRadius: 0.3 * s,
                     background: "linear-gradient(160deg, rgba(250,249,246,0.75), rgba(166,155,141,0.55) 55%, rgba(250,249,246,0.6))",
-                    boxShadow: "0 0 0 6px #a38b68, 0 18px 40px -12px rgba(0,0,0,0.45)",
+                    boxShadow: "0 0 0 6px #c47e55, 0 18px 40px -12px rgba(0,0,0,0.45)",
                   })}
                 />
 
