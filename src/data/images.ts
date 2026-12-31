@@ -383,6 +383,129 @@ const registry = {
     crop: [0.19, 0.34, 0.15, 0.15],
     alt: "Close up of warm cedar toned wall planks",
   },
+
+  // New Kerala style homes. Illustrative Unsplash photographs of contemporary
+  // tropical houses; not projects by PAM and not necessarily in Kerala.
+  villaSlopedStone: {
+    id: "1719887805632-de5be825f72b",
+    width: 3000,
+    height: 3000,
+    crop: [0, 0.15, 1, 0.7],
+    alt: "Contemporary two storey villa with sloped dark roofs, timber panels, stone cladding and palm trees",
+  },
+  villaPoolLawn: {
+    id: "1730382186479-20d2e2c4b58f",
+    width: 4922,
+    height: 3260,
+    alt: "Modern tropical house with a long sloping roof, timber screens, a lawn and a swimming pool",
+  },
+  villaColonialFusion: {
+    id: "1688653802629-5360086bf632",
+    width: 3840,
+    height: 2160,
+    alt: "Colonial fusion villa with a red tiled roof, white arches and a garden at dusk",
+  },
+  villaStonePillars: {
+    id: "1793891138039-7b19ccff8ff5",
+    width: 6000,
+    height: 3375,
+    alt: "Modern house with tall stone clad pillars and full height glass among tropical trees",
+  },
+  villaGlowDusk: {
+    id: "1748063578185-3d68121b11ff",
+    width: 6912,
+    height: 5376,
+    alt: "White cantilevered villa glowing with warm light through floor to ceiling glass at dusk",
+  },
+  villaPoolNight: {
+    id: "1783490244502-cd5f236e3780",
+    width: 3024,
+    height: 4032,
+    alt: "Beach house in South India with a lit pool and a covered sit-out at night",
+  },
+  villaMonsoon: {
+    id: "1728721529009-bfaab6fcc8e6",
+    width: 3840,
+    height: 2160,
+    alt: "Glass fronted modern home in evening rain, the wet driveway reflecting warm light",
+  },
+  villaPalms: {
+    id: "1745761320791-5ae142edee8c",
+    width: 6048,
+    height: 4032,
+    alt: "Luxurious white modern house with timber panels set among palm trees",
+  },
+  villaElevationStone: {
+    id: "1722421492323-eaf9c401befe",
+    width: 2395,
+    height: 2768,
+    alt: "Three storey Indian home elevation with stone cladding, balconies and warm wall lights at dusk",
+  },
+  villaTimberRoof: {
+    id: "1766603636502-99ac1abcb6c7",
+    width: 4975,
+    height: 2798,
+    alt: "Modern house with a deep timber clad roof over a white stone base and a palm garden",
+  },
+  villaBoxGate: {
+    id: "1790213680570-79cb3f02d4d2",
+    width: 4000,
+    height: 2828,
+    alt: "Box style contemporary home with a concrete facade, timber accents and a black metal gate",
+  },
+  villaPoolCourt: {
+    id: "1613490493576-7fde63acd811",
+    width: 5969,
+    height: 3979,
+    alt: "White contemporary villa with a timber soffit opening onto a pool deck",
+  },
+  courtyardNadumuttam: {
+    id: "1792553532354-fe35685ae490",
+    width: 4344,
+    height: 3258,
+    alt: "Open courtyard with a single tree in gravel, concrete walls and terracotta coloured benches",
+  },
+  livingLuxeMarble: {
+    id: "1745301558339-44eb3217d5da",
+    width: 6944,
+    height: 3594,
+    alt: "Luxurious living room with a book matched marble feature wall, polished marble floor and a carved jali screen",
+  },
+  livingNeutralMarble: {
+    id: "1785402231092-859d0a6c4397",
+    width: 5120,
+    height: 2880,
+    alt: "Spacious contemporary living and dining room on a glossy marble look floor",
+  },
+  bedroomMarble: {
+    id: "1785232273548-4beae5334903",
+    width: 2894,
+    height: 2101,
+    alt: "Minimal bedroom with cove lighting and a pale marble floor",
+  },
+
+  // Kerala materials, close up
+  texTerracotta: {
+    id: "1780573203650-717b43501bf1",
+    width: 8069,
+    height: 10758,
+    crop: [0.1, 0.5, 0.8, 0.4],
+    alt: "Close up of terracotta floor tiles in dappled sunlight",
+  },
+  texLaterite: {
+    id: "1706781172573-f236129b3d23",
+    width: 5568,
+    height: 3712,
+    crop: [0.521, 0.3, 0.189, 0.296],
+    alt: "Close up of a laterite stone wall in red and ochre blocks",
+  },
+  texHeritagePattern: {
+    id: "1760259476753-fd39cd22700e",
+    width: 2823,
+    height: 4234,
+    crop: [0, 0.55, 1, 0.354],
+    alt: "Patterned floor tiles with a terracotta and grey floral motif",
+  },
 } satisfies Record<string, ImageEntry>;
 
 export type ImageName = keyof typeof registry;

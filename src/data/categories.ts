@@ -38,7 +38,7 @@ export const spaces: Space[] = [
     id: "living",
     name: "Living spaces",
     description: "Floors that hold a room together, from morning light to late evenings with family.",
-    image: "livingWarm",
+    image: "livingLuxeMarble",
   },
   {
     id: "kitchens",
@@ -56,13 +56,13 @@ export const spaces: Space[] = [
     id: "bedrooms",
     name: "Bedrooms",
     description: "Soft tones and gentle textures for the quietest room in the house.",
-    image: "bedroomCalm",
+    image: "bedroomMarble",
   },
   {
     id: "outdoor",
     name: "Outdoor and elevation",
-    description: "Grip, weather and character for terraces, parking and front elevations.",
-    image: "exteriorEvening",
+    description: "Grip for the monsoon and character for sit-outs, car porches, courtyards and front elevations.",
+    image: "villaStonePillars",
   },
   {
     id: "commercial",
@@ -91,6 +91,38 @@ export type LocalNeed = {
 
 export const localNeeds: LocalNeed[] = [
   {
+    id: "sit-out",
+    name: "Sit-out and verandah",
+    description: "Matte, grippy floors for the front sit-out, where the monsoon blows in and the family gathers in the evening.",
+    image: "villaPoolNight",
+    ask: "Do you have anti-skid tiles for a sit-out or verandah? Please share the options.",
+    verified: false,
+  },
+  {
+    id: "nadumuttam",
+    name: "Nadumuttam courtyard",
+    description: "Open-to-sky courtyard floors that handle rain, sun and bare feet, with a border that frames the space.",
+    image: "courtyardNadumuttam",
+    ask: "Do you have tiles for a nadumuttam or open courtyard? Please share the options.",
+    verified: false,
+  },
+  {
+    id: "elevation",
+    name: "Front elevation",
+    description: "Stone, laterite and wood look cladding for the face of the house, with pieces that weather the rain.",
+    image: "villaElevationStone",
+    ask: "Do you have elevation or cladding tiles for the front of the house? Please share the options.",
+    verified: false,
+  },
+  {
+    id: "car-porch",
+    name: "Car porch",
+    description: "Thick, textured tiles that take the weight of a car and stay safe when the porch is wet.",
+    image: "localParking",
+    ask: "Do you have car porch tiles? Please share the options.",
+    verified: false,
+  },
+  {
     id: "staircase",
     name: "Staircase",
     description: "Matching step and riser pieces, ideally with a grip edge on every tread.",
@@ -99,17 +131,9 @@ export const localNeeds: LocalNeed[] = [
     verified: false,
   },
   {
-    id: "parking",
-    name: "Car parking",
-    description: "Thick, textured tiles that take the weight of a car and stay safe in the rain.",
-    image: "localParking",
-    ask: "Do you have car parking tiles? Please share the options.",
-    verified: false,
-  },
-  {
     id: "terrace-cooling",
     name: "Terrace cooling",
-    description: "Heat reflective white tiles that help keep the room below cooler through the summer.",
+    description: "Heat reflective white tiles for flat roofs, to keep the rooms below cooler through the summer.",
     image: "localTerrace",
     ask: "Do you have heat reflective terrace cooling tiles? Please share the options.",
     verified: false,

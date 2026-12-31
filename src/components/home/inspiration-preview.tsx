@@ -15,7 +15,7 @@ export function InspirationPreview({ items }: { items: GalleryItem[] }) {
               <em>Then find the surface.</em>
             </span>
           }
-          intro="Rooms we admire, each paired with a catalogue surface of a similar look. Tap an image for details, or follow the surface beneath it."
+          intro="New Kerala homes and rooms we admire, each paired with a catalogue surface of a similar look. Tap an image for details, or follow the surface beneath it."
           action={<ButtonLink href="/inspiration" variant="outline">See all inspiration</ButtonLink>}
         />
         <div className="mt-12 md:mt-16">

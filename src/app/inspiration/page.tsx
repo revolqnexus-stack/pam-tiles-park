@@ -24,7 +24,7 @@ export default async function InspirationPage() {
             Then find the surface.
           </>
         }
-        intro="Rooms we admire, from quiet bedrooms to busy lobbies. Open any image to see surfaces with a similar character."
+        intro="New Kerala style homes and rooms we admire, from sloped roof villas to quiet bedrooms. Open any image to see surfaces with a similar character."
         aside={<PendingNote>Illustrative photography from Unsplash. These are not projects completed by the showroom.</PendingNote>}
       />
       <section aria-label="Gallery" className="mx-auto max-w-[90rem] px-6 pb-24 lg:px-12">
