@@ -57,7 +57,7 @@ export function ExploreCategories() {
                 />
               ) : null}
               <span className="glass pointer-events-none absolute top-2.5 left-2.5 rounded-full px-2.5 py-1 caption-4 uppercase tracking-[0.14em] text-graphite">
-                {"photo" in c ? "Tiles" : "Jaquar"}
+                {"photo" in c ? "Tiles" : "Bathroom"}
               </span>
             </div>
             <h3 className="title-3 mt-4 text-center transition-colors duration-300 ease-soft group-hover:text-olive">{c.name}</h3>

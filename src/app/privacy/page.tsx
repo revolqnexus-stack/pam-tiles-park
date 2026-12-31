@@ -8,7 +8,8 @@ export default function PrivacyPage() {
   return (
     <LegalPage eyebrow="Privacy" title="How we handle your information" updated="January 2025">
       <p>
-        This website is run by {business.name}, {business.address.line1}, {business.address.city}, {business.address.state}. We
+        This website is run by {business.name}, {business.address.line1}, {business.address.city}, {business.address.district},{" "}
+        {business.address.state} {business.address.postalCode}. We
         collect as little information as possible.
       </p>
       <h2>What we collect</h2>

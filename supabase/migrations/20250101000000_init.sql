@@ -1,4 +1,4 @@
--- Sri Sudhakar Tiles Studio: initial schema
+-- PAM Tiles Park: initial schema
 -- Run with the Supabase CLI (`supabase db push`) or paste into the SQL editor.
 --
 -- Security model

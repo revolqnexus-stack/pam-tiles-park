@@ -74,8 +74,8 @@ export const spaces: Space[] = [
 
 /**
  * Local needs shown under "Explore by space". These are common asks for
- * homes in and around Proddatur. None is confirmed as stocked yet: keep
- * `verified: false` until the owner confirms the range, then link the card to
+ * homes in Kerala. None is confirmed as stocked yet: keep
+ * `verified: false` until PAM confirms the range, then link the card to
  * a filtered collection instead of a WhatsApp question.
  */
 export type LocalNeed = {

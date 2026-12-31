@@ -1,12 +1,12 @@
 /**
- * Brands associated with the showroom in public dealer listings.
+ * Brands associated with PAM Tiles Park in public dealer listings.
  *
  * `relationship` describes what we actually know:
  *  - "listed": appears in public dealer listings only (not confirmed)
- *  - "confirmed-stockist": the owner confirmed the showroom stocks this brand
+ *  - "confirmed-stockist": PAM confirmed the branches stock this brand
  *  - "authorised-dealer": authorisation confirmed with documentation
  *
- * Never upgrade a relationship without confirmation from the owner. Logos may
+ * Never upgrade a relationship without confirmation from PAM. Logos may
  * only be added once permission is granted; until then names render as text.
  */
 export type BrandRelationship = "listed" | "confirmed-stockist" | "authorised-dealer";
@@ -23,10 +23,21 @@ export type Brand = {
 };
 
 export const brands: Brand[] = [
-  { id: "varmora", name: "Varmora", relationship: "listed", note: "Floor, wall and bathroom tiles, made in Morbi, Gujarat.", logo: "/brands/varmora.svg", show: true },
-  { id: "creanza", name: "Creanza", relationship: "listed", note: "Tiles for floors and walls. Ask which designs are in.", logo: null, show: true },
-  { id: "orient-bell", name: "Orient Bell", relationship: "listed", note: "Indian maker of floor, wall and outdoor tiles.", logo: null, show: true },
+  // Third-party dealer-directory listings from public research. None is confirmed by PAM or the brand.
+  { id: "kajaria", name: "Kajaria", relationship: "listed", note: "Floor and wall tiles. Listed for the Adimali branch.", logo: null, show: true },
+  { id: "rak-ceramics", name: "RAK Ceramics", relationship: "listed", note: "Tiles and sanitaryware. Listed for Kothamangalam.", logo: null, show: true },
+  { id: "somany", name: "Somany", relationship: "listed", note: "Floor and wall tiles. Listed for Thankalam, Kothamangalam.", logo: null, show: true },
+  { id: "johnson", name: "Johnson", relationship: "listed", note: "Tiles and bathroom products. Listed for Kothamangalam.", logo: null, show: true },
+  { id: "essco", name: "Essco", relationship: "listed", note: "Bath fittings. Listed for Kothamangalam.", logo: null, show: true },
+  // A Franke Faber Studio inauguration at PAM Elegante appears in a third-party
+  // LinkedIn post, but the host business is unclear. Hidden until PAM confirms it.
+  { id: "franke-faber", name: "Franke Faber", relationship: "listed", note: "Kitchen sinks, hobs and chimneys.", logo: null, show: false },
 ];
+
+/** Visible brand names in display order, for copy such as the showroom FAQ */
+export function listedBrandNames(): string[] {
+  return brands.filter((b) => b.show).map((b) => b.name);
+}
 
 /** Public wording for each relationship. Never stronger than what is known. */
 export const relationshipLabel: Record<BrandRelationship, string> = {

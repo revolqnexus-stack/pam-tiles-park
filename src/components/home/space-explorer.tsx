@@ -55,7 +55,7 @@ export function SpaceExplorer() {
       <section aria-labelledby="local-title" className="bg-chalk">
         <div className="mx-auto max-w-[90rem] px-6 pb-20 md:pb-24 lg:px-12">
           <p id="local-title" className="eyebrow text-ink-soft">
-            For homes in Proddatur
+            For homes in Kerala
           </p>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-4">
             {localNeeds.map((need, i) => (

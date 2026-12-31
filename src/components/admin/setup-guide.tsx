@@ -3,7 +3,7 @@ export function SetupGuide() {
   const steps = [
     {
       title: "Create a Supabase project",
-      body: "Free tier is enough to start. Choose the Mumbai region for the lowest latency in Andhra Pradesh.",
+      body: "Free tier is enough to start. Choose the Mumbai region for the lowest latency in Kerala.",
     },
     {
       title: "Run the database migration",

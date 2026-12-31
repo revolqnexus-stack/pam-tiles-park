@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Sri Sudhakar Tiles Studio, Proddatur. Surfaces that shape the way you live.";
+export const alt = "PAM Tiles Park and PAM Elegante, Kerala. Surfaces that shape the way you live.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -13,8 +13,8 @@ export default async function OpenGraphImage() {
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#252522", color: "#faf9f6", padding: 72 }}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1 }}>
           <div style={{ display: "flex", flexDirection: "column", fontSize: 22, letterSpacing: 8 }}>
-            <span style={{ fontFamily: "Playfair", fontSize: 40, letterSpacing: 0 }}>Sri Sudhakar</span>
-            <span style={{ fontSize: 16, color: "#d6d0c5", marginTop: 8, letterSpacing: 6 }}>TILES STUDIO · PRODDATUR</span>
+            <span style={{ fontFamily: "Playfair", fontSize: 40, letterSpacing: 0 }}>PAM Tiles Park</span>
+            <span style={{ fontSize: 16, color: "#d6d0c5", marginTop: 8, letterSpacing: 6 }}>TILES · SANITARYWARE · KERALA</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", fontFamily: "Playfair", fontSize: 76, lineHeight: 1.05 }}>
             <span>Surfaces that shape</span>

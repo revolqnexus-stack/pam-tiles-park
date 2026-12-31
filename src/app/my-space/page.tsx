@@ -42,7 +42,7 @@ export default async function MySpacePage() {
             Plan the whole bathroom. <em>Floor, walls and fittings.</em>
           </h2>
           <p className="body-6 mt-4 max-w-xl text-ink-soft">
-            Pick a floor and a wall tile, choose how high to tile, then add a Jaquar WC, basin and mixer. The tile count updates for your room size.
+            Pick a floor and a wall tile, choose how high to tile, then add a WC, basin and mixer. The tile count updates for your room size.
           </p>
           <div className="mt-10">
             <BathroomPlanner products={products} />

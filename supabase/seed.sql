@@ -1,5 +1,5 @@
 -- Reference data. Brands start as 'listed' (public listings only) until the
--- owner confirms the relationship.
+-- PAM confirms the relationship.
 insert into public.categories (id, name, summary, sort_order) values
   ('marble-look', 'Marble look', 'Veined whites, soft greys and warm golds', 1),
   ('stone-look', 'Stone look', 'Quiet, honest textures drawn from quarried stone', 2),
@@ -13,7 +13,10 @@ insert into public.categories (id, name, summary, sort_order) values
 on conflict (id) do nothing;
 
 insert into public.brands (id, name, relationship, sort_order) values
-  ('varmora', 'Varmora', 'listed', 1),
-  ('creanza', 'Creanza', 'listed', 2),
-  ('orient-bell', 'Orient Bell', 'listed', 3)
+  ('kajaria', 'Kajaria', 'listed', 1),
+  ('rak-ceramics', 'RAK Ceramics', 'listed', 2),
+  ('somany', 'Somany', 'listed', 3),
+  ('johnson', 'Johnson', 'listed', 4),
+  ('essco', 'Essco', 'listed', 5),
+  ('franke-faber', 'Franke Faber', 'listed', 6)
 on conflict (id) do nothing;

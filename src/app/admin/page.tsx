@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { AdminShell, AdminSkeleton } from "@/components/admin/admin-shell";
 import { SetupGuide } from "@/components/admin/setup-guide";
 import { brands } from "@/data/brands";
-import { business } from "@/data/business";
+import { branches, business } from "@/data/business";
 import { demoProducts } from "@/data/demo-products";
 import { inspiration } from "@/data/inspiration";
 import { reviews } from "@/data/reviews";
@@ -42,18 +42,21 @@ function ContentChecklist() {
     { label: "Phone number confirmed for calls and WhatsApp", done: business.phone.verified },
     { label: "Opening hours confirmed", done: business.hours.verified },
     { label: "Address confirmed", done: business.address.verified },
+    { label: "Branch list and addresses confirmed", done: branches.every((b) => b.verified) },
+    { label: "PAM Elegante relationship and branding confirmed", done: branches.some((b) => b.id === "pala" && b.verified) },
+    { label: "PAM logo supplied (placeholder mark in use)", done: !business.logoIsPlaceholder },
     { label: "Brand relationships confirmed", done: brands.every((b) => b.relationship !== "listed") },
     { label: "Showroom photographs supplied", done: business.showroomPhotos.length > 0 },
     { label: "Real product catalogue added", done: !demoProducts.every((p) => p.isDemo) },
     { label: "Google reviews added", done: reviews.length > 0 },
-    { label: "Instagram account provided (optional)", done: Boolean(business.social.instagram) },
+    { label: "Social accounts provided (optional)", done: Boolean(business.social.instagram || business.social.facebook || business.social.youtube) },
   ];
   return (
     <section aria-labelledby="checklist-title" className="border border-line p-6 md:p-8">
       <h2 id="checklist-title" className="heading-4">
         Before publishing
       </h2>
-      <p className="body-6 mt-2 text-ink-soft">Details still to confirm with the owner. Update them in src/data.</p>
+      <p className="body-6 mt-2 text-ink-soft">Details still to confirm with PAM. Update them in src/data.</p>
       <ul className="mt-6 grid gap-2 md:grid-cols-2">
         {items.map((i) => (
           <li key={i.label} className="flex items-start gap-3 body-6">

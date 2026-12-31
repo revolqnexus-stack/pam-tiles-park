@@ -23,7 +23,7 @@ export default async function SanitarywarePage() {
             The whole bathroom, <em>under one roof.</em>
           </>
         }
-        intro={`${fittings.length} pieces, from basin mixers to steam rooms. Find the code, tap Ask price and we reply on WhatsApp with today's rate and stock.`}
+        intro={`${fittings.length} pieces, from basin mixers to steam rooms. Find the code, tap Ask price and we reply on WhatsApp with today's rate and stock. This is a reference catalogue from the ${sanitarywareBrand} customer guide; ask which brands your nearest branch carries.`}
       />
       <section aria-label="Sanitaryware catalogue" className="mx-auto max-w-[90rem] px-6 pb-24 lg:px-12">
         <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-stone/40" />}>

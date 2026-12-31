@@ -24,7 +24,7 @@ export const visualiserTiles: VisualiserTile[] = [
   {
     id: "sample-marble-600",
     name: "Sample marble, 600 × 600 mm",
-    note: "Test tile from the visualiser engine. Not a Sri Sudhakar product.",
+    note: "Test tile from the visualiser engine. Not a PAM Tiles Park product.",
     texture: "/visualiser/sample-marble-600.webp",
     widthMm: 600,
     heightMm: 600,

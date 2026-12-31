@@ -34,7 +34,7 @@ const galleryItems: ArcItem[] = [
     name: "Sanitaryware",
     href: "/sanitaryware",
     image: "arcTubSuite",
-    tag: "Jaquar",
+    tag: "Bathroom",
   },
   {
     name: "Outdoor & parking",
@@ -70,7 +70,7 @@ const galleryItems: ArcItem[] = [
     name: "Bath fittings",
     href: "/sanitaryware",
     image: "arcFaucet",
-    tag: "Jaquar",
+    tag: "Fittings",
   },
   {
     name: "Commercial",
@@ -132,8 +132,8 @@ export function Hero() {
           {...rise(0.45)}
           className="body-3 mt-4 max-w-[520px] text-pretty text-chalk/80 max-md:mt-3 max-md:max-w-[19.5rem] max-md:text-sm max-md:leading-6 md:mt-5"
         >
-          Tiles, surfaces and complete Jaquar sanitaryware for the homes of
-          Proddatur.
+          Tiles, sanitaryware and bath fittings for homes across central
+          Kerala.
         </motion.p>
         <motion.div
           {...rise(0.6)}

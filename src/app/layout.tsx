@@ -41,17 +41,30 @@ const grotesk = localFont({
 });
 
 const description =
-  "Tiles and architectural surfaces in Proddatur. Explore marble, stone, wood and concrete look tiles for living rooms, kitchens, bathrooms and outdoor spaces, then visit the showroom in Srinivasa Nagar.";
+  "Tiles, sanitaryware and bath fittings in Kerala. Explore floor and wall tiles for living rooms, kitchens, bathrooms and outdoor spaces, then visit PAM Tiles Park in Kothamangalam, Cheruvattoor, Adimali or Mala, or PAM Elegante in Pala.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: `${business.name} · Tiles and surfaces in Proddatur`,
+    default: `${business.name} · Tiles and sanitaryware in Kerala`,
     template: `%s · ${business.name}`,
   },
   description,
   applicationName: business.name,
-  keywords: ["tiles Proddatur", "tiles showroom Proddatur", "floor tiles", "wall tiles", "bathroom tiles", "Sri Sudhakar Tiles Studio"],
+  keywords: [
+    "PAM Tiles Park",
+    "PAM Elegante",
+    "tiles Kothamangalam",
+    "tiles showroom Kothamangalam",
+    "tiles Pala",
+    "tiles Adimali",
+    "tiles Mala",
+    "tiles Cheruvattoor",
+    "sanitaryware Kerala",
+    "floor tiles",
+    "wall tiles",
+    "bathroom tiles",
+  ],
   openGraph: {
     type: "website",
     locale: "en_IN",

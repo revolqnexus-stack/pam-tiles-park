@@ -263,7 +263,7 @@ export function RoomVisualiser() {
     if (!blob) return;
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "sri-sudhakar-visualiser.jpg";
+    a.download = "pam-tiles-park-visualiser.jpg";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };

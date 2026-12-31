@@ -5,11 +5,11 @@ import { Reveal } from "@/components/ui/reveal";
 const reasons = [
   {
     title: "Tiles and sanitaryware in one place",
-    body: "Floors, walls and the complete Jaquar bathroom range, so the tile and the basin are chosen together.",
+    body: "Floors, walls, sanitaryware and bath fittings, so the tile and the basin are chosen together.",
   },
   {
     title: "See it before you buy",
-    body: "Judge colour and sheen in daylight at the showroom in Srinivasa Nagar, or preview it first in the planner.",
+    body: "Judge colour and sheen in daylight at a showroom near you, from Kothamangalam to Pala, or preview it first in the planner.",
   },
   {
     title: "Quick answers on WhatsApp",

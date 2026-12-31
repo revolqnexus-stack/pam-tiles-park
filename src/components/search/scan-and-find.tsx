@@ -229,7 +229,7 @@ export function ScanAndFind() {
         {state.kind === "idle" && (
           <div className="grid h-full min-h-60 place-items-center rounded-2xl border border-dashed border-line p-8 text-center">
             <p className="body-6 max-w-sm text-ink-soft">
-              Matches from our tiles and the Jaquar range appear here.
+              Matches from our tiles and the sanitaryware catalogue appear here.
             </p>
           </div>
         )}

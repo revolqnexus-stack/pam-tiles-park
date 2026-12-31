@@ -4,11 +4,12 @@ import { MapEmbed } from "@/components/showroom/map-embed";
 import { ShowroomDetails } from "@/components/showroom/showroom-details";
 import { Photo } from "@/components/ui/photo";
 import { ImageReveal, Reveal } from "@/components/ui/reveal";
-import { business } from "@/data/business";
+import { listedBrandNames } from "@/data/brands";
+import { branchPlaces, business, visibleBranches } from "@/data/business";
 
 export const metadata: Metadata = {
-  title: "Visit the showroom",
-  description: `Visit ${business.name} in ${business.address.line1}, ${business.address.city}. Address, phone, opening hours and directions.`,
+  title: "Visit a showroom",
+  description: `Visit ${business.name} and ${business.sisterBrand} in ${branchPlaces()}, Kerala. Addresses, phone numbers and directions.`,
   alternates: { canonical: "/showroom" },
 };
 
@@ -33,7 +34,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: "Which brands can I see?",
-    a: "Public dealer listings associate the showroom with Varmora, Creanza and Orient Bell. Ask the team which ranges are on display when you visit.",
+    a: `Public dealer listings associate PAM Tiles Park with ${listedBrandNames().join(", ")}. Ranges may differ between branches, so ask the team what is on display before you visit.`,
   },
   {
     q: "I am a builder or contractor. Who do I talk to?",
@@ -62,7 +63,7 @@ export default function ShowroomPage() {
               <p className="eyebrow text-olive">Visit the showroom</p>
               <h1 className="heading-1 mt-6 md:text-6xl lg:text-7xl">Come see the surfaces in person.</h1>
               <p className="body-1 mt-8 max-w-md text-ink-soft">
-                Tiles look different in daylight, at full size and under your hand. Visit us in Srinivasa Nagar and see them
+                Tiles look different in daylight, at full size and under your hand. Visit us in {business.address.city} or at any branch and see them
                 side by side.
               </p>
             </Reveal>
@@ -94,6 +95,50 @@ export default function ShowroomPage() {
           <MapEmbed className="mt-12 aspect-[4/3] md:aspect-[21/9]" />
         </div>
       </section>
+
+      {visibleBranches.length > 0 && (
+        <section id="branches" aria-labelledby="branches-title" className="mx-auto max-w-[90rem] scroll-mt-32 px-6 pt-24 lg:px-12">
+          <Reveal>
+            <p className="eyebrow text-olive">Branches</p>
+            <h2 id="branches-title" className="heading-2 mt-4 max-w-2xl">
+              {visibleBranches.length} showrooms across central Kerala.
+            </h2>
+            <p className="body-6 mt-4 max-w-xl text-ink-soft">
+              Addresses come from public listings. Please call before you travel to confirm the branch is open and has the range you
+              want to see.
+            </p>
+          </Reveal>
+          <ol className="mt-16 grid gap-12 md:grid-cols-3 md:gap-6">
+            {visibleBranches.map((b, i) => (
+              <Reveal as="li" key={b.id} delay={i * 0.08} className="border-t border-graphite pt-6">
+                <span className="caption-4 text-ink-soft">
+                  0{i + 1} · {b.district}
+                </span>
+                <h3 className="heading-4 mt-4">
+                  {b.place} <span className="text-ink-soft">· {b.name}</span>
+                </h3>
+                <p className="body-6 mt-2 max-w-xs text-ink-soft">{b.address}</p>
+                <p className="caption-5 mt-2 max-w-xs text-ink-soft">{b.note}</p>
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
+                  {b.phone && (
+                    <a href={`tel:${b.phone.tel}`} className="link-line inline-flex min-h-11 items-center body-6 tabular-nums">
+                      {b.phone.display}
+                    </a>
+                  )}
+                  <a
+                    href={b.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-line inline-flex min-h-11 items-center button-sm uppercase tracking-[0.14em]"
+                  >
+                    Map ↗
+                  </a>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <section aria-labelledby="bring-title" className="mx-auto max-w-[90rem] px-6 py-24 lg:px-12">
         <Reveal>

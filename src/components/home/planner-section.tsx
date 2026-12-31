@@ -16,7 +16,7 @@ export function PlannerSection({ products }: { products: Product[] }) {
           </div>
           <div className="flex max-w-sm flex-col gap-2">
             <p className="body-6 text-ink-soft">
-              Real sized tiles on the floor and walls, Jaquar fittings in place and a tile count for your room. Want your own room? Upload a photo in My Space.
+              Real sized tiles on the floor and walls, bathroom fittings in place and a tile count for your room. Want your own room? Upload a photo in My Space.
             </p>
             <TextLink href="/my-space">Try My Space with a photo</TextLink>
           </div>

@@ -1,4 +1,4 @@
--- Sri Sudhakar Tiles Studio: sanitaryware catalogue and trending flags
+-- PAM Tiles Park: sanitaryware catalogue and trending flags
 -- Run after 20250101000000_init.sql, in the Supabase SQL editor.
 -- Safe to run twice.
 

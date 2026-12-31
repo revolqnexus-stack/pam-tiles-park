@@ -3,7 +3,7 @@
  *
  * All photographs are from Unsplash and used under the Unsplash License
  * (free for commercial use, no permission needed). They are ILLUSTRATIVE:
- * none of them show the Sri Sudhakar showroom or its actual products.
+ * none of them show a PAM Tiles Park or PAM Elegante showroom or their actual products.
  * Replace with the showroom's own photography as it becomes available.
  *
  * `crop` is a fractional rectangle (x, y, width, height) applied by the

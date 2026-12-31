@@ -10,7 +10,7 @@ export default function LoginPage() {
       <h1 className="heading-2 mt-4">Sign in</h1>
       {configured ? (
         <>
-          <p className="body-6 mt-4 text-ink-soft">For showroom staff. Accounts are created by the owner; there is no public sign up.</p>
+          <p className="body-6 mt-4 text-ink-soft">For showroom staff. Accounts are created by PAM management; there is no public sign up.</p>
           <div className="mt-12">
             <LoginForm />
           </div>

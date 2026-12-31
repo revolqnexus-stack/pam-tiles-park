@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildMessage, whatsappUrl } from "./messages.ts";
 
-const businessName = "Sri Sudhakar Tiles Studio";
+const businessName = "PAM Tiles Park";
 
 test("product message matches the agreed format", () => {
   const msg = buildMessage({
@@ -12,7 +12,7 @@ test("product message matches the agreed format", () => {
   });
   assert.equal(
     msg,
-    "Hello Sri Sudhakar Tiles Studio.\nI am interested in the following tile:\n\nProduct: Statuario Bianco\nCategory: Marble look\nFinish: Glossy\n\nCould you share more details?",
+    "Hello PAM Tiles Park.\nI am interested in the following tile:\n\nProduct: Statuario Bianco\nCategory: Marble look\nFinish: Glossy\n\nCould you share more details?",
   );
 });
 
@@ -50,7 +50,7 @@ test("shortlist lists every tile with its size and link", () => {
   assert.equal(
     msg,
     [
-      "Hello Sri Sudhakar Tiles Studio.",
+      "Hello PAM Tiles Park.",
       "I have shortlisted 2 surfaces on your website:",
       "",
       "1. *Statuario Bianco*",
@@ -79,6 +79,6 @@ test("price message names the brand, product and code", () => {
   });
   assert.equal(
     msg,
-    "Hello Sri Sudhakar Tiles Studio.\nCould you share the price of this item?\n\nProduct: Jaquar Kubix Prime Wall Hung Basin\nCode: KUS-WHT-35801PM\nCategory: Basins\n\nIs it in stock at the showroom?",
+    "Hello PAM Tiles Park.\nCould you share the price of this item?\n\nProduct: Jaquar Kubix Prime Wall Hung Basin\nCode: KUS-WHT-35801PM\nCategory: Basins\n\nIs it in stock at the showroom?",
   );
 });

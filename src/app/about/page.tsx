@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/button";
 import { Photo } from "@/components/ui/photo";
 import { ImageReveal, Reveal } from "@/components/ui/reveal";
-import { business } from "@/data/business";
+import { branchPlaces, business, visibleBranches } from "@/data/business";
 
 export const metadata: Metadata = {
-  title: "About the studio",
-  description: `${business.name} is a tiles and surfaces showroom in Proddatur, helping homeowners, builders and designers choose floors and walls.`,
+  title: "About PAM Tiles Park",
+  description: `${business.name} and ${business.sisterBrand} are tiles, sanitaryware and bath fittings showrooms in ${branchPlaces()}, Kerala.`,
   alternates: { canonical: "/about" },
 };
 
@@ -30,7 +30,7 @@ export default function AboutPage() {
     <>
       <section className="mx-auto max-w-[90rem] px-6 pt-32 md:pt-40 lg:px-12">
         <Reveal className="max-w-5xl">
-          <p className="eyebrow text-olive">About the studio</p>
+          <p className="eyebrow text-olive">About {business.name}</p>
           <h1 className="heading-1 mt-6 md:text-6xl lg:text-7xl">
             Every space begins
             <br />
@@ -50,16 +50,18 @@ export default function AboutPage() {
         </div>
         <div className="mt-24 grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <h2 className="heading-2">A showroom in Proddatur for floors and walls.</h2>
+            <h2 className="heading-2">Showrooms across central Kerala for floors, walls and bathrooms.</h2>
           </Reveal>
           <Reveal delay={0.1} className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
             <p className="body-1">
-              {business.name} is a tiles and surfaces showroom in {business.address.line1}, {business.address.city}. We help
-              homeowners, builders and designers choose the floors and walls that will shape how a space feels every day.
+              {business.name} is a tiles, sanitaryware and bath fittings retailer based in {business.address.city}, with{" "}
+              {visibleBranches.length} showrooms in {branchPlaces()}. In Pala the showroom is called {business.sisterBrand}. We
+              help homeowners, builders and designers choose the floors, walls and bathrooms that will shape how a space feels
+              every day.
             </p>
             <p className="body-3 text-ink-soft">
               Choosing tiles is a decision you live with for years. It deserves time, good light and honest advice about what
-              will work in your room. That is what the showroom is for.
+              will work in your room. That is what our showrooms are for.
             </p>
           </Reveal>
         </div>

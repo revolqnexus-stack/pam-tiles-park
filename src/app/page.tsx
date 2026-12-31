@@ -21,7 +21,8 @@ import { TextureMoment } from "@/components/home/texture-moment";
 import { TrendingProducts } from "@/components/home/trending-products";
 import { WhyUs } from "@/components/home/why-us";
 import { SectionSeam } from "@/components/ui/section-seam";
-import { business } from "@/data/business";
+import { business, visibleBranches } from "@/data/business";
+import { reviews } from "@/data/reviews";
 import { getProducts } from "@/lib/catalogue";
 import { getGalleryItems } from "@/lib/inspiration";
 import { siteUrl } from "@/lib/format";
@@ -38,27 +39,26 @@ export default async function HomePage() {
     name: business.name,
     url: siteUrl(),
     telephone: business.phone.tel,
-    email: business.email,
-    legalName: business.name,
+    ...(business.email ? { email: business.email } : {}),
+    legalName: business.legalName,
+    taxID: business.gstin,
     address: {
       "@type": "PostalAddress",
       streetAddress: business.address.line1,
       addressLocality: business.address.city,
       addressRegion: business.address.state,
+      postalCode: business.address.postalCode,
       addressCountry: "IN",
     },
     geo: { "@type": "GeoCoordinates", latitude: business.location.lat, longitude: business.location.lng },
     hasMap: business.location.mapsUrl,
-    // Owner confirmed: Monday to Saturday 9 AM to 7:30 PM, Sunday 9 AM to 12:30 PM
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        opens: "09:00",
-        closes: "19:30",
-      },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "09:00", closes: "12:30" },
-    ],
+    // Opening hours are left out until PAM confirms them (business.hours)
+    department: visibleBranches.map((b) => ({
+      "@type": "HomeGoodsStore",
+      name: `${b.name}, ${b.place}`,
+      address: { "@type": "PostalAddress", streetAddress: b.address, addressLocality: b.place, addressRegion: business.address.state, addressCountry: "IN" },
+      ...(b.phone ? { telephone: b.phone.tel } : {}),
+    })),
   };
 
   return (
@@ -87,7 +87,7 @@ export default async function HomePage() {
         <ShowroomSection />
         <StudioIntro />
         <MeetGautam />
-        <GoogleReviews />
+        {reviews.length > 0 && <GoogleReviews />}
         <InspirationPreview items={galleryItems} />
         <QuickCalculator />
       </div>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Placeholder mark for PAM Tiles Park: four tiles set on the diagonal.
+       Replace with PAM's own logo once supplied. -->
+  <g transform="rotate(45 128 128)">
+    <rect x="40" y="40" width="176" height="176" rx="10" fill="#a38b68"/>
+    <rect x="52" y="52" width="74" height="74" rx="4" fill="#252522"/>
+    <rect x="130" y="52" width="74" height="74" rx="4" fill="#f4f1ea"/>
+    <rect x="52" y="130" width="74" height="74" rx="4" fill="#d6d0c5"/>
+    <rect x="130" y="130" width="74" height="74" rx="4" fill="#555c4a"/>
+  </g>
+</svg>

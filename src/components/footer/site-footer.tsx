@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { business } from "@/data/business";
+import { branchPlaces, business, visibleBranches } from "@/data/business";
 import { collections } from "@/data/categories";
 import { quickWhatsappUrl } from "@/lib/whatsapp";
 import { SectionSeam } from "@/components/ui/section-seam";
@@ -14,7 +14,7 @@ import { MadeByRevolq } from "./made-by-revolq";
 const explore = [
   { href: "/collections", label: "Collections" },
   { href: "/inspiration", label: "Inspiration" },
-  { href: "/about", label: "About the studio" },
+  { href: "/about", label: "About PAM" },
   { href: "/showroom", label: "Visit the showroom" },
   { href: "/my-space", label: "My Space" },
   { href: "/tile-calculator", label: "Tile calculator" },
@@ -115,9 +115,17 @@ export async function SiteFooter() {
                   {address.line1}, {address.city}
                 </span>
                 <span className="body-6 mt-1 block text-chalk/60">
-                  {address.state}, {address.country}
+                  {address.district}, {address.state} {address.postalCode}
                 </span>
               </address>
+              {visibleBranches.length > 1 && (
+                <p className="body-6 mt-3 text-chalk/60">
+                  Branches in {branchPlaces()}.{" "}
+                  <Link href="/showroom#branches" className={link}>
+                    All branches
+                  </Link>
+                </p>
+              )}
 
               <dl className="mt-5 flex flex-col gap-1">
                 {business.hours.schedule.map((h) => (
@@ -147,28 +155,34 @@ export async function SiteFooter() {
                     {business.phone.display}
                   </a>
                 </li>
-                <li>
-                  <a
-                    href={`tel:${business.phoneAlt.tel}`}
-                    className={`tabular-nums ${link}`}
-                  >
-                    {business.phoneAlt.display}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`tel:${business.landline.tel}`}
-                    className={`tabular-nums ${link}`}
-                  >
-                    {business.landline.display}{" "}
-                    <span className="text-chalk/50">landline</span>
-                  </a>
-                </li>
-                <li>
-                  <a href={`mailto:${business.email}`} className={`break-all ${link}`}>
-                    {business.email}
-                  </a>
-                </li>
+                {business.phoneAlt && (
+                  <li>
+                    <a
+                      href={`tel:${business.phoneAlt.tel}`}
+                      className={`tabular-nums ${link}`}
+                    >
+                      {business.phoneAlt.display}
+                    </a>
+                  </li>
+                )}
+                {business.landline && (
+                  <li>
+                    <a
+                      href={`tel:${business.landline.tel}`}
+                      className={`tabular-nums ${link}`}
+                    >
+                      {business.landline.display}{" "}
+                      <span className="text-chalk/50">landline</span>
+                    </a>
+                  </li>
+                )}
+                {business.email && (
+                  <li>
+                    <a href={`mailto:${business.email}`} className={`break-all ${link}`}>
+                      {business.email}
+                    </a>
+                  </li>
+                )}
                 <li>
                   <a
                     href={quickWhatsappUrl()}
@@ -196,17 +210,25 @@ export async function SiteFooter() {
                     />
                   </a>
                 </li>
-                {business.social.instagram && (
-                  <li>
-                    <a
-                      href={business.social.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={link}
-                    >
-                      Instagram
-                    </a>
-                  </li>
+                {(
+                  [
+                    ["Instagram", business.social.instagram],
+                    ["Facebook", business.social.facebook],
+                    ["YouTube", business.social.youtube],
+                  ] as const
+                ).map(([label, href]) =>
+                  href ? (
+                    <li key={label}>
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={link}
+                      >
+                        {label}
+                      </a>
+                    </li>
+                  ) : null,
                 )}
               </ul>
             </section>
@@ -240,10 +262,10 @@ export async function SiteFooter() {
             />
             <span>
               <span className="block font-serif text-5xl leading-none tracking-[-0.03em] transition-colors duration-500 ease-soft group-hover/w:text-stone sm:text-7xl lg:text-9xl">
-                Sri <em className="italic">Sudhakar</em>
+                PAM <em className="italic">Tiles Park</em>
               </span>
               <span className="mt-3 block font-mono caption-3 tracking-[0.34em] text-chalk/60 sm:mt-4">
-                TILES STUDIO · {address.city.toUpperCase()}
+                TILES · SANITARYWARE · {business.region.toUpperCase()}
               </span>
             </span>
           </Link>

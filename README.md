@@ -1,6 +1,6 @@
-# Sri Sudhakar Tiles Studio · website
+# PAM Tiles Park · PAM Elegante · website
 
-A showroom website for Sri Sudhakar Tiles Studio, Srinivasa Nagar, Proddatur. Visitors discover surfaces online, then enquire on WhatsApp or visit the showroom. There are no online prices and no checkout.
+A showroom website for PAM Tiles Park (Kothamangalam, Cheruvattoor, Adimali, Mala) and PAM Elegante (Pala), Kerala. Visitors discover surfaces online, then enquire on WhatsApp or visit the showroom. There are no online prices and no checkout.
 
 Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Motion, Lucide, Zod, React Hook Form and Supabase (optional).
 
@@ -21,14 +21,18 @@ No environment variables are needed for the demo. Copy `.env.example` to `.env.l
 
 | Content | Status | Where to change it |
 |---|---|---|
-| Business name, address, phone, map location | From public listings, **not yet confirmed** | `src/data/business.ts` (set `verified: true` once confirmed) |
-| Opening hours | From public listings, shown with "pending owner confirmation" | `src/data/business.ts` |
-| WhatsApp number | Uses the listed phone number, **confirm it is on WhatsApp** | `src/data/business.ts` → `phone.whatsapp` |
-| Brands (Varmora, Creanza, Orient Bell) | "Associated in public listings" only. No logos, no authorisation claims | `src/data/brands.ts` (`relationship`, `logo`, `show`) |
+| Business name, GSTIN, registered address, phones, map location | From the public-source research dossier, **not yet confirmed by PAM** | `src/data/business.ts` (set `verified: true` once confirmed) |
+| Branches (Kothamangalam, Cheruvattoor, Adimali, Mala, Pala) | From the 2022 PAM channel branch list and map listings, **2026 status unconfirmed** | `src/data/business.ts` → `branches` (`show`, `verified`) |
+| Opening hours | Not found in public sources; the site says so | `src/data/business.ts` → `hours` |
+| WhatsApp number | Uses 80866 00657 from the PAM channel, **confirm it is on WhatsApp** | `src/data/business.ts` → `phone.whatsapp` |
+| Logo | Neutral placeholder mark (`public/logo/pam-mark.svg`) | Replace `public/logo/mark-*.png`, `mark-mono-412.webp`; set `logoIsPlaceholder: false` |
+| Brands (Kajaria, RAK Ceramics, Somany, Johnson, Essco; Franke Faber hidden) | "Named in public dealer listings" only. No logos, no authorisation claims | `src/data/brands.ts` (`relationship`, `logo`, `show`) |
+| Sanitaryware catalogue | Bundled Jaquar customer-guide data, labelled as a reference catalogue | `src/data/sanitaryware.json` or the admin |
+| Featured person (homepage portrait) | Hidden; no PAM person confirmed | `src/data/business.ts` → `featuredPerson` |
 | Products | **17 illustrative samples**, `isDemo: true`, labelled "Sample". No brands, codes, prices or specs | `src/data/demo-products.ts`, or the admin once Supabase is on |
 | Photography | Unsplash (free commercial licence), illustrative, labelled as such | `src/data/images.ts` |
 | Showroom photos | None yet. Sections say "Showroom photography to follow" | `src/data/business.ts` → `showroomPhotos` |
-| Customer reviews | None. Section shows an honest placeholder linking to Google | `src/data/reviews.ts` (verified reviews with consent only) |
+| Customer reviews | None. The homepage section is hidden until reviews are added | `src/data/reviews.ts` (verified reviews with consent only) |
 | Instagram | Hidden until a real handle is given | `src/data/business.ts` → `social.instagram` |
 | Privacy and terms | Drafts for the owner to review | `src/app/privacy`, `src/app/terms` |
 
